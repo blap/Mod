@@ -1,16 +1,14 @@
 [build-system]
 requires = [
     "setuptools>=45",
-    "wheel",
-    "torch>=2.0.0",
-    "pybind11"
+    "wheel"
 ]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "inference-pio"
-version = "1.0.0"
-description = "Inference-PIO: Self-Contained Plugin Architecture for Advanced Model Inference"
+version = "2.0.0"
+description = "Inference-PIO v2.0: Nova API Inferencer unificada"
 readme = "README.md"
 license = {file = "LICENSE"}
 authors = [
@@ -31,33 +29,18 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules"
 ]
 requires-python = ">=3.8"
-dependencies = [
-    "torch>=2.0.0",
-    "torchvision>=0.15.0",
-    "numpy>=1.21.0",
-    "transformers>=4.35.0",
-    "tokenizers>=0.14.0",
-    "sentencepiece",
-    "protobuf",
-    "accelerate",
-    "datasets",
-    "evaluate",
-    "bitsandbytes",
-    "scipy",
-    "pandas",
-    "matplotlib",
-    "seaborn",
-    "psutil",
-    "pybind11",
-    "dependency-injector>=4.0.0",
-    "pyyaml>=6.0",
-    "toml>=0.10.0",
-    "flash-attn>=2.4.0",
-    "xformers>=0.0.23",
-    "einops>=0.7.0"
-]
+dependencies = []
 
 [project.optional-dependencies]
+# Optional: OpenCL support for Intel/AMD GPUs
+opencl = [
+    "pyopencl",
+]
+# Optional: Image processing support
+vision = [
+    "Pillow",
+]
+# Development tools (not required for runtime)
 dev = [
     "black",
     "flake8",
@@ -65,24 +48,6 @@ dev = [
     "pre-commit",
     "isort",
     "pylint",
-    "autoflake",
-    "yapf",
-]
-perf_regression = [
-    "requests>=2.25.0",
-]
-cuda = [
-    "ninja",  # For faster builds
-]
-vision = [
-    "Pillow",
-    "opencv-python",
-    "timm"
-]
-multimodal = [
-    "Pillow",
-    "opencv-python",
-    "timm"
 ]
 
 [project.urls]
@@ -90,21 +55,21 @@ Homepage = "https://github.com/inference-pio/inference-pio"
 Repository = "https://github.com/inference-pio/inference-pio"
 
 [tool.black]
-line-length = 88
-target-version = ['py38']
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
 include = '\.pyi?$'
 extend-exclude = '''
 /(
-  # directories
   \.eggs
   | \.git
-  | \.hg
   | \.mypy_cache
   | \.tox
   | \.venv
   | build
   | dist
   | venv
+  | __pycache__
+  | \.pytest_cache
 )/
 '''
 
@@ -115,13 +80,14 @@ include_trailing_comma = true
 force_grid_wrap = 0
 use_parentheses = true
 ensure_newline_before_comments = true
-line_length = 88
+line_length = 100
 
 [tool.flake8]
-max-line-length = 88
+max-line-length = 100
 extend-ignore = [
     "E203",  # whitespace before ':'
     "W503",  # line break before binary operator
+    "E501",  # line too long (handled by black)
 ]
 exclude = [
     ".git",
@@ -134,53 +100,14 @@ exclude = [
     ".eggs",
     "build",
     "dist",
-    "src/inference_pio.egg-info"
+    "src/inference_pio.egg-info",
 ]
 per-file-ignores = [
-    "__init__.py:F401",  # imported but unused in __init__.py files
+    "__init__.py:F401",  # unused imports in __init__.py are OK
 ]
-
-[tool.pylint.MASTER]
-fail-under = 8.0
-ignore = [".git", "__pycache__", ".mypy_cache", ".pytest_cache", "venv", "build", "dist", "src/inference_pio.egg-info"]
-jobs = 1
-profile = "no"
-
-[tool.pylint.MESSAGES_CONTROL]
-disable = [
-    "missing-module-docstring",
-    "missing-class-docstring",
-    "missing-function-docstring",
-    "too-few-public-methods",
-    "too-many-arguments",
-    "too-many-locals",
-    "too-many-statements",
-    "too-many-branches",
-    "too-many-instance-attributes",
-    "too-many-public-methods",
-    "too-many-lines",
-    "import-error",
-    "no-name-in-module"
-]
-
-[tool.pylint.FORMAT]
-max-line-length = 88
-max-module-lines = 1000
-indent-string = '    '
-
-[tool.pylint.DESIGN]
-max-args = 10
-max-locals = 20
-max-returns = 10
-max-branches = 20
-max-statements = 50
-max-parents = 7
-max-attributes = 15
-min-public-methods = 0
-max-public-methods = 50
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 warn_unused_ignores = true
@@ -189,6 +116,8 @@ disallow_incomplete_defs = true
 check_untyped_defs = true
 disallow_untyped_decorators = true
 ignore_missing_imports = true
+strict_optional = true
+no_implicit_optional = true
 exclude = [
     "src/inference_pio.egg-info",
     ".git",
@@ -196,69 +125,27 @@ exclude = [
     ".mypy_cache",
     "venv",
     "build",
-    "dist"
+    "dist",
 ]
 
-[tool.coverage.run]
-source = [
-    "src/"
-]
-omit = [
-    "*/tests/*",
-    "*/test_*",
-    "*/__pycache__/*",
-    "*/venv/*",
-    "*/env/*",
-    "*/.env/*",
-    "*/.venv/*",
-    "*/build/*",
-    "*/dist/*",
-    "*/.git/*"
+[tool.pylint.messages_control]
+disable = [
+    "C0114",  # missing-module-docstring
+    "C0115",  # missing-class-docstring
+    "C0116",  # missing-function-docstring
+    "R0903",  # too-few-public-methods
+    "W0511",  # fixme
 ]
 
-[tool.coverage.report]
-exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if __name__ == .__main__.:"
-]
+[tool.pylint.format]
+max-line-length = 100
 
-[tool.pytest.ini_options]
-testpaths = [
-    "tests/unit",
-    "tests/integration",
-    "tests/models"
-]
-python_files = [
-    "test_*.py",
-    "*_test.py",
-    "test*.py"
-]
-python_classes = [
-    "Test*",
-    "*TestCase"
-]
-python_functions = [
-    "test_*",
-    "test*"
-]
-addopts = [
-    "-ra",
-    "--strict-markers",
-    "--strict-config",
-    "--tb=short"
-]
-markers = [
-    "slow: marks tests as slow",
-    "unit: marks tests as unit tests",
-    "integration: marks tests as integration tests",
-    "performance: marks tests as performance tests",
-    "model_specific: marks tests as specific to certain models"
-]
+[tool.unittest]
+# Configuration for unittest discovery and execution
+# Run tests with: python -m unittest discover -v
+testPaths = ["tests", "src/inference_pio/models/qwen3_vl_2b/tests"]
+pattern = "test_*.py"
+verbosity = 2
 
-[tool.coverage.paths]
-source = [
-    "src/",
-]
+# Note: This project uses unittest (Python standard library) instead of pytest.
+# All tests have been converted from pytest to unittest for zero dependencies.

@@ -7,6 +7,7 @@ from pathlib import Path
 
 # This setup.py delegates the actual compilation to build_ops.py
 # to maintain the unified build system logic.
+# No external dependencies required - 100% Python Standard Library.
 
 class CustomBuildExt(build_ext):
     def run(self):
@@ -18,8 +19,8 @@ class CustomBuildExt(build_ext):
 
 setup(
     name="inference_pio",
-    version="0.1.0",
-    description="High-performance, dependency-free Inference Engine for Qwen/GLM models",
+    version="2.0.0",
+    description="Inference-PIO v2.0: Nova API Inferencer unificada",
     author="Inference-PIO Team",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
@@ -30,18 +31,20 @@ setup(
             "plugins/**/*.dll",
             "plugins/**/*.so",
             "plugins/**/*.dylib",
-            "**/*.json", # Configs
-            "**/*.txt"   # Vocabs/Merges
+            "**/*.json",  # Configs
+            "**/*.txt"    # Vocabs/Merges
         ],
     },
     classifiers=[
         "Programming Language :: Python :: 3",
-        "Operating System :: OS Independent", # Technically specific binaries, but packaged as wheel
+        "Operating System :: OS Independent",
     ],
     python_requires=">=3.8",
     cmdclass={
         'build_ext': CustomBuildExt,
     },
+    # No external dependencies - 100% Python Standard Library
+    install_requires=[],
     # Dummy extension to force build_ext to run
     ext_modules=[Extension("inference_pio.dummy", sources=[])],
 )
