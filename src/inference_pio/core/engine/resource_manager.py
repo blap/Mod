@@ -21,7 +21,7 @@ Usage:
 import ctypes
 import os
 
-from inference_pio.plugins.common.hardware_config_wrapper import (
+from inference_pio.core.engine.hardware_config_wrapper import (
     detect_all_hardware,
     get_cuda_device_count,
     get_cuda_memory_mb,
@@ -191,7 +191,7 @@ class ResourceManager:
     def _free_memory(self):
         """Liberar memória via memory_manager.dll e garbage collector."""
         try:
-            from inference_pio.plugins.common.memory_manager_wrapper import free_low_priority
+            from inference_pio.core.engine.memory_manager_wrapper import free_low_priority
 
             free_low_priority()
         except Exception as e:

@@ -183,7 +183,7 @@ def validate_kv_cache() -> Dict[str, bool]:
     print("=" * 60)
 
     try:
-        from inference_pio.plugins.common.kv_cache_manager_wrapper import KVCache
+        from inference_pio.models.qwen3_vl_2b.managers.kv_cache_manager import KVCache
 
         # Create KV cache
         kv_cache = KVCache(
@@ -244,7 +244,7 @@ def validate_token_cache() -> Dict[str, bool]:
     print("=" * 60)
 
     try:
-        from inference_pio.plugins.common.token_cache_wrapper import find_prefix_match, rolling_hash
+        from inference_pio.models.qwen3_vl_2b.managers.token_cache import find_prefix_match, rolling_hash
 
         # Test rolling_hash
         tokens = [1, 2, 3, 4, 5]
@@ -284,7 +284,7 @@ def validate_speculative_decode() -> Dict[str, bool]:
     print("=" * 60)
 
     try:
-        from inference_pio.plugins.common.speculative_decode_wrapper import (
+        from inference_pio.models.qwen3_vl_2b.utils.speculative_decode import (
             generate_draft_tokens,
             verify_draft_tokens,
         )

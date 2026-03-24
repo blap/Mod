@@ -8,7 +8,7 @@ import ctypes
 import logging
 from typing import Any, List, Union
 
-from inference_pio.plugins.common import sampling_ops
+from inference_pio.models.qwen3_vl_2b.ops import sampling_ops
 from inference_pio.plugins.cpu.cpp_tensor_ops_wrapper import cpp_tensor_ops
 
 logger = logging.getLogger(__name__)

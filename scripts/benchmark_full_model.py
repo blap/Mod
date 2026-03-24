@@ -20,7 +20,7 @@ print()
 
 # 1. Verificar DLLs
 print("1. VERIFICANDO DLLs:")
-from inference_pio.plugins.common import (
+from inference_pio.core.engine import (
     cpp_tensor_ops_c,
     hardware_config,
     async_prefetcher,

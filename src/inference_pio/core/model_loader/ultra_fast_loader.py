@@ -2252,7 +2252,7 @@ def _convert_bf16_to_float32_optimized(data: bytes) -> List[float]:
 
     # Try to use C++ library if available (fastest)
     try:
-        from inference_pio.plugins.common import bf16_converter
+        from inference_pio.models.qwen3_vl_2b.ops import bf16_converter
 
         result_ptr = bf16_converter.bf16_to_float32_batch_alloc(data, len(data))
         if result_ptr:
@@ -2302,7 +2302,7 @@ def _convert_f16_to_float32_optimized(data: bytes) -> List[float]:
 
     # Try to use C++ library if available (fastest)
     try:
-        from inference_pio.plugins.common import bf16_converter
+        from inference_pio.models.qwen3_vl_2b.ops import bf16_converter
 
         result_ptr = bf16_converter.f16_to_float32_batch_alloc(data, len(data))
         if result_ptr:
@@ -2379,7 +2379,7 @@ def _convert_bf16_to_float32(data: bytes) -> List[float]:
 
     # Try to use C++ library if available (fastest)
     try:
-        from inference_pio.plugins.common import bf16_converter
+        from inference_pio.models.qwen3_vl_2b.ops import bf16_converter
 
         result_ptr = bf16_converter.bf16_to_float32_batch_alloc(data, len(data))
         if result_ptr:
@@ -2432,7 +2432,7 @@ def _convert_f16_to_float32(data: bytes) -> List[float]:
 
     # Try to use C++ library if available (fastest)
     try:
-        from inference_pio.plugins.common import bf16_converter
+        from inference_pio.models.qwen3_vl_2b.ops import bf16_converter
 
         result_ptr = bf16_converter.f16_to_float32_batch_alloc(data, len(data))
         if result_ptr:

@@ -27,7 +27,7 @@ class TestTensorPermute(unittest.TestCase):
 
     def test_permute_nchw_to_nhwc_small(self):
         """Test NCHW to NHWC permutation with small tensor."""
-        from inference_pio.plugins.common import tensor_permute
+        from inference_pio.models.qwen3_vl_2b.ops import tensor_permute
 
         # 1x2x2x2 tensor: N=1, C=2, H=2, W=2
         # NCHW: [0, 1, 2, 3, 4, 5, 6, 7]
@@ -44,7 +44,7 @@ class TestTensorPermute(unittest.TestCase):
 
     def test_reshape_tensor(self):
         """Test tensor reshape."""
-        from inference_pio.plugins.common import tensor_permute
+        from inference_pio.models.qwen3_vl_2b.ops import tensor_permute
 
         input_data = [1.0, 2.0, 3.0, 4.0]
         output = tensor_permute.reshape_tensor(input_data, 4)
@@ -57,7 +57,7 @@ class TestMRoPE(unittest.TestCase):
 
     def test_precompute_sin_cos(self):
         """Test sin/cos precomputation."""
-        from inference_pio.plugins.common import mrope
+        from inference_pio.models.qwen3_vl_2b.ops import mrope
 
         max_pos = 4
         dim = 4
@@ -75,7 +75,7 @@ class TestMRoPE(unittest.TestCase):
 
     def test_apply_mrope(self):
         """Test MRoPE application."""
-        from inference_pio.plugins.common import mrope
+        from inference_pio.models.qwen3_vl_2b.ops import mrope
 
         B, S, H, D = 1, 2, 2, 4
         q = [1.0] * (B * S * H * D)
@@ -94,7 +94,7 @@ class TestGQA(unittest.TestCase):
 
     def test_repeat_kv_heads(self):
         """Test KV head repetition."""
-        from inference_pio.plugins.common import gqa
+        from inference_pio.models.qwen3_vl_2b.ops import gqa
 
         B, S, KV_H, D, n_rep = 1, 2, 2, 4, 2
         kv = [float(i) for i in range(B * S * KV_H * D)]
@@ -110,7 +110,7 @@ class TestDeepStack(unittest.TestCase):
 
     def test_repeat_sequence(self):
         """Test sequence repetition."""
-        from inference_pio.plugins.common import deepstack
+        from inference_pio.models.qwen3_vl_2b.ops import deepstack
 
         B, S, H, D, repeat_times = 1, 2, 2, 2, 2
         input_data = [float(i) for i in range(B * S * H * D)]
@@ -126,7 +126,7 @@ class TestPositionEmbed(unittest.TestCase):
 
     def test_precompute_sin_cos(self):
         """Test sin/cos precomputation."""
-        from inference_pio.plugins.common import position_embed
+        from inference_pio.models.qwen3_vl_2b.ops import position_embed
 
         max_pos = 10
         dim = 8
@@ -151,7 +151,7 @@ class TestActivations(unittest.TestCase):
 
     def test_silu_activation(self):
         """Test SiLU activation."""
-        from inference_pio.plugins.common import activations
+        from inference_pio.models.qwen3_vl_2b.ops import activations
 
         input_data = [-2.0, -1.0, 0.0, 1.0, 2.0]
         output = activations.silu_activation(input_data)
@@ -168,7 +168,7 @@ class TestActivations(unittest.TestCase):
 
     def test_gelu_activation(self):
         """Test GELU activation."""
-        from inference_pio.plugins.common import activations
+        from inference_pio.models.qwen3_vl_2b.ops import activations
 
         input_data = [-2.0, -1.0, 0.0, 1.0, 2.0]
         output = activations.gelu_activation(input_data)
@@ -181,7 +181,7 @@ class TestActivations(unittest.TestCase):
 
     def test_relu_activation(self):
         """Test ReLU activation."""
-        from inference_pio.plugins.common import activations
+        from inference_pio.models.qwen3_vl_2b.ops import activations
 
         input_data = [-2.0, -1.0, 0.0, 1.0, 2.0]
         output = activations.relu_activation(input_data)
@@ -197,7 +197,7 @@ class TestRMSNorm(unittest.TestCase):
 
     def test_rms_norm(self):
         """Test RMSNorm."""
-        from inference_pio.plugins.common import rms_norm
+        from inference_pio.models.qwen3_vl_2b.ops import rms_norm
 
         rows, cols = 2, 4
         input_data = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
@@ -221,7 +221,7 @@ class TestSmallMatMul(unittest.TestCase):
 
     def test_small_matmul(self):
         """Test matrix multiplication."""
-        from inference_pio.plugins.common import small_matmul
+        from inference_pio.models.qwen3_vl_2b.ops import small_matmul
 
         # A: 2x3, B: 3x2, C: 2x2
         M, N, K = 2, 2, 3
@@ -239,7 +239,7 @@ class TestSmallMatMul(unittest.TestCase):
 
     def test_batched_small_matmul(self):
         """Test batched matrix multiplication."""
-        from inference_pio.plugins.common import small_matmul
+        from inference_pio.models.qwen3_vl_2b.ops import small_matmul
 
         batch, M, N, K = 2, 2, 2, 2
         A = [float(i) for i in range(batch * M * K)]
@@ -259,7 +259,7 @@ class TestConfigLoader(unittest.TestCase):
 
     def test_parse_config_int(self):
         """Test integer parsing from JSON."""
-        from inference_pio.plugins.common import config_loader
+        from inference_pio.models.qwen3_vl_2b.ops import config_loader
 
         json_str = '{"hidden_size": 768, "num_layers": 12}'
 
@@ -271,7 +271,7 @@ class TestConfigLoader(unittest.TestCase):
 
     def test_parse_config_float(self):
         """Test float parsing from JSON."""
-        from inference_pio.plugins.common import config_loader
+        from inference_pio.models.qwen3_vl_2b.ops import config_loader
 
         json_str = '{"learning_rate": 0.0001, "dropout": 0.1}'
 
@@ -280,7 +280,7 @@ class TestConfigLoader(unittest.TestCase):
 
     def test_parse_config_string(self):
         """Test string parsing from JSON."""
-        from inference_pio.plugins.common import config_loader
+        from inference_pio.models.qwen3_vl_2b.ops import config_loader
 
         json_str = '{"model_type": "llama", "vocab_type": "bpe"}'
 
@@ -289,7 +289,7 @@ class TestConfigLoader(unittest.TestCase):
 
     def test_config_has_key(self):
         """Test key existence check."""
-        from inference_pio.plugins.common import config_loader
+        from inference_pio.models.qwen3_vl_2b.ops import config_loader
 
         json_str = '{"hidden_size": 768}'
 
@@ -302,7 +302,7 @@ class TestTokenizerHelpers(unittest.TestCase):
 
     def test_lookup_token(self):
         """Test vocabulary lookup."""
-        from inference_pio.plugins.common import tokenizer_helpers
+        from inference_pio.models.qwen3_vl_2b import tokenizer_helpers
 
         vocab = ["hello", "world", "test", "token"]
 
@@ -317,7 +317,7 @@ class TestTokenizerHelpers(unittest.TestCase):
 
     def test_lookup_tokens(self):
         """Test multiple token lookup."""
-        from inference_pio.plugins.common import tokenizer_helpers
+        from inference_pio.models.qwen3_vl_2b import tokenizer_helpers
 
         vocab = ["hello", "world", "test", "token"]
         tokens = ["hello", "world", "unknown"]

@@ -3,11 +3,36 @@ Backend utility functions for Qwen3-VL-2B tests.
 Centralized backend detection and utilities.
 """
 
+import ctypes
 import os
 from typing import List, Optional
 
 from inference_pio.core.engine.backend import HAS_CUDA
 from inference_pio.models.qwen3_vl_2b.tests.constants import MODEL_PATH
+
+
+def _opencl_available_via_ctypes() -> bool:
+    """Check OpenCL availability via ctypes (no pyopencl dependency).
+    
+    Returns:
+        True if OpenCL library can be loaded, False otherwise
+    """
+    # Try to load OpenCL library
+    if os.name == 'nt':
+        # Windows: OpenCL.dll
+        lib_names = ['OpenCL.dll']
+    else:
+        # Linux/Mac: libOpenCL.so / libOpenCL.dylib
+        lib_names = ['libOpenCL.so', 'libOpenCL.so.1', 'libOpenCL.dylib']
+    
+    for lib_name in lib_names:
+        try:
+            ctypes.CDLL(lib_name)
+            return True
+        except (OSError, FileNotFoundError):
+            continue
+    
+    return False
 
 
 def get_available_backends() -> List[str]:
@@ -22,21 +47,11 @@ def get_available_backends() -> List[str]:
     if HAS_CUDA:
         available.append("cuda:0")
 
-    # Check for OpenCL
-    try:
-        import pyopencl  # type: ignore[import-untyped]
-
-        platforms = pyopencl.get_platforms()
-        for platform in platforms:
-            devices = platform.get_devices()
-            for device in devices:
-                if device.type & pyopencl.device_type.GPU:
-                    if "intel" in platform.name.lower():
-                        available.append("opencl:intel")
-                    elif "amd" in platform.name.lower():
-                        available.append("opencl:amd")
-    except ImportError:
-        pass
+    # Check for OpenCL using ctypes (no pyopencl dependency)
+    if _opencl_available_via_ctypes():
+        # Note: Device type detection requires clGetDeviceIDs call
+        # For simplicity, we just report OpenCL is available
+        available.append("opencl")
 
     return available
 
@@ -96,9 +111,4 @@ def opencl_available() -> bool:
     Returns:
         True if OpenCL is available, False otherwise
     """
-    try:
-        import pyopencl  # type: ignore[import-untyped]
-
-        return len(pyopencl.get_platforms()) > 0
-    except ImportError:
-        return False
+    return _opencl_available_via_ctypes()

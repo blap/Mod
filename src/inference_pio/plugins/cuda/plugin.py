@@ -1,13 +1,12 @@
 """
 CUDA Plugin - Plugin CUDA Autocontido para Inference-PIO
 
-Plugin CUDA que implementa IPlugin e GPUHardwareInterface.
+Plugin CUDA que implementa IPlugin e IGPUPlugin.
 Zero dependências de common/, models/, ou outros plugins.
 
 Dependências permitidas:
-- core/engine/backend.py (Tensor, Module, CTensor)
-- plugins/base/interface.py (IPlugin)
-- plugins/base/gpu_interface.py (GPUHardwareInterface)
+- core/engine/backend.py (Tensor, Module, CTensor) - apenas se necessário
+- interfaces locais (IPlugin, IGPUPlugin)
 
 Autor: Inference-PIO Team
 Data: 2026-03-22
@@ -18,9 +17,9 @@ import logging
 import math
 from typing import Any, Dict, List, Optional, Tuple
 
-# Imports permitidos
-from ..base.interface import IPlugin
-from ..base.gpu_interface import GPUHardwareInterface
+# Imports locais - interfaces autocontidas
+from .interfaces.i_plugin import IPlugin
+from .interfaces.i_gpu_plugin import IGPUPlugin, GPUHardwareInterface
 
 # Imports internos do plugin CUDA
 from .utils.cuda_features import (
@@ -44,11 +43,11 @@ from .utils.architecture_detector import (
 logger = logging.getLogger(__name__)
 
 
-class CUDAPlugin(IPlugin, GPUHardwareInterface):
+class CUDAPlugin(IGPUPlugin):
     """
     Plugin CUDA para Inference-PIO.
 
-    Implementa interface IPlugin e GPUHardwareInterface para fornecer
+    Implementa interface IGPUPlugin para fornecer
     aceleração GPU via CUDA.
 
     Features:

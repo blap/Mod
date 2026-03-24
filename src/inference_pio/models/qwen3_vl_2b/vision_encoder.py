@@ -18,7 +18,7 @@ except ImportError:
 
 # Import vision patch merge optimization
 try:
-    from inference_pio.plugins.common.vision_patch_merge_wrapper import (
+    from inference_pio.models.qwen3_vl_2b.vision.patch_merge import (
         merge_patches_2x2,
     )
 

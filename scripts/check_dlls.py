@@ -27,7 +27,7 @@ src_dir = os.path.join(project_root, 'src')
 if src_dir not in sys.path:
     sys.path.insert(0, src_dir)
 
-from inference_pio.plugins.common.dll_validator import DLLValidator, validate_dlls
+from inference_pio.core.engine.dll_validator import DLLValidator, validate_dlls
 
 
 def setup_logging(verbose: bool):

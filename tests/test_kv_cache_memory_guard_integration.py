@@ -309,7 +309,7 @@ class TestMemoryGuardIntegration(unittest.TestCase):
         - Limite deve ser baseado em memória disponível
         """
         # Arrange
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
         
         # Act
         guard = MemoryGuard(max_memory_mb='auto')
@@ -408,7 +408,7 @@ class TestMemoryGuardIntegration(unittest.TestCase):
         - __exit__ deve retornar False (não suprimir exceptions)
         """
         # Arrange
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
         
         # Act
         guard = MemoryGuard(max_memory_mb=1024)
@@ -655,7 +655,7 @@ class TestMemoryGuardRealIntegration(unittest.TestCase):
         - Parâmetros padrão devem ser válidos
         """
         # Arrange & Act
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
         
         guard = MemoryGuard(max_memory_mb=1024)
         
@@ -674,7 +674,7 @@ class TestMemoryGuardRealIntegration(unittest.TestCase):
         - Limite deve estar entre min_limit_mb e max_limit_mb
         """
         # Arrange & Act
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
         
         guard = MemoryGuard(max_memory_mb='auto')
         
@@ -694,7 +694,7 @@ class TestMemoryGuardRealIntegration(unittest.TestCase):
         - violation_occurred deve ser False em uso normal
         """
         # Arrange
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
         
         # Act & Assert
         with MemoryGuard(max_memory_mb=1024) as guard:
@@ -713,7 +713,7 @@ class TestMemoryGuardRealIntegration(unittest.TestCase):
         - Dict deve ter chaves: initial_mb, final_mb, delta_mb, limit_mb, violation
         """
         # Arrange
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
         
         guard = MemoryGuard(max_memory_mb=1024)
         

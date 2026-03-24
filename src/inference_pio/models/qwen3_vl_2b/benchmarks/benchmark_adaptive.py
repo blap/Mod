@@ -154,7 +154,7 @@ def benchmark_memory_pressure():
     print("BENCHMARK: VERIFICAÇÃO DE PRESSÃO DE MEMÓRIA")
     print("=" * 70)
 
-    from inference_pio.plugins.common.memory_manager_wrapper import check_memory_pressure
+    from inference_pio.core.engine.memory_manager_wrapper import check_memory_pressure
 
     # Múltiplas verificações
     start = time.time()

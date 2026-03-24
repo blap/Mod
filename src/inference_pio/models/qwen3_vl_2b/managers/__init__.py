@@ -1,10 +1,21 @@
 """
 Qwen3-VL-2B Managers Package
 
-Manager implementations for Qwen3-VL-2B model.
+Gerenciadores para o modelo Qwen3-VL-2B:
+- KV Cache Manager
+- Token Cache Manager
+- Memory Manager
 """
 
-from .kv_cache import KVCacheManager
-from .memory import MemoryManager
+from inference_pio.models.qwen3_vl_2b.kv_cache_manager import KVCacheManager, get_kv_cache_manager
 
-__all__ = ["KVCacheManager", "MemoryManager"]
+try:
+    from inference_pio.models.qwen3_vl_2b.token_cache import TokenCacheManager
+except ImportError:
+    TokenCacheManager = None
+
+__all__ = [
+    "KVCacheManager",
+    "get_kv_cache_manager",
+    "TokenCacheManager",
+]

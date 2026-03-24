@@ -1,9 +1,15 @@
 """
-Layers para OpenCL Plugin
+OpenCL Layers Package
+
+Layer implementations for OpenCL plugin.
 """
 
-from inference_pio.plugins.opencl.layers.mlp import OpenCLMlpLayer
-from inference_pio.plugins.opencl.layers.attention import OpenCLAttentionLayer
-from inference_pio.plugins.opencl.layers.norm import OpenCLRMSNorm
+from .mlp import OpenCLMlpLayer
+from .attention import OpenCLAttentionLayer
+from .norm import OpenCLRMSNorm
 
-__all__ = ["OpenCLMlpLayer", "OpenCLAttentionLayer", "OpenCLRMSNorm"]
+__all__ = [
+    "OpenCLMlpLayer",
+    "OpenCLAttentionLayer",
+    "OpenCLRMSNorm",
+]

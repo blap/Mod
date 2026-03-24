@@ -30,16 +30,16 @@ logger = logging.getLogger(__name__)
 
 # Importar Memory Guardian - com fallback seguro
 try:
-    from inference_pio.plugins.common.memory_guardian_wrapper import (
+    from inference_pio.core.engine.memory_guardian_wrapper import (
         get_adaptive_batch_size,
         get_available_ram_mb,
         get_memory_limit_mb,
         get_memory_mb,
     )
-    from inference_pio.plugins.common.memory_guardian_wrapper import (
+    from inference_pio.core.engine.memory_guardian_wrapper import (
         initialize as initialize_memory_guardian,
     )
-    from inference_pio.plugins.common.memory_guardian_wrapper import (
+    from inference_pio.core.engine.memory_guardian_wrapper import (
         is_critical,
     )
 

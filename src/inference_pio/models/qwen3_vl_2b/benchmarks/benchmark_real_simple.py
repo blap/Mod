@@ -35,7 +35,7 @@ def get_hardware_info() -> Dict[str, Any]:
     }
 
     try:
-        from inference_pio.plugins.common.hardware_config_wrapper import (
+        from inference_pio.core.engine.hardware_config_wrapper import (
             get_cuda_compute_capability,
             get_cuda_device_count,
             get_cuda_memory_mb,

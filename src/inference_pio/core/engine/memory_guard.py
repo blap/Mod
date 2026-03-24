@@ -148,21 +148,21 @@ def protect_cpp_operation(func, max_memory_mb=1024, fallback=None):
 
 def get_memory_guardian_limit():
     try:
-        from inference_pio.plugins.common.memory_guardian_wrapper import get_memory_limit_mb
+        from inference_pio.core.engine.memory_guardian_wrapper import get_memory_limit_mb
         return get_memory_limit_mb()
     except:
         return 1024
 
 def is_memory_critical():
     try:
-        from inference_pio.plugins.common.memory_guardian_wrapper import is_critical
+        from inference_pio.core.engine.memory_guardian_wrapper import is_critical
         return is_critical()
     except:
         return False
 
 def adaptive_memory_guard(max_memory_mb=None):
     try:
-        from inference_pio.plugins.common.memory_guardian_wrapper import get_memory_limit_mb, get_available_ram_mb
+        from inference_pio.core.engine.memory_guardian_wrapper import get_memory_limit_mb, get_available_ram_mb
         dynamic_limit = get_memory_limit_mb()
         available = get_available_ram_mb()
         adaptive_limit = min(dynamic_limit, int(available * 0.5)) if available  else dynamic_limit

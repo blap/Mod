@@ -35,6 +35,13 @@ FusedOperations Integration:
 - FusedOperations.fused_mlp for SwiGLU MLP
 - FusedOperations.fused_qkv_projection for QKV projections
 - Automatic fallback to Python implementations
+
+Legacy file - components have been migrated to layers/
+
+For new code, use:
+    from inference_pio.models.qwen3_vl_2b.layers import Qwen3VLGQAAttention
+
+This file remains for backward compatibility.
 """
 
 import ctypes
@@ -64,9 +71,8 @@ def _get_backend_components():
 
 
 def _get_rotary_embeddings():
-    """Lazy import rotary embeddings."""
-    from .rotary_embeddings.interleaved_mrope import Qwen3VLRotaryEmbedding
-
+    """Lazy import rotary embeddings - now uses local layer."""
+    # Already imported from local layers
     return Qwen3VLRotaryEmbedding
 
 
@@ -672,7 +678,7 @@ class Qwen3VLGQAAttention(Module):
         out = Tensor([B, S, H, D])
 
         # Use optimized C++ library
-        from inference_pio.plugins.common import gqa
+        from inference_pio.models.qwen3_vl_2b.ops import gqa
 
         # Flatten tensor data for GQA library
         x_list = x.to_list()
@@ -861,7 +867,7 @@ class Qwen3VLGQAAttention(Module):
         Returns:
             Attention output [B, H, S_q, D]
         """
-        from inference_pio.plugins.common import small_matmul
+        from inference_pio.models.qwen3_vl_2b.ops import small_matmul
 
         # Get dimensions
         B, H, S_q, D = q.shape[0], q.shape[1], q.shape[2], q.shape[3]
@@ -1377,7 +1383,7 @@ class Qwen3VLDecoderLayer(Module):
 
     def _repeat_sequence(self, x: Tensor, repeat_factor: int, dim: int = 1) -> Tensor:
         """Repeat tensor along a dimension using C++ deepstack."""
-        from inference_pio.plugins.common import deepstack
+        from inference_pio.models.qwen3_vl_2b.ops import deepstack
 
         shape = x.shape
         B, S, D = shape[0], shape[1], shape[2]

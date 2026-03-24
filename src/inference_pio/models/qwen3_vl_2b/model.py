@@ -177,7 +177,7 @@ class Qwen3VL2BModel(Module):
         """Initialize optimized model (C++ memory management)."""
         # Import C++ optimization wrappers
         try:
-            from inference_pio.plugins.common.cpp_optimizations_wrapper import (
+            from inference_pio.core.engine.cpp_optimizations_wrapper import (
                 ActivationCheckpoint,
                 CpuOffloadManager,
                 LayerwiseExecutor,

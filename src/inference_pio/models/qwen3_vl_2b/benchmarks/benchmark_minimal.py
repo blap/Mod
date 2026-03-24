@@ -30,7 +30,7 @@ def get_hardware_info():
     }
 
     try:
-        from inference_pio.plugins.common.hardware_config_wrapper import (
+        from inference_pio.core.engine.hardware_config_wrapper import (
             get_cuda_memory_mb,
             get_estimated_tps,
             get_recommended_cpu_threads,

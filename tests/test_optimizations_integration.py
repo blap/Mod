@@ -400,7 +400,7 @@ class TestMemoryGuardIntegration(OptimizationTestBase):
 
     def test_memory_guard_auto_calculates_limit(self):
         """MemoryGuard calcula limite automático."""
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
 
         guard = MemoryGuard(max_memory_mb='auto')
         self.assertTrue(guard.auto_calculated, "Deve marcar como auto calculado")
@@ -409,7 +409,7 @@ class TestMemoryGuardIntegration(OptimizationTestBase):
 
     def test_memory_guard_detects_violation(self):
         """MemoryGuard detecta violação de limite."""
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
 
         guard = MemoryGuard(max_memory_mb=1)
         with guard:
@@ -418,7 +418,7 @@ class TestMemoryGuardIntegration(OptimizationTestBase):
 
     def test_memory_guard_forces_gc_on_violation(self):
         """MemoryGuard força GC em violação."""
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
 
         guard = MemoryGuard(
             max_memory_mb='auto',
@@ -549,7 +549,7 @@ class TestAllOptimizationsCombined(OptimizationTestBase):
 
     def test_all_optimizations_enabled_simultaneously(self):
         """Todas otimizações funcionam juntas."""
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
 
         with patch('inference_pio.models.qwen3_0_6b.managers.kv_cache.Tensor'):
             from inference_pio.models.qwen3_0_6b.managers.kv_cache import KVCacheManager
@@ -664,7 +664,7 @@ class TestOptimizationConfiguration(OptimizationTestBase):
 
     def test_memory_guard_config_defaults(self):
         """Config default de MemoryGuard."""
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
 
         guard = MemoryGuard()
         self.assertTrue(guard.auto_calculated, "Deve ser auto por default")
@@ -737,7 +737,7 @@ class TestOptimizationEdgeCases(OptimizationTestBase):
 
     def test_memory_guard_zero_limit(self):
         """MemoryGuard com limite zero."""
-        from inference_pio.plugins.common.memory_guard import MemoryGuard
+        from inference_pio.core.engine.memory_guard import MemoryGuard
 
         guard = MemoryGuard(max_memory_mb=0)
         self.assertEqual(guard.max_memory_mb, 0)

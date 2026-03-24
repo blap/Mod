@@ -31,7 +31,7 @@ CPP_BACKEND_AVAILABLE = False
 
 # Tentar carregar backend C++
 try:
-    from inference_pio.plugins.common.kv_cache_manager_wrapper import (
+    from inference_pio.models.qwen3_vl_2b.managers.kv_cache_manager import (
         KVCache as CPPKVCache,
         get_version as get_cpp_version,
     )

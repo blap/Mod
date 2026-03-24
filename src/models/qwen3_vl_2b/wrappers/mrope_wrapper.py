@@ -4,7 +4,7 @@ MRoPE - Multi-dimensional Rotary Position Embeddings
 Python wrapper for C++ mrope.dll implementation.
 
 Usage:
-    from inference_pio.plugins.common import mrope
+    from inference_pio.models.qwen3_vl_2b.ops import mrope
 
     # Apply MRoPE to Q and K tensors
     mrope.apply_mrope(q_list, k_list, B, H, S, D, cos_t, sin_t, cos_h, sin_h, cos_w, sin_w, position_ids)

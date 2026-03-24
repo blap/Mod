@@ -43,17 +43,17 @@ from inference_pio.models.qwen3_vl_2b.utils.mixins import ClearMixin
 
 # KV Cache Manager and Token Cache imports - SEM FALLBACK
 # Se DLL nao estiver disponivel, erro fatal
-from inference_pio.plugins.common.kv_cache_manager_wrapper import KVCache
+from inference_pio.models.qwen3_vl_2b.managers.kv_cache_manager import KVCache
 
 # Speculative Decoding import - SEM FALLBACK
-from inference_pio.plugins.common.speculative_decode_wrapper import (
+from inference_pio.models.qwen3_vl_2b.utils.speculative_decode import (
     generate_draft_tokens,
     verify_draft_tokens,
 )
-from inference_pio.plugins.common.token_cache_wrapper import (
+from inference_pio.models.qwen3_vl_2b.managers.token_cache import (
     find_prefix_match,
 )
-from inference_pio.plugins.common.token_cache_wrapper import (
+from inference_pio.models.qwen3_vl_2b.managers.token_cache import (
     rolling_hash,
 )
 

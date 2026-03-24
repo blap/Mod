@@ -13,6 +13,8 @@ Usage:
 """
 
 import logging
+import math
+import random
 import sys
 import unittest
 from pathlib import Path
@@ -22,6 +24,29 @@ project_root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 logger = logging.getLogger(__name__)
+
+
+def _generate_random_logits(length: int, mean: float = 0.0, std: float = 1.0) -> list:
+    """Gerar lista de logits aleatórios com distribuição normal aproximada.
+    
+    Args:
+        length: Tamanho da lista
+        mean: Média da distribuição
+        std: Desvio padrão
+        
+    Returns:
+        Lista de floats aleatórios (logits)
+    """
+    # Usar Box-Muller transform para gerar distribuição normal
+    result = []
+    for _ in range(length):
+        u1 = random.random()
+        u2 = random.random()
+        # Evitar log(0)
+        u1 = max(u1, 1e-10)
+        z = math.sqrt(-2.0 * math.log(u1)) * math.cos(2.0 * math.pi * u2)
+        result.append(mean + std * z)
+    return result
 
 
 class TestSpeculativeDecoderCreation(unittest.TestCase):
@@ -86,12 +111,10 @@ class TestSpeculativeDecoderSpeculate(unittest.TestCase):
 
     def test_speculate_returns_tokens(self):
         """Testar se speculate retorna tokens."""
-        import numpy as np
-
         # Criar logits aleatórios [k * vocab_size] para k posições
         k = 5
-        logits = np.random.randn(k * 151936).astype(np.float32)
-        logits_list = logits.tolist()
+        logits = _generate_random_logits(k * 151936)
+        logits_list = logits
 
         tokens = self.decoder.speculate(logits_list)
 
@@ -101,11 +124,9 @@ class TestSpeculativeDecoderSpeculate(unittest.TestCase):
 
     def test_speculate_returns_valid_token_ids(self):
         """Testar se speculate retorna IDs de tokens válidos."""
-        import numpy as np
-
         k = 5
-        logits = np.random.randn(k * 151936).astype(np.float32)
-        logits_list = logits.tolist()
+        logits = _generate_random_logits(k * 151936)
+        logits_list = logits
 
         tokens = self.decoder.speculate(logits_list)
 
@@ -116,12 +137,10 @@ class TestSpeculativeDecoderSpeculate(unittest.TestCase):
 
     def test_speculate_with_input_len(self):
         """Testar speculate com input_len explícito."""
-        import numpy as np
-
         # Criar logits para múltiplas posições [input_len * vocab_size]
         input_len = 3
-        logits = np.random.randn(input_len * 151936).astype(np.float32)
-        logits_list = logits.tolist()
+        logits = _generate_random_logits(input_len * 151936)
+        logits_list = logits
 
         tokens = self.decoder.speculate(logits_list, input_len=input_len)
 
@@ -143,14 +162,12 @@ class TestSpeculativeDecoderVerify(unittest.TestCase):
 
     def test_verify_returns_accepted_count(self):
         """Testar se verify retorna número de tokens aceitos."""
-        import numpy as np
-
         # Criar draft tokens
         draft_tokens = [100, 200, 300, 400, 500]
 
         # Criar target logits [draft_count * vocab_size]
-        target_logits = np.random.randn(5 * 151936).astype(np.float32)
-        target_logits_list = target_logits.tolist()
+        target_logits = _generate_random_logits(5 * 151936)
+        target_logits_list = target_logits
 
         accepted = self.decoder.verify(draft_tokens, target_logits_list)
 

@@ -120,7 +120,7 @@ def get_hardware_info() -> Dict[str, Any]:
 
     # Memory Guardian
     try:
-        from inference_pio.plugins.common.memory_guardian_wrapper import (
+        from inference_pio.core.engine.memory_guardian_wrapper import (
             get_available_ram_mb,
             get_hardware_class,
             get_memory_limit_mb,
@@ -136,7 +136,7 @@ def get_hardware_info() -> Dict[str, Any]:
 
     # Hardware Config Wrapper (fallback)
     try:
-        from inference_pio.plugins.common.hardware_config_wrapper import (
+        from inference_pio.core.engine.hardware_config_wrapper import (
             get_cuda_memory_mb,
             get_estimated_tps,
             get_recommended_cpu_threads,
@@ -145,7 +145,7 @@ def get_hardware_info() -> Dict[str, Any]:
         hardware["cpu_threads"] = get_recommended_cpu_threads()
 
         if not hardware["cuda_available"]:
-            from inference_pio.plugins.common.hardware_config_wrapper import (
+            from inference_pio.core.engine.hardware_config_wrapper import (
                 is_cuda_available,
             )
             hardware["cuda_available"] = is_cuda_available()
@@ -256,7 +256,7 @@ def benchmark_generation_with_generator(num_tokens: int = 5) -> Dict[str, Any]:
     print("[INFO] Usando Qwen3VLGenerator com TODAS otimizacoes + GPU/CUDA")
 
     from inference_pio.models.qwen3_vl_2b import Qwen3VLGenerator
-    from inference_pio.plugins.common.memory_guardian_wrapper import (
+    from inference_pio.core.engine.memory_guardian_wrapper import (
         get_adaptive_batch_size,
         get_available_ram_mb,
         get_memory_limit_mb,

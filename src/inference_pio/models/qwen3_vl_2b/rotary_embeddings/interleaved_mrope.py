@@ -114,7 +114,7 @@ class InterleavedMRoPE(Module):
         t_dim, h_dim, w_dim = self.mrope_section
 
         # Use C++ mrope for precomputation
-        from inference_pio.plugins.common import mrope as mrope_cpp
+        from inference_pio.models.qwen3_vl_2b.ops import mrope as mrope_cpp
 
         # Precompute for each dimension
         if t_dim > 0:

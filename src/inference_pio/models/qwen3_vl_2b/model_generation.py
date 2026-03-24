@@ -49,7 +49,7 @@ from inference_pio.plugins.cpu.cpp_tensor_ops_wrapper import softmax as cpp_soft
 
 # Import KV cache prefix matching for optimization
 try:
-    from inference_pio.plugins.common.kv_cache_prefix_wrapper import (
+    from inference_pio.core.engine.kv_cache_prefix_wrapper import (
         compute_prefix_hash,
         find_prefix,
         store_prefix,

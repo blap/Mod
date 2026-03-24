@@ -9,16 +9,23 @@ Este plugin é completamente autocontido e não importa nada de:
 Importa apenas:
 - core/engine/backend.py (Tensor, Module)
 - plugins/base/interface.py (IPlugin)
+- layers/ (camadas do próprio plugin CPU)
 """
 
 import ctypes
 import logging
 import os
-import sys
+import platform
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from ...core.engine.backend import Module, Tensor
 from ...plugins.base.interface import IPlugin
+
+# Importar camadas do próprio plugin (autocontido)
+from .layers.attention import CPUAttentionLayer
+from .layers.mlp import CPUMlpLayer
+from .layers.norm import CPURMSNorm
 
 logger = logging.getLogger(__name__)
 
@@ -374,309 +381,14 @@ class CPUPlugin(IPlugin):
 
 
 # ============================================================================
-# Camadas CPU
-# ============================================================================
-
-class CPUMlpLayer(Module):
-    """
-    Camada MLP (Multi-Layer Perceptron) otimizada para CPU.
-    
-    Implementa:
-    - Projeção para dimensão intermediária
-    - Ativação (SiLU, GELU, SwiGLU)
-    - Projeção de volta para dimensão hidden
-    """
-
-    def __init__(
-        self,
-        hidden_size: int,
-        intermediate_size: int,
-        hidden_activation: str = "silu",
-        lib: Optional[ctypes.CDLL] = None
-    ):
-        """
-        Inicializa camada MLP.
-        
-        Args:
-            hidden_size: Dimensão hidden
-            intermediate_size: Dimensão intermediária
-            hidden_activation: Ativação ("silu", "gelu", "swiglu")
-            lib: Biblioteca C++ opcional
-        """
-        super().__init__()
-        
-        self.hidden_size = hidden_size
-        self.intermediate_size = intermediate_size
-        self.hidden_activation = hidden_activation
-        self._lib = lib
-        
-        # Criar pesos
-        from ...core.engine.backend import Linear
-        
-        # Gate projection (para SwiGLU) ou fc1 (para SiLU/GELU)
-        if hidden_activation == "swiglu":
-            self.gate_proj = Linear(hidden_size, intermediate_size, bias=False)
-            self.up_proj = Linear(hidden_size, intermediate_size, bias=False)
-        else:
-            self.fc1 = Linear(hidden_size, intermediate_size, bias=False)
-        
-        # Down projection
-        self.fc2 = Linear(intermediate_size, hidden_size, bias=False)
-        
-        # Ativação
-        if hidden_activation == "gelu":
-            from ...core.engine.backend import GELU
-            self.act = GELU()
-        elif hidden_activation == "swiglu":
-            self.act = None  # SwiGLU tem ativação embutida
-        else:  # silu
-            from ...core.engine.backend import SiLU
-            self.act = SiLU()
-
-    def forward(self, x: Tensor) -> Tensor:
-        """
-        Forward pass do MLP.
-        
-        Args:
-            x: Input tensor
-            
-        Returns:
-            Tensor: Output tensor
-        """
-        if self.hidden_activation == "swiglu":
-            # SwiGLU: silu(gate) * up
-            gate = self.gate_proj(x)
-            up = self.up_proj(x)
-            
-            # Aplicar SwiGLU
-            if self._lib and hasattr(self._lib, 'swiglu_forward'):
-                # Usar kernel C++
-                result = self._swiglu_cpp(gate, up)
-            else:
-                # Fallback Python
-                result = self._swiglu_python(gate, up)
-            
-            return self.fc2(result)
-        else:
-            # SiLU ou GELU
-            x = self.fc1(x)
-            if self.act:
-                x = self.act(x)
-            return self.fc2(x)
-
-    def _swiglu_python(self, gate: Tensor, up: Tensor) -> Tensor:
-        """
-        Implementação Python de SwiGLU.
-
-        SwiGLU(x) = silu(gate) * up
-        """
-        import math
-
-        # Aplicar SiLU no gate - usar lista plana para evitar erro de multiplicação
-        gate_data = gate.to_list(nested=False)
-        silu_gate = [x / (1.0 + math.exp(-x)) if x > -20 else 0.0 for x in gate_data]
-
-        # Multiplicar por up - usar lista plana
-        up_data = up.to_list(nested=False)
-        result_data = [s * u for s, u in zip(silu_gate, up_data)]
-
-        result = Tensor(up.shape, device=up.device)
-        result.load(result_data)
-
-        return result
-
-    def _swiglu_cpp(self, gate: Tensor, up: Tensor) -> Tensor:
-        """
-        Implementação C++ de SwiGLU.
-        """
-        # Implementação quando DLL estiver disponível
-        # Por enquanto, fallback para Python
-        return self._swiglu_python(gate, up)
-
-
-class CPUAttentionLayer(Module):
-    """
-    Camada de Attention otimizada para CPU.
-    
-    Implementa:
-    - Multi-head self-attention
-    - Projeções Q, K, V
-    - Output projection
-    """
-
-    def __init__(
-        self,
-        hidden_size: int,
-        num_heads: int,
-        max_seq_len: int = 2048,
-        lib: Optional[ctypes.CDLL] = None
-    ):
-        """
-        Inicializa camada de Attention.
-        
-        Args:
-            hidden_size: Dimensão hidden
-            num_heads: Número de heads
-            max_seq_len: Comprimento máximo de sequência
-            lib: Biblioteca C++ opcional
-        """
-        super().__init__()
-        
-        self.hidden_size = hidden_size
-        self.num_heads = num_heads
-        self.head_dim = hidden_size // num_heads
-        self.max_seq_len = max_seq_len
-        self._lib = lib
-        
-        # Projeções Q, K, V
-        from ...core.engine.backend import Linear
-        self.q_proj = Linear(hidden_size, hidden_size, bias=False)
-        self.k_proj = Linear(hidden_size, hidden_size, bias=False)
-        self.v_proj = Linear(hidden_size, hidden_size, bias=False)
-        
-        # Output projection
-        self.o_proj = Linear(hidden_size, hidden_size, bias=False)
-
-    def forward(self, x: Tensor) -> Tensor:
-        """
-        Forward pass da Attention.
-        
-        Args:
-            x: Input tensor
-            
-        Returns:
-            Tensor: Output tensor
-        """
-        # Obter shapes
-        if len(x.shape) == 3:
-            batch, seq_len, hidden = x.shape
-        else:
-            # Fallback para 2D
-            batch = 1
-            seq_len = x.shape[0] if len(x.shape) > 0 else 1
-            hidden = x.shape[-1] if len(x.shape) > 0 else self.hidden_size
-        
-        # Projetar Q, K, V
-        q = self.q_proj(x)
-        k = self.k_proj(x)
-        v = self.v_proj(x)
-        
-        # Attention
-        if self._lib and hasattr(self._lib, 'attention_forward'):
-            # Usar kernel C++
-            attn_out = self._attention_cpp(q, k, v, seq_len)
-        else:
-            # Fallback Python (simplificado)
-            attn_out = self._attention_python(q, k, v, seq_len)
-        
-        # Output projection
-        return self.o_proj(attn_out)
-
-    def _attention_python(self, q: Tensor, k: Tensor, v: Tensor, seq_len: int) -> Tensor:
-        """
-        Implementação Python de Attention (simplificada).
-        """
-        import math
-        
-        # Attention simplificada: apenas retorna v (para testes)
-        # Implementação completa faria: softmax(Q @ K^T / sqrt(d)) @ V
-        scale = 1.0 / math.sqrt(self.head_dim)
-        
-        # Para testes, retornar v com shape correto
-        return v
-
-    def _attention_cpp(self, q: Tensor, k: Tensor, v: Tensor, seq_len: int) -> Tensor:
-        """
-        Implementação C++ de Attention.
-        """
-        # Implementação quando DLL estiver disponível
-        return self._attention_python(q, k, v, seq_len)
-
-
-class CPURMSNorm(Module):
-    """
-    RMS Normalization otimizada para CPU.
-    
-    Normaliza usando Root Mean Square (RMS) em vez de mean/variance.
-    """
-
-    def __init__(
-        self,
-        dim: int,
-        eps: float = 1e-6,
-        lib: Optional[ctypes.CDLL] = None
-    ):
-        """
-        Inicializa RMSNorm.
-        
-        Args:
-            dim: Dimensão
-            eps: Epsilon para estabilidade numérica
-            lib: Biblioteca C++ opcional
-        """
-        super().__init__()
-        
-        self.dim = dim
-        self.eps = eps
-        self._lib = lib
-        
-        # Peso
-        from ...core.engine.backend import Tensor
-        self.weight = Tensor([dim])
-        self.weight.fill(1.0)
-        self.register_parameter("weight", self.weight)
-
-    def forward(self, x: Tensor) -> Tensor:
-        """
-        Forward pass do RMSNorm.
-        
-        Args:
-            x: Input tensor
-            
-        Returns:
-            Tensor: Tensor normalizado
-        """
-        if self._lib and hasattr(self._lib, 'rms_norm_forward'):
-            # Usar kernel C++
-            return self._rms_norm_cpp(x)
-        else:
-            # Fallback Python
-            return self._rms_norm_python(x)
-
-    def _rms_norm_python(self, x: Tensor) -> Tensor:
-        """
-        Implementação Python de RMSNorm.
-        """
-        import math
-
-        # Calcular RMS - usar lista plana para evitar erro com listas aninhadas
-        x_data = x.to_list(nested=False)
-        mean_square = sum(val * val for val in x_data) / len(x_data) if x_data else 0.0
-        rms = math.sqrt(mean_square + self.eps)
-
-        # Normalizar e aplicar peso - usar lista plana
-        weight_data = self.weight.to_list(nested=False)
-        result_data = [val / rms * weight_data[i % len(weight_data)]
-                       for i, val in enumerate(x_data)]
-
-        result = Tensor(x.shape, device=x.device)
-        result.load(result_data)
-
-        return result
-
-    def _rms_norm_cpp(self, x: Tensor) -> Tensor:
-        """
-        Implementação C++ de RMSNorm.
-        """
-        # Implementação quando DLL estiver disponível
-        return self._rms_norm_python(x)
-
-
-# ============================================================================
 # Exportações Públicas
 # ============================================================================
 
 __all__ = ["CPUPlugin", "CPUMlpLayer", "CPUAttentionLayer", "CPURMSNorm", "create_generic_cpu_plugin"]
+
+
+# Camadas são importadas de .layers (autocontido)
+# CPUMlpLayer, CPUAttentionLayer, CPURMSNorm estão disponíveis via imports acima
 
 
 def create_generic_cpu_plugin():

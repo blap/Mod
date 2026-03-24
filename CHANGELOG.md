@@ -5,6 +5,92 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-03-24
+
+### Added
+
+- **Scripts de migração e limpeza**
+  - `scripts/verify_common_imports.py`: Verifica imports restantes de plugins/common/
+  - `scripts/batch_copy_common.py`: Copia arquivos em lote para novos destinos
+  - `scripts/update_common_imports.py`: Atualiza imports no código fonte
+  - `scripts/delete_common_safe.py`: Deleta plugins/common/ com validação e backup
+  - `scripts/cleanup_final.py`: Limpeza final de diretórios residuais
+  - `scripts/analyze_fallbacks.py`: Analisa fallbacks no código
+
+- **Relatórios de migração**
+  - `PLUGINS_COMMON_DELETION_REPORT.md`: Relatório detalhado da deleção
+  - `FASE6_CLEANUP_REPORT.md`: Relatório de limpeza final
+  - `FASE6_LIMPEZA_FINAL_REPORT.md`: Relatório consolidado da Fase 6
+
+### Changed
+
+- **Migração de plugins/common/** - Estrutura autocontida
+  - 47 arquivos migrados para destinos específicos
+  - 140+ imports atualizados no código fonte
+  - Zero imports de plugins/common/ restantes
+
+- **Infraestrutura → core/engine/**
+  - hardware_config_wrapper.py
+  - memory_manager_wrapper.py
+  - memory_guardian_wrapper.py
+  - batch_scheduler_wrapper.py
+  - pipeline_parallel_wrapper.py
+  - pipeline_heterogeneous_wrapper.py
+  - heterogeneous_autoconfig.py
+  - kv_cache_prefix_wrapper.py
+  - early_exit_wrapper.py
+  - cpp_array_ops_wrapper.py
+  - cpp_linalg_wrapper.py
+  - cpp_fused_wrapper.py
+  - cpp_optimizations_wrapper.py
+  - cpp_loader_wrappers.py
+  - cpp_backend.py
+  - dll_validator.py
+  - hardware_classifier.py
+  - cuda_async_prefetch.py
+
+- **Operações → models/qwen3_vl_2b/ops/**
+  - gqa.py, deepstack.py, mrope.py
+  - small_matmul.py, sampling_ops.py, rms_norm.py
+  - position_embed.py, tensor_permute.py, tensor_slice.py
+  - activations.py, bf16_converter.py, bilinear_interp.py
+  - byte_conversion.py, config_loader.py, lm_head_matmul.py
+  - merger_mlp_wrapper.py, softmax_cpp.py, temperature_scaling.py
+  - weight_layout_opt_wrapper.py, attention_tensor_direct_wrapper.py
+  - swiglu_tensor_direct_wrapper.py
+
+- **Vision → models/qwen3_vl_2b/vision/**
+  - patch_merge.py, adaptive_tokens.py
+
+- **Tokenizer → models/qwen3_vl_2b/**
+  - tokenizer_cpp.py, tokenizer_lib.py, tokenizer_helpers.py
+
+- **Managers → models/qwen3_vl_2b/managers/**
+  - kv_cache_manager.py, token_cache.py
+
+- **Utils → models/qwen3_vl_2b/utils/**
+  - speculative_decode.py
+
+### Removed
+
+- **plugins/common/** - Diretório deletado (382 arquivos, 237.36 MB)
+- **plugins/common_backup/** - Backup de migração deletado (324 arquivos, 236.54 MB)
+- **src/src/** - Artefato de cópia duplicada deletado (47 arquivos, 0.51 MB)
+- **Fallbacks obsoletos** - Identificados 675 ocorrências para avaliação
+- **Código morto** - __pycache__, arquivos *.bak, *.backup, *.old
+
+### Fixed
+
+- Imports circular em plugins/common/
+- Dependências duplicadas entre plugins
+- Fallbacks redundantes em plugins GPU
+
+### Technical Debt
+
+- Fallbacks de implementação em plugins GPU identificados (675 ocorrências)
+- Avaliação contínua necessária para remoção segura
+- Validação em produção recomendada antes de remover fallbacks críticos
+
 ## [2.0.0] - 2026-03-13
 
 ### Added

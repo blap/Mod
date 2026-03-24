@@ -30,7 +30,7 @@ from typing import Dict, List, Optional, Union
 
 # Import C++ tokenizer wrapper
 try:
-    from inference_pio.plugins.common.cpp_tokenizer_wrapper import CppTokenizer, cpp_tokenizer
+    from inference_pio.models.qwen3_vl_2b.tokenizer_cpp import CppTokenizer, cpp_tokenizer
 
     CPP_TOKENIZER_AVAILABLE = True
 except ImportError:
@@ -40,7 +40,7 @@ except ImportError:
 
 # Import libtokenizer wrapper (preferred)
 try:
-    from inference_pio.plugins.common.libtokenizer_wrapper import LibTokenizer, lib_tokenizer
+    from inference_pio.models.qwen3_vl_2b.tokenizer_lib import LibTokenizer, lib_tokenizer
 
     LIB_TOKENIZER_AVAILABLE = True
 except ImportError:

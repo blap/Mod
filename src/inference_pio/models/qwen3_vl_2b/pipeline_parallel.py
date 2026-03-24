@@ -43,7 +43,7 @@ from inference_pio.models.qwen3_vl_2b.utils.mixins import ClearMixin, StatsReset
 from inference_pio.plugins.cpu.cpp_tensor_ops_wrapper import (
     zeros,
 )
-from inference_pio.plugins.common.pipeline_heterogeneous_wrapper import (
+from inference_pio.core.engine.pipeline_heterogeneous_wrapper import (
     get_pipeline_heterogeneous,
 )
 
@@ -403,7 +403,7 @@ class HeterogeneousGPUModel(StatsResetMixin, ClearMixin):
     def _init_auto_config(self):
         """Initialize auto-configuration based on VRAM."""
         try:
-            from inference_pio.plugins.common.heterogeneous_autoconfig import calculate_auto_split
+            from inference_pio.core.engine.heterogeneous_autoconfig import calculate_auto_split
 
             config = calculate_auto_split(total_layers=self.num_layers, verbose=True)
 

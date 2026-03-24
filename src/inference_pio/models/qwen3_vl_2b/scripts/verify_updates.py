@@ -47,7 +47,7 @@ def check_model_config():
 
 def check_hardware_config():
     """Check if hardware_config.dll is available."""
-    from inference_pio.plugins.common import hardware_config
+    from inference_pio.core.engine import hardware_config
 
     return hardware_config is not None
 

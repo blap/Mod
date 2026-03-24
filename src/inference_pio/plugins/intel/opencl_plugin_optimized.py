@@ -717,64 +717,31 @@ class OpenCLContext:
     def initialize(self) -> bool:
         """Initialize OpenCL context for Intel GPU."""
         try:
-            import pyopencl as cl
-
-            self._cl = cl
-
-            # Find Intel platform
-            platforms = cl.get_platforms()
-            intel_platform = None
-
-            for platform in platforms:
-                if "intel" in platform.name.lower():
-                    intel_platform = platform
-                    logger.info(f"Found Intel OpenCL platform: {platform.name}")
-                    break
-
-            if not intel_platform:
-                for platform in platforms:
-                    devices = platform.get_devices()
-                    for device in devices:
-                        if device.type & cl.device_type.GPU:
-                            intel_platform = platform
-                            logger.info(f"Using GPU platform: {platform.name}")
-                            break
-                    if intel_platform:
-                        break
-
-            if not intel_platform:
-                logger.warning("No suitable OpenCL platform found")
+            # Use ctypes wrapper instead of pyopencl
+            from inference_pio.plugins.intel.opencl_ctypes import OpenCLWrapper
+            
+            cl_wrapper = OpenCLWrapper()
+            
+            if not cl_wrapper.initialize():
+                logger.warning("Failed to initialize OpenCL via ctypes")
                 return False
-
-            self.platform = intel_platform
-
-            # Get GPU device
-            devices = self.platform.get_devices(device_type=cl.device_type.GPU)
-            if not devices:
-                devices = self.platform.get_devices()
-
-            if not devices:
-                logger.warning("No OpenCL devices found")
-                return False
-
-            self.device = devices[0]
-            logger.info(f"Using OpenCL device: {self.device.name}")
-
-            # Store device properties for optimization
-            self._max_work_group_size = self.device.max_work_group_size
-            self._local_mem_size = self.device.local_mem_size
-            self._compute_units = self.device.max_compute_units
-
-            # Create context and queue with profiling
-            self.context = cl.Context([self.device])
-            self.queue = cl.CommandQueue(self.context)
-
+            
+            # Store wrapper instance for later use
+            self._cl_wrapper = cl_wrapper
+            self.platform = cl_wrapper.platform
+            self.device = cl_wrapper.device
+            self.context = cl_wrapper.context
+            self.queue = cl_wrapper.queue
+            
+            # Device-specific optimizations (using estimated values for ctypes)
+            self._max_work_group_size = 256  # Typical value
+            self._local_mem_size = 65536  # 64 KB typical
+            self._compute_units = 24  # Typical for Intel Iris Xe
+            
+            logger.info(f"Using OpenCL device via ctypes")
             self._initialized = True
             return True
 
-        except ImportError:
-            logger.warning("pyopencl not installed")
-            return False
         except Exception as e:
             logger.error(f"Failed to initialize OpenCL: {e}")
             return False

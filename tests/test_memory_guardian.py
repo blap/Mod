@@ -37,7 +37,7 @@ class TestMemoryGuardian(unittest.TestCase):
         cls.function_error = None
 
         try:
-            from inference_pio.plugins.common.memory_guardian_wrapper import (
+            from inference_pio.core.engine.memory_guardian_wrapper import (
                 get_memory_mb,
             )
             # Testar se funcoes basicas funcionam
@@ -46,7 +46,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
             # Testar funcoes avancadas
             try:
-                from inference_pio.plugins.common.memory_guardian_wrapper import (
+                from inference_pio.core.engine.memory_guardian_wrapper import (
                     get_total_ram_mb,
                     get_available_ram_mb,
                     get_hardware_class,
@@ -70,7 +70,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_get_total_ram(self):
         """Testar detecção de RAM total."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import get_total_ram_mb
+        from inference_pio.core.engine.memory_guardian_wrapper import get_total_ram_mb
 
         if not self.full_features_available:
             self.skipTest(f"Função get_total_ram_mb não disponível: {self.function_error}")
@@ -90,7 +90,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_get_available_ram(self):
         """Testar detecção de RAM disponível."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import (
+        from inference_pio.core.engine.memory_guardian_wrapper import (
             get_available_ram_mb,
             get_total_ram_mb,
         )
@@ -113,7 +113,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_hardware_class(self):
         """Testar classificação de hardware."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import (
+        from inference_pio.core.engine.memory_guardian_wrapper import (
             get_hardware_class,
             get_total_ram_mb,
         )
@@ -145,7 +145,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_memory_limit_dynamic(self):
         """Testar limite dinâmico de memória."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import (
+        from inference_pio.core.engine.memory_guardian_wrapper import (
             get_memory_limit_mb,
             get_total_ram_mb,
             get_hardware_class,
@@ -179,7 +179,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_adaptive_batch_size(self):
         """Testar batch size adaptativo."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import (
+        from inference_pio.core.engine.memory_guardian_wrapper import (
             get_adaptive_batch_size,
             get_available_ram_mb,
             get_memory_limit_mb,
@@ -223,7 +223,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_get_memory_mb(self):
         """Testar medição de memória do processo."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import get_memory_mb
+        from inference_pio.core.engine.memory_guardian_wrapper import get_memory_mb
 
         # Medir memória atual
         mem = get_memory_mb()
@@ -238,7 +238,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_is_critical(self):
         """Testar verificação de estado crítico."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import (
+        from inference_pio.core.engine.memory_guardian_wrapper import (
             is_critical,
             get_memory_mb,
             get_memory_limit_mb,
@@ -270,7 +270,7 @@ class TestMemoryGuardian(unittest.TestCase):
 
     def test_print_hardware_info(self):
         """Testar impressão de informações de hardware."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import print_hardware_info
+        from inference_pio.core.engine.memory_guardian_wrapper import print_hardware_info
 
         if not self.full_features_available:
             self.skipTest(f"Função print_hardware_info não disponível: {self.function_error}")
@@ -292,7 +292,7 @@ class TestMemoryGuardianFallback(unittest.TestCase):
         # Se chegou aqui, DLL existe mas pode não ter todas funcoes
         # Teste apenas verifica que import nao falha completamente
         try:
-            from inference_pio.plugins.common.memory_guardian_wrapper import (
+            from inference_pio.core.engine.memory_guardian_wrapper import (
                 get_memory_mb,
             )
             # Se importou e get_memory_mb funciona, teste basico passou
@@ -313,7 +313,7 @@ class TestMemoryGuardianEdgeCases(unittest.TestCase):
     def setUpClass(cls):
         """Setup inicial."""
         try:
-            from inference_pio.plugins.common.memory_guardian_wrapper import (
+            from inference_pio.core.engine.memory_guardian_wrapper import (
                 get_total_ram_mb,
             )
             cls.memory_guardian_available = True
@@ -327,7 +327,7 @@ class TestMemoryGuardianEdgeCases(unittest.TestCase):
 
     def test_zero_base_batch_size(self):
         """Testar batch size adaptativo com base_size=0."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import get_adaptive_batch_size
+        from inference_pio.core.engine.memory_guardian_wrapper import get_adaptive_batch_size
 
         # Deve retornar pelo menos 1
         adaptive = get_adaptive_batch_size(0)
@@ -335,7 +335,7 @@ class TestMemoryGuardianEdgeCases(unittest.TestCase):
 
     def test_very_large_base_batch_size(self):
         """Testar batch size adaptativo com base_size muito grande."""
-        from inference_pio.plugins.common.memory_guardian_wrapper import get_adaptive_batch_size
+        from inference_pio.core.engine.memory_guardian_wrapper import get_adaptive_batch_size
 
         base_size = 1000
         adaptive = get_adaptive_batch_size(base_size)

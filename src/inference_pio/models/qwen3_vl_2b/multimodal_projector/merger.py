@@ -429,7 +429,7 @@ class DeepStackManager(Module):
 
     def _repeat_sequence(self, x: Tensor, repeat_factor: int, dim: int = 1) -> Tensor:
         """Repeat tensor along a dimension using C++ deepstack."""
-        from inference_pio.plugins.common import deepstack
+        from inference_pio.models.qwen3_vl_2b.ops import deepstack
 
         shape = x.shape
         B, S, H = shape[0], shape[1], shape[2]

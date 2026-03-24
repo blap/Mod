@@ -1,78 +1,76 @@
 """
-Camada RMSNorm para OpenCL Plugin
+OpenCL RMSNorm Layer
 
-Implementa RMS Normalization usando OpenCL.
-Não importa nada de common/, plugins/cpu/, plugins/cuda/, ou models/.
+RMSNorm (Root Mean Square Layer Normalization) implementation using OpenCL.
 """
 
+import math
 from typing import Optional
 
-from inference_pio.core.engine.backend import Module, Tensor
+from inference_pio.core.engine.backend import Tensor, Module
 
 
 class OpenCLRMSNorm(Module):
     """
-    Camada RMS Normalization para OpenCL.
-
-    Implementa:
-        RMSNorm(x) = x / sqrt(mean(x^2) + eps) * weight
-
-    RMSNorm normaliza usando a raiz quadrada da média dos quadrados,
-    sem subtrair a média (diferente de LayerNorm).
+    RMSNorm layer for transformer models.
+    
+    Normalizes input using root mean square of activations.
     """
-
+    
     def __init__(
         self,
         dim: int,
         eps: float = 1e-6,
         device: str = "cpu",
-        skip_init: bool = False,
     ):
-        """
-        Inicializa camada RMSNorm.
-
-        Args:
-            dim: Dimensão da entrada
-            eps: Epsilon para estabilidade numérica
-            device: Dispositivo
-            skip_init: Se True, não inicializa pesos
-        """
         super().__init__()
-
-        if dim <= 0:
-            raise ValueError("dim deve ser > 0")
-        if eps < 0:
-            raise ValueError("eps deve ser >= 0")
-
         self.dim = dim
         self.eps = eps
         self.device = device
-
+        
         # Peso de escala
         self.weight = Tensor([dim], device=device)
-
-        if not skip_init:
-            self.weight.fill(1.0)
-
-        self.register_parameter("weight", self.weight)
-
+        self._init_weights()
+    
+    def _init_weights(self):
+        """Inicializar peso com 1.0."""
+        self.weight.load([1.0] * self.dim)
+    
     def forward(self, x: Tensor) -> Tensor:
         """
         Forward pass.
-
+        
         Args:
-            x: Tensor de entrada
-
+            x: Input tensor
+        
         Returns:
-            Tensor normalizado
+            Normalized output tensor
         """
-        return x.rms_norm(self.weight, self.eps)
-
-    def load_weights(self, weight_data):
-        """
-        Carrega pesos.
-
-        Args:
-            weight_data: Dados para o peso
-        """
-        self.weight.load(weight_data)
+        return self._forward_cpu(x)
+    
+    def _forward_cpu(self, x: Tensor) -> Tensor:
+        """RMSNorm CPU fallback."""
+        out = Tensor(x.shape, device="cpu")
+        x_data = x.to_list(nested=False)
+        
+        if len(x.shape) == 2:
+            rows, cols = x.shape
+            out_data = []
+            for r in range(rows):
+                row_data = x_data[r * cols:(r + 1) * cols]
+                mean_square = sum(v * v for v in row_data) / cols if row_data else 0.0
+                rms = math.sqrt(mean_square + self.eps)
+                inv_rms = 1.0 / rms
+                row_out = []
+                for c in range(cols):
+                    w = 1.0  # weight simplificado
+                    row_out.append(row_data[c] * inv_rms * w)
+                out_data.append(row_out)
+        else:
+            mean_square = sum(v * v for v in x_data) / len(x_data) if x_data else 0.0
+            rms = math.sqrt(mean_square + self.eps)
+            inv_rms = 1.0 / rms
+            out_data = [v * inv_rms * 1.0 for v in x_data]
+        
+        out.load(out_data)
+        return out

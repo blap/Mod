@@ -9,7 +9,7 @@ Testa:
 - Funções de conveniência
 """
 
-import pytest
+import unittest
 from typing import List
 
 from src.inference_pio.plugins.cuda.batch_inference import (
@@ -27,20 +27,20 @@ from src.inference_pio.plugins.cuda.batch_inference import (
 # =============================================================================
 
 
-class TestBatchInferenceConfig:
+class TestBatchInferenceConfig(unittest.TestCase):
     """Testes para configuração de batch inference."""
 
     def test_default_config(self):
         """Testa configuração com valores default."""
         config = BatchInferenceConfig()
 
-        assert config.batch_size == 4
-        assert config.num_streams == 4
-        assert config.enable_memory_pool is True
-        assert config.enable_async_prefetch is True
-        assert config.enable_multi_stream_pipeline is True
-        assert config.layer_buffer_size_mb == 16
-        assert config.max_prefetch_size_mb == 32
+        self.assertEqual(config.batch_size, 4)
+        self.assertEqual(config.num_streams, 4)
+        self.assertTrue(config.enable_memory_pool)
+        self.assertTrue(config.enable_async_prefetch)
+        self.assertTrue(config.enable_multi_stream_pipeline)
+        self.assertEqual(config.layer_buffer_size_mb, 16)
+        self.assertEqual(config.max_prefetch_size_mb, 32)
 
     def test_custom_config(self):
         """Testa configuração customizada."""
@@ -54,23 +54,23 @@ class TestBatchInferenceConfig:
             max_prefetch_size_mb=64,
         )
 
-        assert config.batch_size == 8
-        assert config.num_streams == 8
-        assert config.enable_memory_pool is False
-        assert config.enable_async_prefetch is False
-        assert config.enable_multi_stream_pipeline is False
-        assert config.layer_buffer_size_mb == 32
-        assert config.max_prefetch_size_mb == 64
+        self.assertEqual(config.batch_size, 8)
+        self.assertEqual(config.num_streams, 8)
+        self.assertFalse(config.enable_memory_pool)
+        self.assertFalse(config.enable_async_prefetch)
+        self.assertFalse(config.enable_multi_stream_pipeline)
+        self.assertEqual(config.layer_buffer_size_mb, 32)
+        self.assertEqual(config.max_prefetch_size_mb, 64)
 
     def test_batch_size_validation(self):
         """Testa validação de batch_size."""
         # Batch size 1 deve funcionar
         config = BatchInferenceConfig(batch_size=1)
-        assert config.batch_size == 1
+        self.assertEqual(config.batch_size, 1)
 
         # Batch size grande deve funcionar
         config = BatchInferenceConfig(batch_size=64)
-        assert config.batch_size == 64
+        self.assertEqual(config.batch_size, 64)
 
 
 # =============================================================================
@@ -78,7 +78,7 @@ class TestBatchInferenceConfig:
 # =============================================================================
 
 
-class TestBatchData:
+class TestBatchData(unittest.TestCase):
     """Testes para estrutura de dados de batch."""
 
     def test_create_batch(self):
@@ -182,7 +182,7 @@ class TestBatchData:
 # =============================================================================
 
 
-class TestBatchInferenceEngine:
+class TestBatchInferenceEngine(unittest.TestCase):
     """Testes para engine de batch inference."""
 
     def test_create_engine_default(self):
@@ -335,7 +335,7 @@ class TestBatchInferenceEngine:
 # =============================================================================
 
 
-class TestBatchInferenceWrapper:
+class TestBatchInferenceWrapper(unittest.TestCase):
     """Testes para wrapper C API."""
 
     def test_create_wrapper(self):
@@ -421,7 +421,7 @@ class TestBatchInferenceWrapper:
 # =============================================================================
 
 
-class TestConvenienceFunctions:
+class TestConvenienceFunctions(unittest.TestCase):
     """Testes para funções de conveniência."""
 
     def test_create_batch_inference_engine(self):
@@ -472,7 +472,7 @@ class TestConvenienceFunctions:
 # =============================================================================
 
 
-class TestIntegration:
+class TestIntegration(unittest.TestCase):
     """Testes de integração entre componentes."""
 
     def test_full_batch_workflow(self):
@@ -547,7 +547,7 @@ class TestIntegration:
 # =============================================================================
 
 
-class TestEdgeCases:
+class TestEdgeCases(unittest.TestCase):
     """Testes para casos extremos."""
 
     def test_batch_size_one(self):
@@ -627,4 +627,4 @@ class TestEdgeCases:
 
 
 if __name__ == "__main__":
-    pytest.main([__file__, "-v", "--tb=short"])
+    unittest.main()

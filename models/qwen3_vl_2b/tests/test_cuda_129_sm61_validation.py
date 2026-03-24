@@ -123,7 +123,7 @@ class TestCUDA129SM61Validation(unittest.TestCase):
         """Verificar se SpeculativeDecoder esta ativo."""
         logger.info("[Teste 05] Verificando SpeculativeDecoder...")
         try:
-            from inference_pio.plugins.common.speculative_decode_wrapper import speculative_decode
+            from inference_pio.models.qwen3_vl_2b.utils.speculative_decode import speculative_decode
             self.assertTrue(callable(speculative_decode), "speculative_decode nao eh chamavel")
             logger.info("SpeculativeDecoder wrapper disponivel")
             logger.info("[Teste 05] OK PASSOU - SpeculativeDecoder ativo")
@@ -164,7 +164,7 @@ class TestCUDA129SM61Validation(unittest.TestCase):
             logger.info(f"Memoria do processo: {mem_info["memory_mb"]:.1f}MB")
             logger.info(f"Limite de memoria: {mem_info["limit_mb"]:.1f}MB")
             try:
-                from inference_pio.plugins.common.memory_guardian_wrapper import get_available_ram_mb, is_critical
+                from inference_pio.core.engine.memory_guardian_wrapper import get_available_ram_mb, is_critical
                 available_ram = get_available_ram_mb()
                 critical = is_critical()
                 logger.info(f"RAM disponivel: {available_ram:.1f}MB")

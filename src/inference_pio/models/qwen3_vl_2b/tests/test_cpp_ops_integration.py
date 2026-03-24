@@ -15,6 +15,7 @@ Usage:
 import logging
 import math
 import os
+import random
 import sys
 import unittest
 
@@ -25,6 +26,29 @@ sys.path.insert(
 )
 
 logger = logging.getLogger(__name__)
+
+
+def _generate_random_list(length: int, mean: float = 0.0, std: float = 1.0) -> list:
+    """Gerar lista de números aleatórios com distribuição normal aproximada.
+    
+    Args:
+        length: Tamanho da lista
+        mean: Média da distribuição
+        std: Desvio padrão
+        
+    Returns:
+        Lista de floats aleatórios
+    """
+    # Usar Box-Muller transform para gerar distribuição normal
+    result = []
+    for _ in range(length):
+        u1 = random.random()
+        u2 = random.random()
+        # Evitar log(0)
+        u1 = max(u1, 1e-10)
+        z = math.sqrt(-2.0 * math.log(u1)) * math.cos(2.0 * math.pi * u2)
+        result.append(mean + std * z)
+    return result
 
 
 class TestCppOpsIntegration(unittest.TestCase):
@@ -41,12 +65,12 @@ class TestCppOpsIntegration(unittest.TestCase):
     def test_cpp_ops_rms_norm(self):
         """Testar rms_norm com CppTensorOps."""
         from inference_pio.models.qwen3_vl_2b.utils.cpp_ops_wrapper import CppOpsWrapper
-        import numpy as np
 
         cpp_ops = CppOpsWrapper()
         if cpp_ops.available:
-            hidden = np.random.randn(1, 34, 2048).astype(np.float32).flatten().tolist()
-            weight = np.random.randn(2048).astype(np.float32).tolist()
+            # Gerar dados aleatórios sem numpy: 1x34x2048 = 69632 elementos
+            hidden = _generate_random_list(1 * 34 * 2048, mean=0.0, std=1.0)
+            weight = _generate_random_list(2048, mean=0.0, std=1.0)
             result = cpp_ops.rms_norm(hidden, weight, eps=1e-6)
             self.assertIsNotNone(result)
             self.assertEqual(len(result), len(hidden))

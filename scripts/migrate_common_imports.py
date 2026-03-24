@@ -35,7 +35,7 @@ IMPORT_MAPPINGS = {
     
     # Custom components - tokenizer
     "from ...common.custom_components.tokenizer import": "from ..utils.tokenizer import",
-    "from inference_pio.plugins.common import tokenizer_helpers": "from inference_pio.plugins.common import tokenizer_helpers",  # Manter
+    "from inference_pio.models.qwen3_vl_2b import tokenizer_helpers": "from inference_pio.models.qwen3_vl_2b import tokenizer_helpers",  # Manter
     
     # Managers
     "from ...common.managers.batch_manager import": "from ..utils.batch_manager import",
