@@ -1,5 +1,7 @@
 import os
+
 from ...base.cpu_interface import CPUHardwareInterface
+
 
 class IntelCPUBasePlugin(CPUHardwareInterface):
     def initialize(self, **kwargs) -> bool:
@@ -17,6 +19,6 @@ class IntelCPUBasePlugin(CPUHardwareInterface):
     def get_library_path(self) -> str:
         # Default to generic libtensor_ops unless overridden
         base = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        if os.name == 'nt':
-            return os.path.join(base, "cpu", "c_src", "libtensor_ops.dll")
-        return os.path.join(base, "cpu", "c_src", "libtensor_ops.so")
+        if os.name == "nt":
+            return os.path.join(base, "cpu", "native_src", "libtensor_ops.dll")
+        return os.path.join(base, "cpu", "native_src", "libtensor_ops.so")

@@ -1,0 +1,47 @@
+{
+  "hardware": {
+    "cpu_threads": 8,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce MX330",
+    "compute_capability": "sm_61",
+    "vram_total_mb": 2048,
+    "vram_available_mb": 1969,
+    "cuda_version": "12.9",
+    "backend": "cpu",
+    "backend_optimized": false,
+    "estimated_tps": 31,
+    "ram_total_mb": 0,
+    "ram_available_mb": 0,
+    "hardware_class": "medium",
+    "memory_limit_mb": 1500
+  },
+  "tokenizer": {
+    "load_time": 0.19224214553833008,
+    "encode_tps": 9035.714852512332,
+    "decode_tps": 6320.712977529831
+  },
+  "generation": {
+    "success": true,
+    "num_tokens_generated": 5,
+    "total_time": 157.28734410000015,
+    "tps": 0.031788953069365196,
+    "avg_time_per_token": 31.45746882000003,
+    "init_time": 0.2120729999996911,
+    "device": "cuda",
+    "hardware_class": "high",
+    "batch_size": 16,
+    "speculative_k": 6,
+    "memory_limit_mb": 7381,
+    "generated_text": "",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce MX330",
+    "compute_capability": "sm_61",
+    "vram_total_mb": 2048,
+    "vram_available_mb": 1969,
+    "vram_used_mb": 0,
+    "vram_usage_current_mb": 0.0,
+    "ram_used_mb": -218,
+    "backend_optimized": false,
+    "backend": "cpu"
+  }
+}

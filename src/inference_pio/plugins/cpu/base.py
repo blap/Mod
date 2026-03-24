@@ -1,14 +1,17 @@
 import ctypes
 import logging
+
+from ..utils.lib_loader import load_backend_lib
 from ..base.cpu_interface import CPUHardwareInterface
-from ...common.utils.lib_loader import load_backend_lib
 
 logger = logging.getLogger(__name__)
+
 
 class NativeCPUPlugin(CPUHardwareInterface):
     """
     Base Native CPU Plugin implementation handling core C library interaction.
     """
+
     def __init__(self):
         self.lib = None
         self._load_library()

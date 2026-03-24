@@ -1,0 +1,64 @@
+{
+  "start_time": "2026-03-05T19:00:03.028399",
+  "model_path": "H:/Qwen3-VL-2B-Instruct",
+  "weights_loaded": true,
+  "cuda_available": true,
+  "results": {
+    "model_path_exists": {
+      "passed": true,
+      "details": {
+        "path": "H:/Qwen3-VL-2B-Instruct",
+        "safetensors_file": "H:/Qwen3-VL-2B-Instruct\\model.safetensors"
+      },
+      "timestamp": "2026-03-05T19:00:03.044040"
+    },
+    "weight_loading": {
+      "passed": true,
+      "details": {
+        "status": "success",
+        "time_seconds": 669.9616477489471,
+        "format": "safetensors",
+        "loaded_tensors": 0,
+        "skipped_tensors": 4
+      },
+      "timestamp": "2026-03-05T19:11:14.983716"
+    },
+    "tokenizer": {
+      "passed": true,
+      "details": {
+        "vocab_size": 151936,
+        "encode_test": "passed",
+        "decode_test": "passed"
+      },
+      "timestamp": "2026-03-05T19:11:15.180277"
+    },
+    "forward_pass": {
+      "passed": false,
+      "details": {
+        "error": "this function takes at least 4 arguments (3 given)"
+      },
+      "timestamp": "2026-03-05T19:21:04.235896"
+    },
+    "generation": {
+      "passed": false,
+      "details": {
+        "error": "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+      },
+      "timestamp": "2026-03-05T19:21:04.235896"
+    },
+    "benchmark_cpu": {
+      "passed": false,
+      "details": {
+        "error": "this function takes at least 4 arguments (3 given)"
+      },
+      "timestamp": "2026-03-05T19:26:39.480160"
+    },
+    "benchmark_cuda": {
+      "passed": false,
+      "details": {
+        "error": "this function takes at least 4 arguments (3 given)"
+      },
+      "timestamp": "2026-03-05T19:30:16.932464"
+    }
+  }
+}

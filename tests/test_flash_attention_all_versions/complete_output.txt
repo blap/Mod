@@ -1,0 +1,15 @@
+[DEBUG V1] head_dim=16, tile_size=16, padded=16, smem=4096 bytes (4.00 KB)
+CUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_2.cu:298 (flash_attention_v2_forward): Flash Attention V2 kernel launch failed - an illegal memory access was encountered
+CUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_3.cu:852 (flash_attention_v3_forward): Flash Attention V3 kernel launch failed - an illegal memory access was encountered
+ECUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_3.cu:852 (flash_attention_v3_forward): Flash Attention V3 kernel launch failed - an illegal memory access was encountered
+F[DEBUG V1] head_dim=32, tile_size=16, padded=16, smem=8192 bytes (8.00 KB)
+CUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_1.cu:590 (flash_attention_v1_forward): Flash Attention V1 kernel launch failed - an illegal memory access was encountered
+F[DEBUG V1] head_dim=32, tile_size=16, padded=16, smem=8192 bytes (8.00 KB)
+CUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_1.cu:590 (flash_attention_v1_forward): Flash Attention V1 kernel launch failed - an illegal memory access was encountered
+sCUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_2.cu:298 (flash_attention_v2_forward): Flash Attention V2 kernel launch failed - an illegal memory access was encountered
+FCUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_3.cu:852 (flash_attention_v3_forward): Flash Attention V3 kernel launch failed - an illegal memory access was encountered
+FsCUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_2.cu:298 (flash_attention_v2_forward): Flash Attention V2 kernel launch failed - an illegal memory access was encountered
+FCUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_2.cu:298 (flash_attention_v2_forward): Flash Attention V2 kernel launch failed - an illegal memory access was encountered
+FCUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_2.cu:298 (flash_attention_v2_forward): Flash Attention V2 kernel launch failed - an illegal memory access was encountered
+FCUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_3.cu:852 (flash_attention_v3_forward): Flash Attention V3 kernel launch failed - an illegal memory access was encountered
+CUDA ERROR at C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\flash_attention\flash_attention_4.cu:871 (flash_attention_v4_forward): Kernel launch failed - an illegal memory access was encountered

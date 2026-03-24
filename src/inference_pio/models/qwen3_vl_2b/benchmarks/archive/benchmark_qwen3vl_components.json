@@ -1,0 +1,78 @@
+{
+  "model_name": "Qwen3-VL-2B",
+  "device": "cuda",
+  "total_layers": 24,
+  "layers_benchmarked": 4,
+  "total_time_sec": 77.74869230001059,
+  "avg_layer_time_ms": 19437.173075002647,
+  "estimated_tokens_per_sec": 0.0005359146943061959,
+  "layer_results": [
+    {
+      "layer_name": "MatMul",
+      "operation": "Matrix Multiplication (512x2048 @ 2048x512)",
+      "input_shape": [
+        512,
+        2048
+      ],
+      "output_shape": [
+        512,
+        512
+      ],
+      "time_ms": 76267.70820000092,
+      "throughput_ops_sec": 14078590.39351581,
+      "cuda_accelerated": true
+    },
+    {
+      "layer_name": "Attention",
+      "operation": "Multi-Head Self-Attention",
+      "input_shape": [
+        1,
+        128,
+        2048
+      ],
+      "output_shape": [
+        1,
+        128,
+        2048
+      ],
+      "time_ms": 435.5089000018779,
+      "throughput_ops_sec": 154092979.4998693,
+      "cuda_accelerated": false
+    },
+    {
+      "layer_name": "MLP",
+      "operation": "SwiGLU MLP (W1 -> SiLU -> W2)",
+      "input_shape": [
+        1,
+        128,
+        2048
+      ],
+      "output_shape": [
+        1,
+        128,
+        2048
+      ],
+      "time_ms": 908.7310000031721,
+      "throughput_ops_sec": 6498710874.812662,
+      "cuda_accelerated": false
+    },
+    {
+      "layer_name": "RMSNorm",
+      "operation": "Root Mean Square Layer Normalization",
+      "input_shape": [
+        1,
+        128,
+        2048
+      ],
+      "output_shape": [
+        1,
+        128,
+        2048
+      ],
+      "time_ms": 136.74420000461396,
+      "throughput_ops_sec": 5751117.780304134,
+      "cuda_accelerated": false
+    }
+  ],
+  "timestamp": "2026-03-07 20:28:52"
+}

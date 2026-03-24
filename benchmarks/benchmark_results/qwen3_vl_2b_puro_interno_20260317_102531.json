@@ -1,0 +1,17 @@
+{
+  "model": "Qwen3-VL-2B-Instruct",
+  "model_path": "H:\\Qwen3-VL-2B-Instruct",
+  "gpu": "NVIDIA GeForce MX330",
+  "vram_mb": 2048,
+  "compute_capability": "sm_61",
+  "max_new_tokens": 100,
+  "num_runs": 3,
+  "load_time_seconds": 3.3967712000012398,
+  "total_tokens": 0,
+  "total_time_seconds": 0.2921593999981269,
+  "avg_tps": 0.0,
+  "avg_latency_ms": 97.3864666660423,
+  "timestamp": "20260317_102531",
+  "internal_code_only": true,
+  "no_external_deps": true
+}

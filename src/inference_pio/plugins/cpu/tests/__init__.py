@@ -1,0 +1,1 @@
+"""Testes do Plugin CPU."""

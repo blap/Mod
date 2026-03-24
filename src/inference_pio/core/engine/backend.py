@@ -10,18 +10,37 @@ import sys
 from typing import Tuple, List, Optional, Dict, Union, Any
 
 def _load_library(name: str) -> Optional[ctypes.CDLL]:
+    """Carregar biblioteca dinâmica do backend.
+    
+    Procura a biblioteca em vários locais possíveis.
+    """
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
     paths = []
+
     if "cuda" in name:
-        paths.append(os.path.join(base_dir, "plugins", "cuda", "c_src", name))
+        # CUDA library paths
+        paths.append(os.path.join(base_dir, "plugins", "cuda", name))
+        paths.append(os.path.join(base_dir, "plugins", "cuda", "native_src", name))
+        paths.append(os.path.join(base_dir, "plugins", "cuda", "build", name))
+        paths.append(os.path.join(base_dir, "plugins", "cuda", "Release", name))
     else:
-        paths.append(os.path.join(base_dir, "plugins", "cpu", "c_src", name))
+        # CPU library paths
+        paths.append(os.path.join(base_dir, "plugins", "cpu", name))
+        paths.append(os.path.join(base_dir, "plugins", "cpu", "native_src", name))
+        paths.append(os.path.join(base_dir, "plugins", "common", name))
+        paths.append(os.path.join(base_dir, "plugins", "common", "native_src", name))
+    
+    # Fallback to c_src for compatibility
+    paths.append(os.path.join(base_dir, "plugins", "cpu", "c_src", name))
     paths.append(os.path.join(os.path.dirname(__file__), "c_src", name))
     paths.append(name)
+
     for path in paths:
         if os.path.exists(path):
-            try: return ctypes.CDLL(path)
-            except OSError as e: print(f"Warning: Failed to load {path}: {e}")
+            try:
+                return ctypes.CDLL(path)
+            except OSError as e:
+                print(f"Warning: Failed to load {path}: {e}")
     return None
 
 if os.name == 'nt':
@@ -279,25 +298,88 @@ class Tensor:
                     pass
             self._opencl_mem = None
 
-    def load(self, data: List[float]):
+    def load(self, data):
+        """
+        Carregar dados no tensor. Aceita lista plana ou aninhada.
+        
+        Args:
+            data: Lista de floats (plana ou aninhada)
+        
+        Exemplo:
+            tensor.load([1.0, 2.0, 3.0])  # Lista plana
+            tensor.load([[1.0, 2.0], [3.0, 4.0]])  # Lista 2D
+        """
+        def flatten(nested_list):
+            """Achatar lista aninhada em lista plana."""
+            result = []
+            for item in nested_list:
+                if isinstance(item, list):
+                    result.extend(flatten(item))
+                else:
+                    result.append(float(item))
+            return result
+        
+        # Converter dados aninhados em lista plana
+        if data and isinstance(data[0], list):
+            flat_data = flatten(data)
+        else:
+            flat_data = [float(x) for x in data]
+        
         if "opencl" in self.device:
             # Use plugin interface
             size_bytes = self.size * 4
-            self._lib.memcpy_h2d(self._opencl_mem, data, size_bytes)
+            self._lib.memcpy_h2d(self._opencl_mem, flat_data, size_bytes)
         else:
-            c_data = (ctypes.c_float * len(data))(*data)
-            self._lib.tensor_load_data(self._handle, c_data, len(data))
+            c_data = (ctypes.c_float * len(flat_data))(*flat_data)
+            self._lib.tensor_load_data(self._handle, c_data, len(flat_data))
 
-    def to_list(self) -> List[float]:
+    def to_list(self, nested=True):
+        """
+        Obter dados do tensor como lista Python.
+        
+        Args:
+            nested: Se True, retorna estrutura aninhada conforme shape.
+                    Se False, retorna lista plana.
+        
+        Returns:
+            Lista de floats (plana ou aninhada)
+        """
+        def reshape(flat_data, shape):
+            """Remodelar lista plana conforme shape."""
+            if len(shape) == 0:
+                return flat_data[0] if flat_data else []
+            elif len(shape) == 1:
+                return flat_data
+            elif len(shape) == 2:
+                rows, cols = shape
+                return [flat_data[i*cols:(i+1)*cols] for i in range(rows)]
+            elif len(shape) == 3:
+                d1, d2, d3 = shape
+                result = []
+                idx = 0
+                for i in range(d1):
+                    plane = []
+                    for j in range(d2):
+                        plane.append(flat_data[idx:idx+d3])
+                        idx += d3
+                    result.append(plane)
+                return result
+            else:
+                # Fallback para lista plana para shapes > 3D
+                return flat_data
+        
         if "opencl" in self.device:
             size_bytes = self.size * 4
             buffer = [0.0] * self.size
             self._lib.memcpy_d2h(buffer, self._opencl_mem, size_bytes)
-            return buffer
         else:
             buffer = (ctypes.c_float * self.size)()
             self._lib.tensor_get_data(self._handle, buffer, self.size)
-            return list(buffer)
+            buffer = list(buffer)
+        
+        if nested and len(self.shape) > 1:
+            return reshape(buffer, self.shape)
+        return buffer
 
     def to(self, device: str, non_blocking: bool = False) -> 'Tensor':
         if device == self.device: return self
@@ -501,7 +583,14 @@ class Tensor:
 
     def rms_norm(self, weight: 'Tensor', eps: float = 1e-6) -> 'Tensor':
         out = Tensor(list(self.shape), device=self.device)
-        if "opencl" in self.device: raise NotImplementedError("OpenCL rms_norm not implemented")
+        if "opencl" in self.device:
+            # FALLBACK CPU
+            self_cpu = self.to("cpu") if hasattr(self, "to") else self
+            weight_cpu = weight.to("cpu") if hasattr(weight, "to") else weight
+            out_cpu = Tensor(list(self.shape), device="cpu")
+            self_cpu._lib.tensor_rms_norm(self_cpu._handle, weight_cpu._handle, out_cpu._handle, eps)
+            if hasattr(out_cpu, "to"): return out_cpu.to(self.device)
+            else: return out_cpu
         self._lib.tensor_rms_norm(self._handle, weight._handle, out._handle, eps)
         return out
 

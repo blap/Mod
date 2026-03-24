@@ -1,14 +1,16 @@
-import os
 import logging
+
 from .cpu_plugin import NativeCPUPlugin
 
 logger = logging.getLogger(__name__)
+
 
 class AMD_Ryzen7_5700_Plugin(NativeCPUPlugin):
     """
     Optimized CPU Plugin for AMD Ryzen 7 5700 (Zen 3).
     Inherits from NativeCPUPlugin and applies specific tuning.
     """
+
     def __init__(self):
         super().__init__()
         # Override metadata
@@ -16,9 +18,10 @@ class AMD_Ryzen7_5700_Plugin(NativeCPUPlugin):
         self.metadata.description = "Optimized for AMD Ryzen 7 5700 (Zen 3)."
 
     def initialize(self, config: dict = None) -> bool:
-        if config is None: config = {}
+        if config is None:
+            config = {}
         # Zen 3 tuning defaults
-        config.setdefault("num_threads", 8) # 8 Physical cores
+        config.setdefault("num_threads", 8)  # 8 Physical cores
 
         # Initialize base
         if not super().initialize(config):
@@ -33,5 +36,5 @@ class AMD_Ryzen7_5700_Plugin(NativeCPUPlugin):
             "model": "Ryzen 7 5700",
             "cores": 8,
             "threads": 16,
-            "instructions": ["AVX2", "FMA3", "BMI2"]
+            "instructions": ["AVX2", "FMA3", "BMI2"],
         }

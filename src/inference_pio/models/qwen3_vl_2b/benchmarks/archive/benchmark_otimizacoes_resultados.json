@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-03-04T15:52:09.496807",
+  "model": "Qwen3-VL-2B",
+  "optimizations": {
+    "rope_cache": true,
+    "skip_init": true,
+    "use_fused_cpu": true,
+    "swiglu_tensor_direct": true,
+    "lm_head_tensor_direct": true,
+    "attention_tensor_direct": true,
+    "kv_cache": true
+  },
+  "benchmarks": {
+    "attention_tensor_direct": {
+      "time_ms": 0.0,
+      "num_heads": 2,
+      "seq_len": 4,
+      "head_dim": 8
+    },
+    "kv_cache": {
+      "update_ms": 120.71585655212402,
+      "get_ms": 60.32705307006836,
+      "max_seq": 128
+    },
+    "batch_generation": {
+      "batch_1_time_s": 133.2869679927826,
+      "batch_1_throughput": 0.07502608957645052,
+      "batch_2_time_s": 134.8981113433838,
+      "batch_2_throughput": 0.14826004456867378,
+      "speedup": 1.9761131815033344
+    }
+  }
+}

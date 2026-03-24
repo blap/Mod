@@ -1,0 +1,842 @@
+[GPU] DLL CUDA não encontrada, fallback para CPU
+[MEM_GUARDIAN] initialize_memory_guardian() called (no-op)
+.[MEM_GUARDIAN] initialize_memory_guardian() called (no-op)
+.E.....................................EEEE.........................EEEEEEE...E......E.EEEEEEEEEE..E.EEFFFE.....F.FF..FE..FF.EF..F.E.......EE.EE..E................EE..E.E.EE...F..FF.E....[MG] HIGH: avail=15% used=0% -> batch=4
+........[MG] HIGH: avail=15% used=0% -> batch=250
+.[MG] HIGH: avail=15% used=0% -> batch=0
+..FFEE.FFFFF..............
+======================================================================
+ERROR: test_inferencer_context_manager (integration.test_inferencer.TestInferencerIntegration.test_inferencer_context_manager)
+Testar Inferencer como context manager.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\integration\test_inferencer.py", line 325, in test_inferencer_context_manager
+    with self._get_inferencer(
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\integration\test_inferencer.py", line 115, in _get_inferencer
+    return MockInferencer(model_path="mock/path", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: integration.test_inferencer.MockInferencer() got multiple values for keyword argument 'model_path'
+
+======================================================================
+ERROR: test_embedding_creation (test_base_interfaces.TestEmbeddingLayer.test_embedding_creation)
+Embedding deve ser criável.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 778, in test_embedding_creation
+    emb = Embedding(100, 16)
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 759, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Embedding' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_embedding_forward (test_base_interfaces.TestEmbeddingLayer.test_embedding_forward)
+Embedding.forward deve funcionar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 788, in test_embedding_forward
+    emb = Embedding(10, 5)
+          ^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 759, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Embedding' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_embedding_skip_init (test_base_interfaces.TestEmbeddingLayer.test_embedding_skip_init)
+Embedding deve suportar skip_init.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 796, in test_embedding_skip_init
+    emb = Embedding(50, 8, skip_init=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Embedding.__init__() got an unexpected keyword argument 'skip_init'
+
+======================================================================
+ERROR: test_embedding_weight_shape (test_base_interfaces.TestEmbeddingLayer.test_embedding_weight_shape)
+Embedding deve ter weight com shape correto.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 783, in test_embedding_weight_shape
+    emb = Embedding(100, 16)
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 759, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Embedding' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_linear_creation (test_base_interfaces.TestLinearLayer.test_linear_creation)
+Linear deve ser criável.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 740, in test_linear_creation
+    layer = Linear(10, 5)
+            ^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 736, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Linear' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_linear_forward (test_base_interfaces.TestLinearLayer.test_linear_forward)
+Linear.forward deve funcionar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 761, in test_linear_forward
+    layer = Linear(4, 3)
+            ^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 736, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Linear' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_linear_skip_init (test_base_interfaces.TestLinearLayer.test_linear_skip_init)
+Linear deve suportar skip_init.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 769, in test_linear_skip_init
+    layer = Linear(5, 3, skip_init=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Linear.__init__() got an unexpected keyword argument 'skip_init'
+
+======================================================================
+ERROR: test_linear_weight_shape (test_base_interfaces.TestLinearLayer.test_linear_weight_shape)
+Linear deve ter weight com shape correto.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 745, in test_linear_weight_shape
+    layer = Linear(10, 5)
+            ^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 736, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Linear' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_linear_with_bias (test_base_interfaces.TestLinearLayer.test_linear_with_bias)
+Linear deve ter bias quando bias=True.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 750, in test_linear_with_bias
+    layer = Linear(10, 5, bias=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 736, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Linear' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_linear_without_bias (test_base_interfaces.TestLinearLayer.test_linear_without_bias)
+Linear não deve ter bias quando bias=False.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 756, in test_linear_without_bias
+    layer = Linear(10, 5, bias=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 736, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'Linear' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_module_add_module (test_base_interfaces.TestModule.test_module_add_module)
+Module deve adicionar sub-módulos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 674, in test_module_add_module
+    parent.add_module("child", child)
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Module' object has no attribute 'add_module'
+
+======================================================================
+ERROR: test_module_load_state_dict (test_base_interfaces.TestModule.test_module_load_state_dict)
+Module deve carregar state_dict.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 696, in test_module_load_state_dict
+    m = TestModule()
+        ^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 692, in __init__
+    self.weight.load([0.0, 0.0])
+    ^^^^^^^^^^^
+AttributeError: 'TestModule' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_modulelist_append (test_base_interfaces.TestModuleList.test_modulelist_append)
+ModuleList deve suportar append.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 855, in test_modulelist_append
+    ml.append(Module())
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 74, in append
+    self.add_module(str(len(self._modules_list) - 1), module)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'ModuleList' object has no attribute 'add_module'
+
+======================================================================
+ERROR: test_modulelist_creation_with_modules (test_base_interfaces.TestModuleList.test_modulelist_creation_with_modules)
+ModuleList deve ser criável com módulos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 849, in test_modulelist_creation_with_modules
+    ml = ModuleList(modules)
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 70, in __init__
+    self.append(m)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 74, in append
+    self.add_module(str(len(self._modules_list) - 1), module)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'ModuleList' object has no attribute 'add_module'
+
+======================================================================
+ERROR: test_modulelist_getitem (test_base_interfaces.TestModuleList.test_modulelist_getitem)
+ModuleList deve suportar indexação.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 861, in test_modulelist_getitem
+    ml = ModuleList(modules)
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 70, in __init__
+    self.append(m)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 74, in append
+    self.add_module(str(len(self._modules_list) - 1), module)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'ModuleList' object has no attribute 'add_module'
+
+======================================================================
+ERROR: test_modulelist_iter (test_base_interfaces.TestModuleList.test_modulelist_iter)
+ModuleList deve ser iterável.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 867, in test_modulelist_iter
+    ml = ModuleList(modules)
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 70, in __init__
+    self.append(m)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 74, in append
+    self.add_module(str(len(self._modules_list) - 1), module)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'ModuleList' object has no attribute 'add_module'
+
+======================================================================
+ERROR: test_modulelist_len (test_base_interfaces.TestModuleList.test_modulelist_len)
+ModuleList deve retornar comprimento correto.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 873, in test_modulelist_len
+    ml = ModuleList([Module() for _ in range(5)])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 70, in __init__
+    self.append(m)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\layers.py", line 74, in append
+    self.add_module(str(len(self._modules_list) - 1), module)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'ModuleList' object has no attribute 'add_module'
+
+======================================================================
+ERROR: test_rmsnorm_creation (test_base_interfaces.TestRMSNormLayer.test_rmsnorm_creation)
+RMSNorm deve ser criável.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 805, in test_rmsnorm_creation
+    norm = RMSNorm(64)
+           ^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 767, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'RMSNorm' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_rmsnorm_eps_custom (test_base_interfaces.TestRMSNormLayer.test_rmsnorm_eps_custom)
+RMSNorm deve aceitar eps customizado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 820, in test_rmsnorm_eps_custom
+    norm = RMSNorm(64, eps=1e-5)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 767, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'RMSNorm' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_rmsnorm_eps_default (test_base_interfaces.TestRMSNormLayer.test_rmsnorm_eps_default)
+RMSNorm deve ter eps=1e-6 por padrão.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 815, in test_rmsnorm_eps_default
+    norm = RMSNorm(64)
+           ^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 767, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'RMSNorm' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_rmsnorm_forward (test_base_interfaces.TestRMSNormLayer.test_rmsnorm_forward)
+RMSNorm.forward deve funcionar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 825, in test_rmsnorm_forward
+    norm = RMSNorm(8)
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 767, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'RMSNorm' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_rmsnorm_skip_init (test_base_interfaces.TestRMSNormLayer.test_rmsnorm_skip_init)
+RMSNorm deve suportar skip_init.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 833, in test_rmsnorm_skip_init
+    norm = RMSNorm(32, skip_init=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: RMSNorm.__init__() got an unexpected keyword argument 'skip_init'
+
+======================================================================
+ERROR: test_rmsnorm_weight_shape (test_base_interfaces.TestRMSNormLayer.test_rmsnorm_weight_shape)
+RMSNorm deve ter weight com shape correto.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 810, in test_rmsnorm_weight_shape
+    norm = RMSNorm(64)
+           ^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 767, in __init__
+    self.register_parameter("weight", self.weight)
+                                      ^^^^^^^^^^^
+AttributeError: 'RMSNorm' object has no attribute 'weight'
+
+======================================================================
+ERROR: test_tensor_add_scalar (test_base_interfaces.TestTensor.test_tensor_add_scalar)
+Tensor deve suportar adição com escalar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 505, in test_tensor_add_scalar
+    result = t + 1.0
+             ~~^~~~~
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 392, in __add__
+    def __add__(self, other): return self.add(other)
+                                     ^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 390, in add
+    self._lib.tensor_add(self._handle, other._handle, out._handle)
+                                       ^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute '_handle'
+
+======================================================================
+ERROR: test_tensor_clone (test_base_interfaces.TestTensor.test_tensor_clone)
+Tensor deve poder ser clonado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 478, in test_tensor_clone
+    cloned = t.clone()
+             ^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'clone'
+
+======================================================================
+ERROR: test_tensor_contiguous (test_base_interfaces.TestTensor.test_tensor_contiguous)
+Tensor deve ter método contiguous.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 549, in test_tensor_contiguous
+    result = t.contiguous()
+             ^^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'contiguous'
+
+======================================================================
+ERROR: test_tensor_creation_with_int (test_base_interfaces.TestTensor.test_tensor_creation_with_int)
+Tensor deve ser criado com um único inteiro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 433, in test_tensor_creation_with_int
+    t = Tensor(10)
+        ^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 282, in __init__
+    c_shape = (ctypes.c_int * len(shape))(*shape)
+                              ^^^^^^^^^^
+TypeError: object of type 'int' has no len()
+
+======================================================================
+ERROR: test_tensor_matmul (test_base_interfaces.TestTensor.test_tensor_matmul)
+Tensor deve suportar multiplicação matricial.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 537, in test_tensor_matmul
+    result = t1 @ t2
+             ~~~^~~~
+TypeError: unsupported operand type(s) for @: 'Tensor' and 'Tensor'
+
+======================================================================
+ERROR: test_tensor_rmul_scalar (test_base_interfaces.TestTensor.test_tensor_rmul_scalar)
+Tensor deve suportar multiplicação reversa por escalar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 528, in test_tensor_rmul_scalar
+    result = 2.0 * t
+             ~~~~^~~
+TypeError: unsupported operand type(s) for *: 'float' and 'Tensor'
+
+======================================================================
+ERROR: test_tensor_transpose (test_base_interfaces.TestTensor.test_tensor_transpose)
+Tensor deve suportar transpose.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 555, in test_tensor_transpose
+    result = t.transpose(0, 1)
+             ^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'transpose'
+
+======================================================================
+ERROR: test_bench_tensor_multiply (test_benchmarks.TestTensorBenchmarks.test_bench_tensor_multiply)
+Benchmark element-wise multiplication.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 104, in test_bench_tensor_multiply
+    self._benchmark("Tensor Multiply (128x128)", mul_tensors, iterations=50)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 36, in _benchmark
+    func()
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 102, in mul_tensors
+    _ = a.multiply(b)
+        ^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'multiply'
+
+======================================================================
+ERROR: test_bench_tensor_relu (test_benchmarks.TestTensorBenchmarks.test_bench_tensor_relu)
+Benchmark ReLU activation.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 126, in test_bench_tensor_relu
+    self._benchmark("Tensor ReLU (256x256)", relu_tensor, iterations=50)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 36, in _benchmark
+    func()
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 124, in relu_tensor
+    _ = t.relu()
+        ^^^^^^
+AttributeError: 'Tensor' object has no attribute 'relu'. Did you mean: 'gelu'?
+
+======================================================================
+ERROR: test_bench_tensor_scale (test_benchmarks.TestTensorBenchmarks.test_bench_tensor_scale)
+Benchmark scalar multiplication.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 188, in test_bench_tensor_scale
+    self._benchmark("Tensor Scale (256x256)", scale_tensor, iterations=50)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 36, in _benchmark
+    func()
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 186, in scale_tensor
+    _ = t.scale(2.0)
+        ^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'scale'. Did you mean: 'shape'?
+
+======================================================================
+ERROR: test_bench_tensor_sigmoid (test_benchmarks.TestTensorBenchmarks.test_bench_tensor_sigmoid)
+Benchmark Sigmoid activation.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 136, in test_bench_tensor_sigmoid
+    self._benchmark("Tensor Sigmoid (256x256)", sigmoid_tensor, iterations=50)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 36, in _benchmark
+    func()
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 134, in sigmoid_tensor
+    _ = t.sigmoid()
+        ^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'sigmoid'
+
+======================================================================
+ERROR: test_bench_tensor_transpose (test_benchmarks.TestTensorBenchmarks.test_bench_tensor_transpose)
+Benchmark Transpose operation.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 178, in test_bench_tensor_transpose
+    self._benchmark("Tensor Transpose (128x256)", transpose_tensor, iterations=50)
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 36, in _benchmark
+    func()
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_benchmarks.py", line 176, in transpose_tensor
+    _ = t.transpose()
+        ^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute 'transpose'
+
+======================================================================
+ERROR: test_bug11_deltanet_shared_memory (test_correcoes_criticas.TestCorrecoesCriticas.test_bug11_deltanet_shared_memory)
+Bug 11: Testa DeltaNet sem corrupção de memória
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_criticas.py", line 140, in test_bug11_deltanet_shared_memory
+    self.assertEqual(q._size, 512)
+                     ^^^^^^^
+AttributeError: 'Tensor' object has no attribute '_size'. Did you mean: 'size'?
+
+======================================================================
+ERROR: test_bug12_tensor_slice_device (test_correcoes_criticas.TestCorrecoesCriticas.test_bug12_tensor_slice_device)
+Bug 12: Testa tensor_slice com device handling
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_criticas.py", line 154, in test_bug12_tensor_slice_device
+    self.assertEqual(result._shape, [5, 10, 15])
+                     ^^^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute '_shape'. Did you mean: 'shape'?
+
+======================================================================
+ERROR: test_bug3_rms_norm_zero_cols (test_correcoes_criticas.TestCorrecoesCriticas.test_bug3_rms_norm_zero_cols)
+Bug 3: Testa RMSNorm com zero cols
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_criticas.py", line 55, in test_bug3_rms_norm_zero_cols
+    result = x.rms_norm(weight)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 528, in rms_norm
+    self._lib.tensor_rms_norm(self._handle, weight._handle, out._handle, eps)
+OSError: exception: integer divide by zero
+
+======================================================================
+ERROR: test_bug5_permute_8d (test_correcoes_criticas.TestCorrecoesCriticas.test_bug5_permute_8d)
+Bug 5: Testa tensor_permute com tensor 8D
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_criticas.py", line 74, in test_bug5_permute_8d
+    self.assertEqual(result._shape, [2, 2, 2, 6, 5, 4, 3, 2])
+                     ^^^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute '_shape'. Did you mean: 'shape'?
+
+======================================================================
+ERROR: test_bug7_kv_cache_overflow (test_correcoes_criticas.TestCorrecoesCriticas.test_bug7_kv_cache_overflow)
+Bug 7: Testa KV cache sem overflow
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_criticas.py", line 92, in test_bug7_kv_cache_overflow
+    self.assertEqual(cache._size, 32 * 128 * 64)
+                     ^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute '_size'. Did you mean: 'size'?
+
+======================================================================
+ERROR: test_bug8_linear_bias (test_correcoes_criticas.TestCorrecoesCriticas.test_bug8_linear_bias)
+Bug 8: Testa linear com bias Tensor completo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_criticas.py", line 103, in test_bug8_linear_bias
+    self.assertEqual(result._shape, [2, 64])
+                     ^^^^^^^^^^^^^
+AttributeError: 'Tensor' object has no attribute '_shape'. Did you mean: 'shape'?
+
+======================================================================
+ERROR: test_tensor_load (test_create_tensor.TestCreateTensor.test_tensor_load)
+Test tensor load.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_create_tensor.py", line 33, in test_tensor_load
+    t.load([[1.0, 2.0], [3.0, 4.0]])
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 308, in load
+    c_data = (ctypes.c_float * len(data))(*data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: must be real number, not list
+
+======================================================================
+ERROR: test_tensor_load (test_tensor_methods.TestTensorMethods.test_tensor_load)
+Test 2: Tensor load.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 29, in test_tensor_load
+    t.load([[1.0, 2.0], [3.0, 4.0]])
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\..\src\inference_pio\core\engine\backend.py", line 308, in load
+    c_data = (ctypes.c_float * len(data))(*data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: must be real number, not list
+
+======================================================================
+ERROR: test_tensor_matmul (test_tensor_methods.TestTensorMethods.test_tensor_matmul)
+Test 4: Tensor matmul.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 52, in test_tensor_matmul
+    c = a @ b
+        ~~^~~
+TypeError: unsupported operand type(s) for @: 'Tensor' and 'Tensor'
+
+======================================================================
+FAIL: test_tensor_creation_1d (test_base_interfaces.TestTensor.test_tensor_creation_1d)
+Tensor deve ser criado com shape 1D.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 419, in test_tensor_creation_1d
+    self.assertEqual(t.shape, [5])
+AssertionError: (5,) != [5]
+
+======================================================================
+FAIL: test_tensor_creation_2d (test_base_interfaces.TestTensor.test_tensor_creation_2d)
+Tensor deve ser criado com shape 2D.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 424, in test_tensor_creation_2d
+    self.assertEqual(t.shape, [3, 4])
+AssertionError: (3, 4) != [3, 4]
+
+======================================================================
+FAIL: test_tensor_creation_3d (test_base_interfaces.TestTensor.test_tensor_creation_3d)
+Tensor deve ser criado com shape 3D.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 429, in test_tensor_creation_3d
+    self.assertEqual(t.shape, [2, 3, 4])
+AssertionError: (2, 3, 4) != [2, 3, 4]
+
+======================================================================
+FAIL: test_tensor_embed (test_base_interfaces.TestTensor.test_tensor_embed)
+Tensor deve suportar embedding lookup.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 620, in test_tensor_embed
+    self.assertEqual(result.shape, [3, 5])
+AssertionError: (3, 5) != [3, 5]
+
+======================================================================
+FAIL: test_tensor_fill (test_base_interfaces.TestTensor.test_tensor_fill)
+Tensor deve ser preenchido com valor escalar.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 493, in test_tensor_fill
+    self.assertIsNotNone(result)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_tensor_fill_returns_self (test_base_interfaces.TestTensor.test_tensor_fill_returns_self)
+fill() deve retornar o próprio tensor para chaining.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 499, in test_tensor_fill_returns_self
+    self.assertIs(result, t)
+AssertionError: None is not <inference_pio.core.engine.backend.Tensor object at 0x0000014EB89E5A30>
+
+======================================================================
+FAIL: test_tensor_linear (test_base_interfaces.TestTensor.test_tensor_linear)
+Tensor deve suportar transformação linear.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 595, in test_tensor_linear
+    self.assertEqual(result.shape, [2, 4])
+AssertionError: (2, 4) != [2, 4]
+
+======================================================================
+FAIL: test_tensor_repr (test_base_interfaces.TestTensor.test_tensor_repr)
+Tensor deve ter representação string adequada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 471, in test_tensor_repr
+    self.assertIn("shape", repr_str)
+AssertionError: 'shape' not found in '<inference_pio.core.engine.backend.Tensor object at 0x0000014EB5D0C130>'
+
+======================================================================
+FAIL: test_tensor_reshape (test_base_interfaces.TestTensor.test_tensor_reshape)
+Tensor deve poder ser reshapeado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 487, in test_tensor_reshape
+    self.assertEqual(reshaped.shape, [2, 2])
+AssertionError: (2, 2) != [2, 2]
+
+======================================================================
+FAIL: test_tensor_set_slice (test_base_interfaces.TestTensor.test_tensor_set_slice)
+Tensor deve suportar set_slice.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 611, in test_tensor_set_slice
+    self.assertIsNotNone(result)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_tensor_slice (test_base_interfaces.TestTensor.test_tensor_slice)
+Tensor deve suportar slice.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_base_interfaces.py", line 602, in test_tensor_slice
+    self.assertEqual(result.shape, [2, 2])
+AssertionError: (2, 2) != [2, 2]
+
+======================================================================
+FAIL: test_softmax_kernel_division_by_zero_safe (test_correcoes_cuda.TestCorrecoesCuda.test_softmax_kernel_division_by_zero_safe)
+Test 3: softmax_kernel with division by zero safe.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_correcoes_cuda.py", line 76, in test_softmax_kernel_division_by_zero_safe
+    self.assertEqual(Y.shape, [2, 100])
+AssertionError: (2, 100) != [2, 100]
+
+======================================================================
+FAIL: test_tensor_creation (test_create_tensor.TestCreateTensor.test_tensor_creation)
+Test tensor creation.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_create_tensor.py", line 26, in test_tensor_creation
+    self.assertEqual(t.shape, [2, 3])
+AssertionError: (2, 3) != [2, 3]
+
+======================================================================
+FAIL: test_tensor_fill (test_create_tensor.TestCreateTensor.test_tensor_fill)
+Test tensor fill.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_create_tensor.py", line 42, in test_tensor_fill
+    self.assertEqual(t.shape, [3, 3])
+AssertionError: (3, 3) != [3, 3]
+
+======================================================================
+FAIL: test_tensor_creation (test_tensor_methods.TestTensorMethods.test_tensor_creation)
+Test 1: Tensor creation.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 22, in test_tensor_creation
+    self.assertEqual(t.shape, [2, 3])
+AssertionError: (2, 3) != [2, 3]
+
+======================================================================
+FAIL: test_tensor_fill (test_tensor_methods.TestTensorMethods.test_tensor_fill)
+Test 3: Tensor fill.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 40, in test_tensor_fill
+    self.assertEqual(t.shape, [3, 3])
+AssertionError: (3, 3) != [3, 3]
+
+======================================================================
+FAIL: test_tensor_reshape (test_tensor_methods.TestTensorMethods.test_tensor_reshape)
+Test 5: Tensor reshape.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 63, in test_tensor_reshape
+    self.assertEqual(r.shape, [2, 2])
+AssertionError: (2, 2) != [2, 2]
+
+======================================================================
+FAIL: test_tensor_rms_norm (test_tensor_methods.TestTensorMethods.test_tensor_rms_norm)
+Test 9: Tensor RMS norm.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 103, in test_tensor_rms_norm
+    self.assertEqual(t.shape, [2, 4])
+AssertionError: (2, 4) != [2, 4]
+
+======================================================================
+FAIL: test_tensor_slice (test_tensor_methods.TestTensorMethods.test_tensor_slice)
+Test 6: Tensor slice.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 73, in test_tensor_slice
+    self.assertEqual(s.shape, [2, 2])
+AssertionError: (2, 2) != [2, 2]
+
+======================================================================
+FAIL: test_tensor_softmax (test_tensor_methods.TestTensorMethods.test_tensor_softmax)
+Test 8: Tensor softmax.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 93, in test_tensor_softmax
+    self.assertEqual(s.shape, [2, 4])
+AssertionError: (2, 4) != [2, 4]
+
+======================================================================
+FAIL: test_tensor_transpose (test_tensor_methods.TestTensorMethods.test_tensor_transpose)
+Test 7: Tensor transpose.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\tests\test_tensor_methods.py", line 83, in test_tensor_transpose
+    self.assertEqual(t.shape, [2, 3])
+AssertionError: (2, 3) != [2, 3]
+
+----------------------------------------------------------------------
+Ran 223 tests in 166.067s
+
+FAILED (failures=21, errors=45)
+Warning: CUDA requested but not available. Falling back to CPU.
+Warning: CUDA requested but not available. Falling back to CPU.
+================================================================================
+BENCHMARK SUITE - Tensor Operations Performance
+================================================================================
+
+HAS_CPU: True
+
+[BENCH] Tensor Add (128x128):
+  - Total time: 1.61 ms (50 iterations)
+  - Avg time: 0.032 ms/op
+  - Ops/sec: 31000.1
+
+[BENCH] Tensor Argmax (1000):
+  - Total time: 1.28 ms (100 iterations)
+  - Avg time: 0.013 ms/op
+  - Ops/sec: 78210.5
+
+[BENCH] Tensor Creation (64x64):
+  - Total time: 0.77 ms (100 iterations)
+  - Avg time: 0.008 ms/op
+  - Ops/sec: 130531.3
+
+[BENCH] Tensor Fill (256x256):
+  - Total time: 2.58 ms (50 iterations)
+  - Avg time: 0.052 ms/op
+  - Ops/sec: 19403.2
+
+[BENCH] Tensor GELU (256x256):
+  - Total time: 58.41 ms (50 iterations)
+  - Avg time: 1.168 ms/op
+  - Ops/sec: 856.0
+
+[BENCH] Tensor Load (128x128):
+  - Total time: 94.26 ms (50 iterations)
+  - Avg time: 1.885 ms/op
+  - Ops/sec: 530.4
+
+[BENCH] Tensor MatMul (64x64):
+  - Total time: 3.57 ms (20 iterations)
+  - Avg time: 0.179 ms/op
+  - Ops/sec: 5601.8
+
+[BENCH] Tensor RMSNorm (64x128):
+  - Total time: 0.46 ms (30 iterations)
+  - Avg time: 0.015 ms/op
+  - Ops/sec: 64878.9
+
+[BENCH] Tensor SiLU (256x256):
+  - Total time: 17.94 ms (50 iterations)
+  - Avg time: 0.359 ms/op
+  - Ops/sec: 2787.0
+
+[BENCH] Tensor Softmax (1x1000):
+  - Total time: 0.99 ms (30 iterations)
+  - Avg time: 0.033 ms/op
+  - Ops/sec: 30293.9
+
+================================================================================
+TEST SUITE - 12 CORREÇÕES CRÍTICAS
+================================================================================
+
+  Base Batch Size: 16
+  Adaptive Batch Size: 4
+  Available RAM: 1159MB
+  Memory Limit: 7381MB
+  Available RAM: 1159MB
+  Total RAM: 10545MB
+  Usage: 89.0%
+  Process Memory: 48MB
+  Total RAM: 10545MB (10.3GB)
+  Hardware Class: 2
+    0 = baixo (< 4GB)
+    1 = médio (4-8GB)
+    2 = alto (>= 8GB)
+  Is Critical: False
+  Memory Usage: 48MB / 7381MB (0.7%)
+  Memory Limit: 7381MB
+  Expected (2 class, 70%): 7381MB
+  Total RAM: 10545MB
+
+  Hardware Info:
+
+=== HARDWARE INFO ===
+Total RAM: 10545 MB (10.3 GB)
+Available RAM: 1159 MB (1.1 GB)
+Hardware Class: HIGH (2)
+Memory Limit: 7381 MB (7.2 GB, 69% of total)
+=====================
+

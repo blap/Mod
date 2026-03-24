@@ -1,0 +1,89 @@
+Warning: CUDA requested but not available. Falling back to CPU.
+Warning: CUDA requested but not available. Falling back to CPU.
+================================================================================
+BENCHMARK SUITE - Tensor Operations Performance
+================================================================================
+
+HAS_CPU: True
+
+[BENCH] Tensor Add (128x128):
+  - Total time: 0.96 ms (50 iterations)
+  - Avg time: 0.019 ms/op
+  - Ops/sec: 52126.8
+
+[BENCH] Tensor Argmax (1000):
+  - Total time: 0.77 ms (100 iterations)
+  - Avg time: 0.008 ms/op
+  - Ops/sec: 130174.4
+
+[BENCH] Tensor Creation (64x64):
+  - Total time: 0.41 ms (100 iterations)
+  - Avg time: 0.004 ms/op
+  - Ops/sec: 244021.5
+
+[BENCH] Tensor Fill (256x256):
+  - Total time: 1.84 ms (50 iterations)
+  - Avg time: 0.037 ms/op
+  - Ops/sec: 27162.1
+
+[BENCH] Tensor GELU (256x256):
+  - Total time: 53.75 ms (50 iterations)
+  - Avg time: 1.075 ms/op
+  - Ops/sec: 930.2
+
+[BENCH] Tensor Load (128x128):
+  - Total time: 101.95 ms (50 iterations)
+  - Avg time: 2.039 ms/op
+  - Ops/sec: 490.4
+
+[BENCH] Tensor MatMul (64x64):
+  - Total time: 3.67 ms (20 iterations)
+  - Avg time: 0.184 ms/op
+  - Ops/sec: 5444.0
+
+[BENCH] Tensor RMSNorm (64x128):
+  - Total time: 0.48 ms (30 iterations)
+  - Avg time: 0.016 ms/op
+  - Ops/sec: 62787.8
+
+[BENCH] Tensor SiLU (256x256):
+  - Total time: 19.61 ms (50 iterations)
+  - Avg time: 0.392 ms/op
+  - Ops/sec: 2550.1
+
+[BENCH] Tensor Softmax (1x1000):
+  - Total time: 1.07 ms (30 iterations)
+  - Avg time: 0.036 ms/op
+  - Ops/sec: 28147.9
+
+================================================================================
+TEST SUITE - 12 CORREÇÕES CRÍTICAS
+================================================================================
+
+  Base Batch Size: 16
+  Adaptive Batch Size: 4
+  Available RAM: 740MB
+  Memory Limit: 7381MB
+  Available RAM: 740MB
+  Total RAM: 10545MB
+  Usage: 93.0%
+  Process Memory: 47MB
+  Total RAM: 10545MB (10.3GB)
+  Hardware Class: 2
+    0 = baixo (< 4GB)
+    1 = médio (4-8GB)
+    2 = alto (>= 8GB)
+  Is Critical: False
+  Memory Usage: 47MB / 7381MB (0.6%)
+  Memory Limit: 7381MB
+  Expected (2 class, 70%): 7381MB
+  Total RAM: 10545MB
+
+  Hardware Info:
+
+=== HARDWARE INFO ===
+Total RAM: 10545 MB (10.3 GB)
+Available RAM: 740 MB (0.7 GB)
+Hardware Class: HIGH (2)
+Memory Limit: 7381 MB (7.2 GB, 69% of total)
+=====================

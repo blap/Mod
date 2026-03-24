@@ -1,0 +1,56 @@
+{
+  "timestamp": "20260316_162538",
+  "gpu": "NVIDIA GeForce MX330",
+  "compute_capability": "6.1",
+  "cuda_version": "12.9",
+  "results": [
+    {
+      "config": {
+        "batch": 1,
+        "heads": 4,
+        "seq": 128,
+        "dim": 64
+      },
+      "baseline_ms": 0.3382419999979902,
+      "pascal_ms": 0.2182840000023134,
+      "speedup": 1.5495501273313916,
+      "tflops": 0.0384297887152109
+    },
+    {
+      "config": {
+        "batch": 2,
+        "heads": 8,
+        "seq": 256,
+        "dim": 64
+      },
+      "baseline_ms": 0.6135219999123365,
+      "pascal_ms": 0.2317159999802243,
+      "speedup": 2.647732569027159,
+      "tflops": 0.5792337517109512
+    },
+    {
+      "config": {
+        "batch": 4,
+        "heads": 8,
+        "seq": 512,
+        "dim": 64
+      },
+      "baseline_ms": 4.005896000016946,
+      "pascal_ms": 0.27689800001098774,
+      "speedup": 14.467045626396674,
+      "tflops": 3.8777521829604846
+    },
+    {
+      "config": {
+        "batch": 4,
+        "heads": 16,
+        "seq": 1024,
+        "dim": 128
+      },
+      "baseline_ms": 51.14376199999242,
+      "pascal_ms": 0.26765200003865175,
+      "speedup": 191.0830555819001,
+      "tflops": 64.18733721966976
+    }
+  ]
+}

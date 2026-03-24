@@ -1,0 +1,13 @@
+f = open('src/inference_pio/models/qwen3_vl_2b/constants.py', 'w') 
+content = '''\"\"\"Qwen3-VL-2B Constants\"\"\"  
+VOCAB_SIZE = 151936  
+HIDDEN_SIZE = 2048  
+INTERMEDIATE_SIZE = 5632  
+NUM_HIDDEN_LAYERS = 28  
+NUM_ATTENTION_HEADS = 16  
+NUM_KEY_VALUE_HEADS = 8  
+HEAD_DIM = 256  
+RMS_NORM_EPS = 1e-6  
+ROPE_THETA = 10000.0  
+MAX_POSITION_EMBEDDINGS = 32768  
+MRope_DIMS = [24, 20, 20] 

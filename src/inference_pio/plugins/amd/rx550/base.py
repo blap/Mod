@@ -1,13 +1,16 @@
-from ..base import AMDBasePlugin
-from ...common.utils.lib_loader import load_backend_lib
 import logging
 
+from ..utils.lib_loader import load_backend_lib
+from ..base import AMDBasePlugin
+
 logger = logging.getLogger(__name__)
+
 
 class AMDRX550Plugin(AMDBasePlugin):
     """
     Optimized AMD Plugin for Polaris (RX 550).
     """
+
     def _load_library(self):
         try:
             self.lib = load_backend_lib("amd", "rx550")

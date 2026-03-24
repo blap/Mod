@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-02-25 08:50:56",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "model_path": "H:/Qwen3-VL-2B-Instruct",
+  "device": "cpu",
+  "loading": {
+    "model_creation_time": 17.83011740000802,
+    "weight_loading_time": 0.0,
+    "total_loading_time": 17.83011740000802,
+    "memory_before_mb": 113.18359375,
+    "memory_after_init_mb": 336.3203125,
+    "memory_after_load_mb": 336.3203125,
+    "memory_used_mb": 223.13671875,
+    "weights_loaded": false,
+    "tensors_loaded": 0,
+    "note": "Using random initialization for benchmark consistency"
+  },
+  "warmup": {
+    "warmup_times": [
+      4.992778100000578,
+      4.97345530000166,
+      4.931886799997301
+    ],
+    "first_run": 4.992778100000578,
+    "last_run": 4.931886799997301,
+    "improvement_pct": 1.219587547927878
+  },
+  "forward_pass": {
+    "error": "cannot unpack non-iterable Tensor object"
+  },
+  "generation": {
+    "gen_5": {
+      "avg_time": 23.789882750003017,
+      "min_time": 23.463767100009136,
+      "max_time": 24.115998399996897,
+      "avg_tps": 0.21021287906925856,
+      "min_tps": 0.20733124613246962,
+      "max_tps": 0.21309451200604754,
+      "num_tokens": 5
+    },
+    "gen_10": {
+      "avg_time": 47.333821699998225,
+      "min_time": 47.19653040000412,
+      "max_time": 47.47111299999233,
+      "avg_tps": 0.21126720323872206,
+      "min_tps": 0.2106544247235496,
+      "max_tps": 0.2118799817538945,
+      "num_tokens": 10
+    },
+    "memory_used_mb": -83.0625
+  }
+}

@@ -1,0 +1,15 @@
+; =============================================================================
+; FLASH ATTENTION PASCAL - MODULE DEFINITION FILE
+; =============================================================================
+;
+; Export definitions for flash_attention_pascal.dll
+; Target: sm_61 (Pascal - GTX 10xx, MX330)
+; CUDA: 12.9+
+;
+; =============================================================================
+
+EXPORTS
+    flash_attention_v1_pascal_forward
+    flash_attention_v1_pascal_backward
+    flash_attention_v1_pascal_kernel
+    flash_attention_v1_pascal_backward_kernel

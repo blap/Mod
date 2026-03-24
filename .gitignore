@@ -117,3 +117,9 @@ dev_tools/temp_*
 test_plugin_fixes.py
 test_simple.py
 validate_real_data.py
+
+# Compiled libraries (do not commit)
+*.dll
+*.lib
+*.exp
+*.pdb

@@ -1,0 +1,79 @@
+; Module Definition File for libtensor_ops.dll
+; Windows MSVC explicit symbol export
+; Maintains compatibility with GCC/MinGW
+
+LIBRARY libtensor_ops.dll
+
+EXPORTS
+    ; Safetensors Loader (3 functions)
+    open_safetensors
+    close_safetensors
+    load_tensor_data
+
+    ; Memory Management (4 functions)
+    init_memory_pool
+    reset_memory_pool
+    destroy_memory_pool
+    free_tensor
+
+    ; Tensor Creation (1 function)
+    create_tensor
+
+    ; Basic Tensor Operations (7 functions)
+    tensor_fill
+    tensor_load_data
+    tensor_get_data
+    tensor_add
+    tensor_mul
+    tensor_scale
+    tensor_reshape
+
+    ; Linear Algebra (4 functions)
+    tensor_matmul
+    tensor_matmul_transposed
+    tensor_matmul_int8
+    tensor_embed
+
+    ; Neural Network Layers - Linear (1 function)
+    tensor_linear
+
+    ; Activation Functions (4 functions)
+    tensor_gelu
+    tensor_silu
+    tensor_swiglu
+    tensor_softmax
+
+    ; Normalization (1 function)
+    tensor_rms_norm
+
+    ; Attention Mechanisms (4 functions)
+    tensor_rope
+    tensor_repeat_kv
+    tensor_scaled_dot_product_attention
+    tensor_precompute_freqs_cis
+
+    ; MLP Operations (2 functions)
+    tensor_fused_add_bias_activation
+    tensor_fused_gate_up_swiglu
+
+    ; Convolutional Operations (1 function)
+    tensor_conv2d
+
+    ; Tensor Manipulation (7 functions)
+    tensor_permute
+    tensor_slice
+    tensor_set_slice
+    tensor_gather
+    tensor_scatter_add
+    tensor_cat
+    tensor_topk
+    tensor_argmax
+
+    ; Advanced Operations (4 functions)
+    tensor_count_value
+    tensor_gather_by_value
+    tensor_scatter_add_by_index
+    tensor_deltanet_recurrence
+
+    ; Image Operations (1 function)
+    image_resize_bilinear

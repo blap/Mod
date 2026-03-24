@@ -1,0 +1,2 @@
+Tamanho: 12049
+Tem CONSTANTES: True

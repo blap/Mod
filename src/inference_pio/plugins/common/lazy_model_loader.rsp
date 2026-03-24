@@ -1,0 +1,12 @@
+/DLL
+/OUT:lazy_model_loader.dll
+/IMPLIB:lazy_model_loader.lib
+/LIBPATH:"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.9\lib\x64"
+lazy_model_loader.obj
+libswiglu_tensor_direct.lib
+attention_tensor_direct.lib
+libkv_cache_manager.lib
+liblm_head_matmul_tensor.lib
+libgqa.lib
+tensor_ops.lib
+cudart.lib

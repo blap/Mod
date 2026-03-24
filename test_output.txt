@@ -1,0 +1,14 @@
+........................................F............................s...............
+======================================================================
+FAIL: test_rms_norm_with_weights (test_opencl_kernels.TestRMSNormKernel.test_rms_norm_with_weights)
+Testa RMSNorm com pesos diferentes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Documents\GitHub\Mod\src\inference_pio\plugins\opencl\tests\test_opencl_kernels.py", line 489, in test_rms_norm_with_weights
+    self.assertAlmostEqual(result_data[i], expected[i], places=5)
+AssertionError: 0.3651483356952667 != 0.7302966946537768 within 5 places (0.36514835895851006 difference)
+
+----------------------------------------------------------------------
+Ran 85 tests in 5.789s
+
+FAILED (failures=1, skipped=1)
