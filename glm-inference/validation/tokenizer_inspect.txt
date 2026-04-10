@@ -1,0 +1,152 @@
+=== ADDED TOKENS ===
+  ID 59246: '<|endoftext|>' special=True
+  ID 59247: '[MASK]' special=True
+  ID 59248: '[gMASK]' special=True
+  ID 59249: '[sMASK]' special=True
+  ID 59250: '<sop>' special=True
+  ID 59251: '<eop>' special=True
+  ID 59252: '<|system|>' special=True
+  ID 59253: '<|user|>' special=True
+  ID 59254: '<|assistant|>' special=True
+  ID 59255: '<|observation|>' special=True
+  ID 59256: '<|begin_of_image|>' special=True
+  ID 59257: '<|end_of_image|>' special=True
+  ID 59258: '<|begin_of_video|>' special=False
+  ID 59259: '<|end_of_video|>' special=True
+  ID 59260: '<|begin_of_audio|>' special=True
+  ID 59261: '<|end_of_audio|>' special=True
+  ID 59262: '<|begin_of_transcription|>' special=True
+  ID 59263: '<|end_of_transcription|>' special=True
+  ID 59264: '<|code_prefix|>' special=True
+  ID 59265: '<|code_middle|>' special=True
+  ID 59266: '<|code_suffix|>' special=True
+  ID 59267: '<think>' special=False
+  ID 59268: '</think>' special=False
+  ID 59269: '<tool_call>' special=False
+  ID 59270: '</tool_call>' special=False
+  ID 59271: '<tool_response>' special=False
+  ID 59272: '</tool_response>' special=False
+  ID 59273: '<arg_key>' special=False
+  ID 59274: '</arg_key>' special=False
+  ID 59275: '<arg_value>' special=False
+  ID 59276: '</arg_value>' special=False
+  ID 59277: '/nothink' special=True
+  ID 59278: '<|begin_of_box|>' special=False
+  ID 59279: '<|end_of_box|>' special=False
+  ID 59280: '<|image|>' special=False
+  ID 59281: '<|video|>' special=False
+
+=== NORMALIZER ===
+null
+
+=== PRE_TOKENIZER ===
+{
+  "type": "Sequence",
+  "pretokenizers": [
+    {
+      "type": "Split",
+      "pattern": {
+        "Regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\\p{N}{1,3}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+"
+      },
+      "behavior": "Isolated",
+      "invert": false
+    },
+    {
+      "type": "ByteLevel",
+      "add_prefix_space": false,
+      "trim_offsets": true,
+      "use_regex": false
+    }
+  ]
+}
+
+=== DECODER ===
+{
+  "type": "ByteLevel",
+  "add_prefix_space": true,
+  "trim_offsets": true,
+  "use_regex": true
+}
+
+=== POST_PROCESSOR ===
+{
+  "type": "Sequence",
+  "processors": [
+    {
+      "type": "ByteLevel",
+      "add_prefix_space": true,
+      "trim_offsets": false,
+      "use_regex": true
+    }
+  ]
+}
+
+=== MODEL DETAILS ===
+Type: BPE
+unk_token: None
+continuing_subword_prefix: None
+end_of_word_suffix: None
+fuse_unk: False
+byte_fallback: False
+ignore_merges: True
+
+=== VOCAB (first 20) ===
+  'Ā': 0
+  'ā': 1
+  'Ă': 2
+  'ă': 3
+  'Ą': 4
+  'ą': 5
+  'Ć': 6
+  'ć': 7
+  'Ĉ': 8
+  'ĉ': 9
+  'Ċ': 10
+  'ċ': 11
+  'Č': 12
+  'č': 13
+  'Ď': 14
+  'ď': 15
+  'Đ': 16
+  'đ': 17
+  'Ē': 18
+  'ē': 19
+
+=== VOCAB (last 20) ===
+  'ĠkÃ¤ytt': 59226
+  'opathy': 59227
+  'ĠÐ´ÑĢÑĥÐ³Ð¾Ðµ': 59228
+  'ĠçĽ¸': 59229
+  'aniem': 59230
+  'ĠPref': 59231
+  'Ġ_{': 59232
+  'éĢīæĭ©æĢ§': 59233
+  '.bottom': 59234
+  'angered': 59235
+  'Ġalphabet': 59236
+  'é¢ĺåŀĭ': 59237
+  'Ġdonate': 59238
+  'æİĴæ³Ħ': 59239
+  'ÄįenÃŃ': 59240
+  'ĠÚ¯Ø±Ø¯': 59241
+  '_DEVICE': 59242
+  'Primitive': 59243
+  'æĺ¯çľŁçļĦ': 59244
+  'ÅĤat': 59245
+
+=== MERGES (first 10) ===
+  ['Ġ', 'Ġ']
+  ['Ġ', 'ĠĠĠ']
+  ['ĠĠ', 'ĠĠ']
+  ['ĠĠĠ', 'Ġ']
+  ['Ġ', 't']
+  ['i', 'n']
+  ['e', 'r']
+  ['Ġ', 'a']
+  ['o', 'n']
+  ['e', 'n']
+
+=== STATS ===
+Vocab size: 59246
+Merges: 106026
+Added tokens: 36

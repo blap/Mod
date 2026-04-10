@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\tests\build\CMakeFiles\56640b65abedfe81de2d7e8b45a81f68\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D305556A-0E0C-3C73-A4C8-14DA60937920}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

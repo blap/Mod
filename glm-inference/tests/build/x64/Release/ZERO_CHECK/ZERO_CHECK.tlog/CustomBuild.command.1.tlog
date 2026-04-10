@@ -1,0 +1,10 @@
+^C:\USERS\ADMIN\DOCUMENTS\GITHUB\MOD\GLM-INFERENCE\TESTS\BUILD\CMAKEFILES\56640B65ABEDFE81DE2D7E8B45A81F68\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Python312\Lib\site-packages\cmake\data\bin\cmake.exe" -SC:/Users/Admin/Documents/GitHub/Mod/glm-inference/tests -BC:/Users/Admin/Documents/GitHub/Mod/glm-inference/tests/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Admin/Documents/GitHub/Mod/glm-inference/tests/build/test_plugin_cli.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

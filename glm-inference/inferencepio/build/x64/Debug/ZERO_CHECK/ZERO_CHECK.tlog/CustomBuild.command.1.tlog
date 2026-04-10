@@ -1,0 +1,10 @@
+^C:\USERS\ADMIN\DOCUMENTS\GITHUB\MOD\GLM-INFERENCE\INFERENCEPIO\BUILD\CMAKEFILES\39CE3BC2FB1971E9EEB1AD26FC07721B\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Python312\Lib\site-packages\cmake\data\bin\cmake.exe" -SC:/Users/Admin/Documents/GitHub/Mod/glm-inference/inferencepio -BC:/Users/Admin/Documents/GitHub/Mod/glm-inference/inferencepio/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Admin/Documents/GitHub/Mod/glm-inference/inferencepio/build/inferencepio.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

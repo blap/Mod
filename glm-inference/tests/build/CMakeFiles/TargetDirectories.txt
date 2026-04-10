@@ -1,0 +1,3 @@
+C:/Users/Admin/Documents/GitHub/Mod/glm-inference/tests/build/CMakeFiles/test_plugin_cli.dir
+C:/Users/Admin/Documents/GitHub/Mod/glm-inference/tests/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/Admin/Documents/GitHub/Mod/glm-inference/tests/build/CMakeFiles/ZERO_CHECK.dir

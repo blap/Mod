@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\CMakeFiles\fd6a49764e752427297257f2d72f9f42\run_tests.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\CMakeFiles\run_tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{617E65E7-8177-375A-BD7D-947C81C319F0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

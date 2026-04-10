@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "name": "glm-ocr",
+      "type": "ocr",
+      "dll": "plugins/glm_ocr.dll",
+      "default_path": "H:/GLM-OCR",
+      "description": "GLM-OCR: 0.9B multimodal OCR model for document understanding",
+      "default_prompt": "Text Recognition:",
+      "max_tokens": 8192,
+      "image_size": [336, 336],
+      "supported_formats": ["png", "jpg", "jpeg", "bmp"]
+    }
+  ]
+}

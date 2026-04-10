@@ -1,0 +1,14 @@
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\glm_ocr_plugin.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\glm_ocr_plugin.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\patch_embed.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\patch_embed.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_block.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\vision_block.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\patch_merger.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\patch_merger.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_model.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\vision_model.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\tokenizer\bpe_tokenizer.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\bpe_tokenizer.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\conv.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\conv.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\linear.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\attention.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\attention.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\rope.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\rope.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\matmul.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\matmul.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\softmax.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\softmax.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\layernorm.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\layernorm.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\cpu_features.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\cpu_features.obj

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_generation_runner.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_generation.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\kv_cache.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\sampler.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{254B6FD3-863F-30D9-8A1F-2CB2C4879C61}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

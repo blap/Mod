@@ -1,0 +1,14 @@
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_nn_runner.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\test_nn_runner.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_linear.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\test_linear.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_conv.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\test_conv.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_rope.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\test_rope.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_attention.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\test_attention.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\linear.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\conv.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\conv.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\rope.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\rope.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\attention.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\attention.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\matmul.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\matmul.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\softmax.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\softmax.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\layernorm.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\layernorm.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\cpu_features.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\cpu_features.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\tokenizer\bpe_tokenizer.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_nn.dir\Release\bpe_tokenizer.obj

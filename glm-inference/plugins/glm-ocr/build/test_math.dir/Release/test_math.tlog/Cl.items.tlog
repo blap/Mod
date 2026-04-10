@@ -1,0 +1,10 @@
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_math_runner.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\test_math_runner.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_matmul.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\test_matmul.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_elementwise.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\test_elementwise.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_softmax.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\test_softmax.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\tests\test_layernorm.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\test_layernorm.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\matmul.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\matmul.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\softmax.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\softmax.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\layernorm.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\layernorm.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\cpu_features.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\cpu_features.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\tokenizer\bpe_tokenizer.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_math.dir\Release\bpe_tokenizer.obj

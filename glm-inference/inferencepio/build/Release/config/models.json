@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "name": "glm-ocr",
+      "type": "ocr",
+      "dll": "plugins/glm_ocr.dll",
+      "dll_abs": "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/plugins/glm_ocr_plugin.dll",
+      "default_path": "H:/GLM-OCR",
+      "description": "GLM-OCR: 0.9B multimodal OCR model",
+      "default_prompt": "Text Recognition:",
+      "max_tokens": 8192,
+      "image_size": [336, 336]
+    }
+  ]
+}

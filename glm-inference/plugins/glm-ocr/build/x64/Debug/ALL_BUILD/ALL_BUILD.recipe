@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\x64\Debug\ZERO_CHECK</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_batch.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_core.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_generation.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_loader.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_math.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_matmul_benchmark.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_nn.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_text.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Debug\test_vision.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\x64\Debug\ALL_BUILD</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>
