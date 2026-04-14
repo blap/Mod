@@ -11,22 +11,22 @@ extern "C" {
 /**
  * Patch Merger: downsamples and projects vision encoder output.
  *
- * Pipeline:
- * 1. Reshape: [batch, num_patches, input_size] -> [batch, H, W, input_size]
- * 2. Linear projection: input_size -> output_size (acts as spatial merge)
+ * Pipeline (matching transformers):
+ * 1. Reshape input: [N*4, in_size] → [N, in_size*4] (flatten 2x2 spatial merge)
+ * 2. Downsample Linear: [N, in_size*4] → [N, out_size] (replaces Conv2d downsample)
  * 3. GELU activation
  * 4. LayerNorm
- * 5. SwiGLU gate-up-down MLP
+ * 5. SwiGLU MLP: gate_proj + up_proj → SiLU*up → down_proj
  *
  * For GLM-OCR:
- *   Input:  [batch, 576, 1024]
- *   Output: [batch, 144, 1536]  (spatial_merge=2 => 576/4=144)
+ *   Input:  [576, 1024] → [144, 4096] → [144, 1536]
+ *   Output: [144, 1536]
  */
 typedef struct {
-    LinearLayer* proj_linear;    /* input_size -> output_size */
-    LinearLayer* gate_linear;    /* output_size -> output_size * 3 */
-    LinearLayer* up_linear;      /* output_size -> output_size * 3 */
-    LinearLayer* down_linear;    /* output_size * 3 -> output_size */
+    LinearLayer* downsample;     /* [in_size*merge², out_size] replaces Conv2d(kernel=merge,stride=merge) */
+    LinearLayer* gate_proj;      /* [output_size, output_size * 3] */
+    LinearLayer* up_proj;        /* [output_size, output_size * 3] */
+    LinearLayer* down_proj;      /* [output_size * 3, output_size] */
     bf16* layernorm_weight;      /* [output_size] */
     int input_size;              /* 1024 */
     int output_size;             /* 1536 */
@@ -47,10 +47,12 @@ PatchMerger* patch_merger_create(int input_size, int output_size, int spatial_me
  * Forward pass: downsample + project patch embeddings.
  *
  * @param merger PatchMerger module
- * @param x Input tensor [batch * num_patches, input_size]
- * @param out Output tensor [batch * num_patches / spatial_merge^2, output_size] (pre-allocated)
+ * @param x Input tensor [total_patches, input_size]
+ * @param out Output tensor [merged_patches, output_size] (pre-allocated)
+ * @param grid_h Height of the patch grid (H_out)
+ * @param grid_w Width of the patch grid (W_out)
  */
-void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* out);
+void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* out, int grid_h, int grid_w);
 
 /**
  * Free PatchMerger and its resources.

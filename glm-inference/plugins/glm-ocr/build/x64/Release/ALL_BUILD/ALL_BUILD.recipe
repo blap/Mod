@@ -20,6 +20,9 @@
       <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Release\test_generation.exe</FullPath>
     </ProjectOutput>
     <ProjectOutput>
+      <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Release\test_kv_generation.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
       <FullPath>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\Release\test_loader.exe</FullPath>
     </ProjectOutput>
     <ProjectOutput>

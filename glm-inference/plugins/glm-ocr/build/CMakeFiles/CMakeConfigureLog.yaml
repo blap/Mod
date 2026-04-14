@@ -24,7 +24,7 @@ events:
       The output was:
       0
       Vers├úo do MSBuild 17.14.40+3e7442088 para .NET Framework
-      Compila├º├úo de 09/04/2026 09:03:04 iniciada.
+      Compila├º├úo de 10/04/2026 14:04:47 iniciada.
       
       Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\3.31.6\\CompilerIdC\\CompilerIdC.vcxproj" no n├│ 1 (destinos padr├úo).
       PrepareForBuild:
@@ -53,7 +53,7 @@ events:
           0 Aviso(s)
           0 Erro(s)
       
-      Tempo Decorrido 00:00:00.90
+      Tempo Decorrido 00:00:00.63
       
       
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
@@ -72,8 +72,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cbtuvf"
-      binary: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cbtuvf"
+      source: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-u0wnm8"
+      binary: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-u0wnm8"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
       CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -82,34 +82,34 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cbtuvf'
+        Change Dir: 'C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-u0wnm8'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d1f6c.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_432eb.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         Vers├úo do MSBuild 17.14.40+3e7442088 para .NET Framework
-        Compila├º├úo de 09/04/2026 09:03:05 iniciada.
+        Compila├º├úo de 10/04/2026 14:04:47 iniciada.
         
-        Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cbtuvf\\cmTC_d1f6c.vcxproj" no n├│ 1 (destinos padr├úo).
+        Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u0wnm8\\cmTC_432eb.vcxproj" no n├│ 1 (destinos padr├úo).
         PrepareForBuild:
-          Criando o diret├│rio "cmTC_d1f6c.dir\\Debug\\".
+          Criando o diret├│rio "cmTC_432eb.dir\\Debug\\".
           A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
-          Criando o diret├│rio "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cbtuvf\\Debug\\".
-          Criando o diret├│rio "cmTC_d1f6c.dir\\Debug\\cmTC_d1f6c.tlog\\".
+          Criando o diret├│rio "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u0wnm8\\Debug\\".
+          Criando o diret├│rio "cmTC_432eb.dir\\Debug\\cmTC_432eb.tlog\\".
         InitializeBuildStatus:
-          Criando "cmTC_d1f6c.dir\\Debug\\cmTC_d1f6c.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
-          Tocando "cmTC_d1f6c.dir\\Debug\\cmTC_d1f6c.tlog\\unsuccessfulbuild".
+          Criando "cmTC_432eb.dir\\Debug\\cmTC_432eb.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+          Tocando "cmTC_432eb.dir\\Debug\\cmTC_432eb.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d1f6c.dir\\Debug\\\\" /Fd"cmTC_d1f6c.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Program Files\\Python312\\Lib\\site-packages\\cmake\\data\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_432eb.dir\\Debug\\\\" /Fd"cmTC_432eb.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Program Files\\Python312\\Lib\\site-packages\\cmake\\data\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c"
           Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35225 para x64
           Copyright (C) Microsoft Corporation. Todos os direitos reservados.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_d1f6c.dir\\Debug\\\\" /Fd"cmTC_d1f6c.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Program Files\\Python312\\Lib\\site-packages\\cmake\\data\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"cmTC_432eb.dir\\Debug\\\\" /Fd"cmTC_432eb.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Program Files\\Python312\\Lib\\site-packages\\cmake\\data\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c"
           CMakeCCompilerABI.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cbtuvf\\Debug\\cmTC_d1f6c.exe" /INCREMENTAL /ILK:"cmTC_d1f6c.dir\\Debug\\cmTC_d1f6c.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cbtuvf/Debug/cmTC_d1f6c.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cbtuvf/Debug/cmTC_d1f6c.lib" /MACHINE:X64  /machine:x64 cmTC_d1f6c.dir\\Debug\\CMakeCCompilerABI.obj
-          cmTC_d1f6c.vcxproj -> C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cbtuvf\\Debug\\cmTC_d1f6c.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u0wnm8\\Debug\\cmTC_432eb.exe" /INCREMENTAL /ILK:"cmTC_432eb.dir\\Debug\\cmTC_432eb.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-u0wnm8/Debug/cmTC_432eb.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-u0wnm8/Debug/cmTC_432eb.lib" /MACHINE:X64  /machine:x64 cmTC_432eb.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_432eb.vcxproj -> C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u0wnm8\\Debug\\cmTC_432eb.exe
         FinalizeBuildStatus:
-          Excluindo o arquivo "cmTC_d1f6c.dir\\Debug\\cmTC_d1f6c.tlog\\unsuccessfulbuild".
-          Tocando "cmTC_d1f6c.dir\\Debug\\cmTC_d1f6c.tlog\\cmTC_d1f6c.lastbuildstate".
-        Projeto de compila├º├úo pronto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cbtuvf\\cmTC_d1f6c.vcxproj" (destinos padr├úo).
+          Excluindo o arquivo "cmTC_432eb.dir\\Debug\\cmTC_432eb.tlog\\unsuccessfulbuild".
+          Tocando "cmTC_432eb.dir\\Debug\\cmTC_432eb.tlog\\cmTC_432eb.lastbuildstate".
+        Projeto de compila├º├úo pronto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u0wnm8\\cmTC_432eb.vcxproj" (destinos padr├úo).
         
         Compila├º├úo com ├¬xito.
             0 Aviso(s)
@@ -146,10 +146,6 @@ events:
       Running the C compiler's linker: "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
       Microsoft (R) Incremental Linker Version 14.44.35225.0
       Copyright (C) Microsoft Corporation.  All rights reserved.
-...
-
----
-events:
   -
     kind: "try_compile-v1"
     backtrace:
@@ -158,8 +154,8 @@ events:
       - "CMakeLists.txt:16 (find_package)"
     description: "Detecting C OpenMP compiler info"
     directories:
-      source: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cxnom1"
-      binary: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cxnom1"
+      source: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-clpm31"
+      binary: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-clpm31"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
       CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -168,40 +164,40 @@ events:
       variable: "OpenMP_COMPILE_RESULT_C_openmp"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cxnom1'
+        Change Dir: 'C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-clpm31'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_aa8ab.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_9e9ed.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         Vers├úo do MSBuild 17.14.40+3e7442088 para .NET Framework
-        Compila├º├úo de 09/04/2026 13:38:43 iniciada.
+        Compila├º├úo de 10/04/2026 14:04:48 iniciada.
         
-        Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\cmTC_aa8ab.vcxproj" no n├│ 1 (destinos padr├úo).
+        Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\cmTC_9e9ed.vcxproj" no n├│ 1 (destinos padr├úo).
         PrepareForBuild:
-          Criando o diret├│rio "cmTC_aa8ab.dir\\Debug\\".
+          Criando o diret├│rio "cmTC_9e9ed.dir\\Debug\\".
           A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
-          Criando o diret├│rio "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\Debug\\".
-          Criando o diret├│rio "cmTC_aa8ab.dir\\Debug\\cmTC_aa8ab.tlog\\".
+          Criando o diret├│rio "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\Debug\\".
+          Criando o diret├│rio "cmTC_9e9ed.dir\\Debug\\cmTC_9e9ed.tlog\\".
         InitializeBuildStatus:
-          Criando "cmTC_aa8ab.dir\\Debug\\cmTC_aa8ab.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
-          Tocando "cmTC_aa8ab.dir\\Debug\\cmTC_aa8ab.tlog\\unsuccessfulbuild".
+          Criando "cmTC_9e9ed.dir\\Debug\\cmTC_9e9ed.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+          Tocando "cmTC_9e9ed.dir\\Debug\\cmTC_9e9ed.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_aa8ab.dir\\Debug\\\\" /Fd"cmTC_aa8ab.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\OpenMPTryFlag.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_9e9ed.dir\\Debug\\\\" /Fd"cmTC_9e9ed.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\OpenMPTryFlag.c"
           Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35225 para x64
           Copyright (C) Microsoft Corporation. Todos os direitos reservados.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_aa8ab.dir\\Debug\\\\" /Fd"cmTC_aa8ab.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\OpenMPTryFlag.c"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_9e9ed.dir\\Debug\\\\" /Fd"cmTC_9e9ed.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\OpenMPTryFlag.c"
           OpenMPTryFlag.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\Debug\\cmTC_aa8ab.exe" /INCREMENTAL /ILK:"cmTC_aa8ab.dir\\Debug\\cmTC_aa8ab.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cxnom1/Debug/cmTC_aa8ab.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-cxnom1/Debug/cmTC_aa8ab.lib" /MACHINE:X64  /machine:x64 cmTC_aa8ab.dir\\Debug\\OpenMPTryFlag.obj
-          cmTC_aa8ab.vcxproj -> C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\Debug\\cmTC_aa8ab.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\Debug\\cmTC_9e9ed.exe" /INCREMENTAL /ILK:"cmTC_9e9ed.dir\\Debug\\cmTC_9e9ed.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-clpm31/Debug/cmTC_9e9ed.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-clpm31/Debug/cmTC_9e9ed.lib" /MACHINE:X64  /machine:x64 cmTC_9e9ed.dir\\Debug\\OpenMPTryFlag.obj
+          cmTC_9e9ed.vcxproj -> C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\Debug\\cmTC_9e9ed.exe
         FinalizeBuildStatus:
-          Excluindo o arquivo "cmTC_aa8ab.dir\\Debug\\cmTC_aa8ab.tlog\\unsuccessfulbuild".
-          Tocando "cmTC_aa8ab.dir\\Debug\\cmTC_aa8ab.tlog\\cmTC_aa8ab.lastbuildstate".
-        Projeto de compila├º├úo pronto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-cxnom1\\cmTC_aa8ab.vcxproj" (destinos padr├úo).
+          Excluindo o arquivo "cmTC_9e9ed.dir\\Debug\\cmTC_9e9ed.tlog\\unsuccessfulbuild".
+          Tocando "cmTC_9e9ed.dir\\Debug\\cmTC_9e9ed.tlog\\cmTC_9e9ed.lastbuildstate".
+        Projeto de compila├º├úo pronto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-clpm31\\cmTC_9e9ed.vcxproj" (destinos padr├úo).
         
         Compila├º├úo com ├¬xito.
             0 Aviso(s)
             0 Erro(s)
         
-        Tempo Decorrido 00:00:00.73
+        Tempo Decorrido 00:00:00.50
         
       exitCode: 0
   -
@@ -212,8 +208,8 @@ events:
       - "CMakeLists.txt:16 (find_package)"
     description: "Detecting C OpenMP version"
     directories:
-      source: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-skxc1t"
-      binary: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-skxc1t"
+      source: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-2v9f86"
+      binary: "C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-2v9f86"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
       CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -222,34 +218,34 @@ events:
       variable: "OpenMP_SPECTEST_C_"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-skxc1t'
+        Change Dir: 'C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-2v9f86'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_c0983.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d366a.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         Vers├úo do MSBuild 17.14.40+3e7442088 para .NET Framework
-        Compila├º├úo de 09/04/2026 13:38:43 iniciada.
+        Compila├º├úo de 10/04/2026 14:04:49 iniciada.
         
-        Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\cmTC_c0983.vcxproj" no n├│ 1 (destinos padr├úo).
+        Projeto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\cmTC_d366a.vcxproj" no n├│ 1 (destinos padr├úo).
         PrepareForBuild:
-          Criando o diret├│rio "cmTC_c0983.dir\\Debug\\".
+          Criando o diret├│rio "cmTC_d366a.dir\\Debug\\".
           A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
-          Criando o diret├│rio "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\Debug\\".
-          Criando o diret├│rio "cmTC_c0983.dir\\Debug\\cmTC_c0983.tlog\\".
+          Criando o diret├│rio "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\Debug\\".
+          Criando o diret├│rio "cmTC_d366a.dir\\Debug\\cmTC_d366a.tlog\\".
         InitializeBuildStatus:
-          Criando "cmTC_c0983.dir\\Debug\\cmTC_c0983.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
-          Tocando "cmTC_c0983.dir\\Debug\\cmTC_c0983.tlog\\unsuccessfulbuild".
+          Criando "cmTC_d366a.dir\\Debug\\cmTC_d366a.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+          Tocando "cmTC_d366a.dir\\Debug\\cmTC_d366a.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_c0983.dir\\Debug\\\\" /Fd"cmTC_c0983.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\OpenMPCheckVersion.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_d366a.dir\\Debug\\\\" /Fd"cmTC_d366a.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\OpenMPCheckVersion.c"
           Microsoft (R) C/C++ Optimizing Compiler Vers├úo 19.44.35225 para x64
           Copyright (C) Microsoft Corporation. Todos os direitos reservados.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_c0983.dir\\Debug\\\\" /Fd"cmTC_c0983.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\OpenMPCheckVersion.c"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /Zc:wchar_t /Zc:forScope /Zc:inline /openmp /std:c11 /Fo"cmTC_d366a.dir\\Debug\\\\" /Fd"cmTC_d366a.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\OpenMPCheckVersion.c"
           OpenMPCheckVersion.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\Debug\\cmTC_c0983.exe" /INCREMENTAL /ILK:"cmTC_c0983.dir\\Debug\\cmTC_c0983.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-skxc1t/Debug/cmTC_c0983.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-skxc1t/Debug/cmTC_c0983.lib" /MACHINE:X64  /machine:x64 cmTC_c0983.dir\\Debug\\OpenMPCheckVersion.obj
-          cmTC_c0983.vcxproj -> C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\Debug\\cmTC_c0983.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:"C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\Debug\\cmTC_d366a.exe" /INCREMENTAL /ILK:"cmTC_d366a.dir\\Debug\\cmTC_d366a.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-2v9f86/Debug/cmTC_d366a.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/CMakeScratch/TryCompile-2v9f86/Debug/cmTC_d366a.lib" /MACHINE:X64  /machine:x64 cmTC_d366a.dir\\Debug\\OpenMPCheckVersion.obj
+          cmTC_d366a.vcxproj -> C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\Debug\\cmTC_d366a.exe
         FinalizeBuildStatus:
-          Excluindo o arquivo "cmTC_c0983.dir\\Debug\\cmTC_c0983.tlog\\unsuccessfulbuild".
-          Tocando "cmTC_c0983.dir\\Debug\\cmTC_c0983.tlog\\cmTC_c0983.lastbuildstate".
-        Projeto de compila├º├úo pronto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-skxc1t\\cmTC_c0983.vcxproj" (destinos padr├úo).
+          Excluindo o arquivo "cmTC_d366a.dir\\Debug\\cmTC_d366a.tlog\\unsuccessfulbuild".
+          Tocando "cmTC_d366a.dir\\Debug\\cmTC_d366a.tlog\\cmTC_d366a.lastbuildstate".
+        Projeto de compila├º├úo pronto "C:\\Users\\Admin\\Documents\\GitHub\\Mod\\glm-inference\\plugins\\glm-ocr\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2v9f86\\cmTC_d366a.vcxproj" (destinos padr├úo).
         
         Compila├º├úo com ├¬xito.
             0 Aviso(s)

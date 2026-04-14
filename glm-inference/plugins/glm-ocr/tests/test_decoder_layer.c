@@ -31,7 +31,7 @@ static int tests_passed = 0;
 /* ---- Test 1: Creation and free ---- */
 static int test_create_free(void) {
     printf("  Test: decoder_layer_create_free... ");
-    TextDecoderLayer* layer = decoder_layer_create(256, 8, 4, 512, 1e-5f);
+    TextDecoderLayer* layer = decoder_layer_create(256, 8, 4, 128, 512, 1e-5f);
     ASSERT_TRUE(layer != NULL, "decoder_layer_create should return non-NULL");
     ASSERT_TRUE(layer->hidden_size == 256, "hidden_size should be 256");
     ASSERT_TRUE(layer->num_heads == 8, "num_heads should be 8");
@@ -53,10 +53,10 @@ static int test_create_free(void) {
 static int test_forward_shape(void) {
     printf("  Test: decoder_layer_forward_shape... ");
 
-    int hs = 128, num_heads = 4, num_kv = 2, isz = 256;
+    int hs = 128, num_heads = 4, num_kv = 2, head_dim = 32, isz = 256;
     int seq_len = 8;
 
-    TextDecoderLayer* layer = decoder_layer_create(hs, num_heads, num_kv, isz, 1e-5f);
+    TextDecoderLayer* layer = decoder_layer_create(hs, num_heads, num_kv, head_dim, isz, 1e-5f);
     ASSERT_TRUE(layer != NULL, "should create layer");
 
     Tensor* input = tensor_create(2, (int[]){seq_len, hs});
@@ -67,7 +67,7 @@ static int test_forward_shape(void) {
         input->data[i] = bf16_from_fp32(0.1f);
     }
 
-    decoder_layer_forward(layer, input, NULL, NULL, seq_len, output);
+    decoder_layer_forward(layer, input, NULL, NULL, seq_len, output, NULL, 0, 0);
 
     ASSERT_TRUE(output->ndim == 2, "output should be 2D");
     ASSERT_TRUE(output->shape[0] == seq_len, "seq_len dim");
@@ -84,10 +84,10 @@ static int test_forward_shape(void) {
 static int test_output_finite(void) {
     printf("  Test: decoder_layer_output_finite... ");
 
-    int hs = 128, num_heads = 4, num_kv = 2, isz = 256;
+    int hs = 128, num_heads = 4, num_kv = 2, head_dim = 32, isz = 256;
     int seq_len = 8;
 
-    TextDecoderLayer* layer = decoder_layer_create(hs, num_heads, num_kv, isz, 1e-5f);
+    TextDecoderLayer* layer = decoder_layer_create(hs, num_heads, num_kv, head_dim, isz, 1e-5f);
     ASSERT_TRUE(layer != NULL, "should create layer");
 
     Tensor* input = tensor_create(2, (int[]){seq_len, hs});
@@ -98,7 +98,7 @@ static int test_output_finite(void) {
         input->data[i] = bf16_from_fp32(0.2f);
     }
 
-    decoder_layer_forward(layer, input, NULL, NULL, seq_len, output);
+    decoder_layer_forward(layer, input, NULL, NULL, seq_len, output, NULL, 0, 0);
 
     int all_finite = 1;
     for (size_t i = 0; i < output->size; i++) {
@@ -120,10 +120,10 @@ static int test_output_finite(void) {
 static int test_deterministic(void) {
     printf("  Test: decoder_layer_deterministic... ");
 
-    int hs = 128, num_heads = 4, num_kv = 2, isz = 256;
+    int hs = 128, num_heads = 4, num_kv = 2, head_dim = 32, isz = 256;
     int seq_len = 8;
 
-    TextDecoderLayer* layer = decoder_layer_create(hs, num_heads, num_kv, isz, 1e-5f);
+    TextDecoderLayer* layer = decoder_layer_create(hs, num_heads, num_kv, head_dim, isz, 1e-5f);
     ASSERT_TRUE(layer != NULL, "should create layer");
 
     Tensor* input = tensor_create(2, (int[]){seq_len, hs});
@@ -135,8 +135,8 @@ static int test_deterministic(void) {
         input->data[i] = bf16_from_fp32(0.15f);
     }
 
-    decoder_layer_forward(layer, input, NULL, NULL, seq_len, out1);
-    decoder_layer_forward(layer, input, NULL, NULL, seq_len, out2);
+    decoder_layer_forward(layer, input, NULL, NULL, seq_len, out1, NULL, 0, 0);
+    decoder_layer_forward(layer, input, NULL, NULL, seq_len, out2, NULL, 0, 0);
 
     int same = 1;
     for (size_t i = 0; i < out1->size; i++) {

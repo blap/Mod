@@ -1,0 +1,678 @@
+[text_model_forward] INCREMENTAL: seq_len=1, token_id=55878, kv_cache=000001BABBE08460
+[text_model_forward] Embedding: min=-0.0708, max=0.0659 (first100 of 1536)
+[text_model_forward_with_embeds] INCREMENTAL: seq_len=1, embed min=-0.0708, max=0.0659
+[decoder_layer] INCREMENTAL layer 0: seq_len=1, cache_len=2672, use_cache=1
+[decoder_layer] Input hidden: min=-0.0708, max=0.0659
+[text_model_forward] INCREMENTAL: seq_len=1, token_id=0, kv_cache=000001BABBE08460
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward_with_embeds] INCREMENTAL: seq_len=1, embed min=-0.0386, max=0.0325
+[decoder_layer] INCREMENTAL layer 0: seq_len=1, cache_len=2688, use_cache=1
+[decoder_layer] Input hidden: min=-0.0386, max=0.0325
+[text_model_forward] INCREMENTAL: seq_len=1, token_id=0, kv_cache=000001BABBE08460
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward_with_embeds] INCREMENTAL: seq_len=1, embed min=-0.0386, max=0.0325
+[decoder_layer] INCREMENTAL layer 0: seq_len=1, cache_len=2704, use_cache=1
+[decoder_layer] Input hidden: min=-0.0386, max=0.0325
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+Configuration:
+  Model:       (auto)
+  Weights:     H:/GLM-OCR
+  Image:       C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura.raw
+  Prompt:      Text Recognition:
+  Max tokens:  200
+  Format:      text
+  Verbose:     yes
+
+Using model: GLM-OCR
+[GLM-OCR Plugin] Initializing from: H:/GLM-OCR
+[GLM-OCR Plugin] ✓ KV Cache created (16 layers, max 4096 seq)
+Loading tokenizer from: H:/GLM-OCR/tokenizer.json
+  File size: 6838609 bytes
+  Vocab entries: 59246
+    [0] id=0 len=2 str="\xc4\x80"
+    [1] id=1 len=2 str="\xc4\x81"
+    [2] id=2 len=2 str="\xc4\x82"
+    [3] id=3 len=2 str="\xc4\x83"
+    [4] id=4 len=2 str="\xc4\x84"
+    [5] id=5 len=2 str="\xc4\x85"
+    [6] id=6 len=2 str="\xc4\x86"
+    [7] id=7 len=2 str="\xc4\x87"
+    [8] id=8 len=2 str="\xc4\x88"
+    [9] id=9 len=2 str="\xc4\x89"
+    [59242] id=59242 len=7 str="_DEVICE"
+    [59243] id=59243 len=9 str="Primitive"
+    [59244] id=59244 len=18 str="\xc3\xa6\xc4\xba\xc2\xaf\xc3\xa7\xc4\xbe\xc5\x81\xc3\xa7\xc4\xbc\xc4\xa6"
+    [59245] id=59245 len=6 str="\xc3\x85\xc4\xa4at"
+  Merges: 2623
+  Added tokens: 2143
+  Tokenizer loaded successfully
+[safetensors] Loaded 526 tensors via mmap (2527.79 MB file)
+[GLM-OCR Plugin] Safetensors loaded: 526 tensors
+[GLM-OCR Plugin] embed_tokens loaded: checksum=5783.43
+[GLM-OCR Plugin] Loading Vision Encoder weights...
+[GLM-OCR Plugin] Vision encoder weights loaded
+[GLM-OCR Plugin] Total weights: 506 loaded, 0 errors
+[GLM-OCR Plugin] ✓ Vision model created (24 blocks, 1024 hidden)
+[GLM-OCR Plugin] ✓ Text model created (16 layers, 1536 hidden)
+[GLM-OCR Plugin] ✓ Tokenizer: loaded
+Model initialized in 934 ms
+  [DEBUG] Loaded raw RGB: 338688 bytes
+Image loaded: C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura.raw (336x336, 338688 bytes RGB)
+[GLM-OCR Plugin] Running inference...
+  Image size: 338688 bytes
+  Prompt: Text Recognition:
+  Max tokens: 200
+  Running vision encoder...
+  [DEBUG] Input has 0/333 non-white pixels (header=0)
+  ✓ Vision encoder completed: [144, 1536]
+  Built input sequence: 167 tokens (144 image + 17 prompt + 6 special)
+  Injected 144 vision patches into inputs_embeds (one per <|image|> position)
+  Running prefill (167 tokens)...
+  Prefill completed (KV cache populated: 2672 tokens)
+  Token 1: 55878
+  [DEBUG] Step 1: token=55878, pos=167, cache_len=2672
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 2: 0
+  [DEBUG] Step 2: token=0, pos=168, cache_len=2688
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 3: 0
+  [DEBUG] Step 3: token=0, pos=169, cache_len=2704
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 4: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 5: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 6: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 7: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 8: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 9: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 10: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 11: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 12: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 13: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 14: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 15: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 16: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 17: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 18: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 19: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 20: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 21: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 22: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 23: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 24: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.0[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+0
+  Token 25: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 26: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 27: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 28: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 29: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 30: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 31: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 32: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 33: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 34: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 35: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 36: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 37: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 38: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 39: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 40: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 41: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 42: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 43: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 44: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 45: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 46: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 47: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 48: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 49: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 50: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 51: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 52: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 53: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 54: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 55: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 56: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 57: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 58: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 59: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 60: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 61: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 62: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 63: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 64: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 65: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 66: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 67: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 68: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 69: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 70: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 71: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 72: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 73: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 74: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 75: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 76: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 77: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 78: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 79: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 80: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 81: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 82: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 83: 0
+  [DEBUG] Logits: ze[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+ros=59392/59392, min=0.00, max=0.00
+  Token 84: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 85: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 86: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 87: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 88: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 89: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 90: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 91: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 92: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 93: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 94: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 95: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 96: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 97: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 98: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 99: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 100: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 101: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 102: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 103: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 104: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 105: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 106: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 107: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 108: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 109: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 110: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 111: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 112: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 113: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 114: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 115: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 116: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 117: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 118: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 119: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 120: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 121: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 122: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 123: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 124: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 125: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 126: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 127: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 128: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 129: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 130: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 131: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 132: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 133: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 134: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 135: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 136: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 137: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 138: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 139: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 140: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 141: 0
+  [DEBUG] Logi[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+ts: zeros=59392/59392, min=0.00, max=0.00
+  Token 142: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 143: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 144: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 145: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 146: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 147: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 148: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 149: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 150: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 151: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 152: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 153: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 154: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 155: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 156: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 157: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 158: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 159: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 160: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 161: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 162: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 163: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 164: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 165: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 166: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 167: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 168: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 169: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 170: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 171: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 172: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 173: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 174: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 175: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 176: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 177: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 178: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 179: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 180: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 181: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 182: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 183: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 184: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 185: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 186: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 187: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 188: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 189: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 190: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 191: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 192: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 193: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 194: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 195: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 196: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 197: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 198: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token[text_model_forward] Embedding: min=-0.0386, max=0.0325 (first100 of 1536)
+ 199: 0
+  [DEBUG] Logits: zeros=59392/59392, min=0.00, max=0.00
+  Token 200: 0
+  Decoded 410 bytes: 'ĠreflectingĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀ'
+  ✓ Text generation completed: 200 tokens
+  ✓ Inference completed
+ĠreflectingĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀ
+
+--- Stats ---
+  Init time:      934 ms
+  Inference time: 749351 ms (749.4 s)
+  Confidence:     95.00%
+[GLM-OCR Plugin] Model freed

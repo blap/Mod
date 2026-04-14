@@ -5,6 +5,7 @@
 #include "../math/matmul.h"
 #include "../math/elementwise.h"
 #include "../nn/attention.h"
+#include "../nn/rope.h"
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -157,8 +158,6 @@ void vision_block_forward(const VisionBlock* block, const Tensor* x,
     float eps = block->rms_norm_eps;
     size_t total = (size_t)seq_len * hs;
 
-    (void)pos_ids;
-
     /* 1. RMSNorm → QKV */
     bf16* normed = (bf16*)calloc(total, sizeof(bf16));
     rmsnorm_batch(normed, x->data, block->norm1_weight, seq_len, hs, eps);
@@ -174,6 +173,12 @@ void vision_block_forward(const VisionBlock* block, const Tensor* x,
     SplitCtx sctx = { qkv->data, q->data, k->data, v->data, num_heads, head_dim, hs };
     for (int i = 0; i < seq_len; i++) split_task(&sctx, i);
     /* parallel_for_each(0, seq_len, split_task, &sctx); */
+
+    /* 2b. Apply 2D RoPE to Q and K (Vision Encoder uses 2D spatial RoPE) */
+    if (pos_ids != NULL && head_dim >= 2) {
+        rope_2d_apply(q->data, k->data, pos_ids, seq_len, num_heads, head_dim,
+                      head_dim, 10000.0f);  /* dim_rope=head_dim, theta=10000 */
+    }
 
     /* 3. Per-head Q/K RMSNorm */
     NormCtx nctx = { q->data, k->data, block->q_rmsnorm_weight, block->k_rmsnorm_weight,
@@ -196,6 +201,11 @@ void vision_block_forward(const VisionBlock* block, const Tensor* x,
 
     /* 5. Project + residual */
     bf16* attn_flat = (bf16*)calloc(total, sizeof(bf16));
+    if (!attn_flat) {
+        tensor_free(qkv); tensor_free(q); tensor_free(k); tensor_free(v);
+        tensor_free(q_attn); tensor_free(k_attn); tensor_free(v_attn); tensor_free(attn_out);
+        return;
+    }
     memcpy(attn_flat, attn_out->data, total * sizeof(bf16));
 
     Tensor* attn_tensor = tensor_create(2, (int[]){seq_len, hs});
@@ -213,9 +223,20 @@ void vision_block_forward(const VisionBlock* block, const Tensor* x,
 
     /* 6. MLP SwiGLU */
     bf16* normed2 = (bf16*)calloc(total, sizeof(bf16));
+    if (!normed2) {
+        tensor_free(qkv); tensor_free(q); tensor_free(k); tensor_free(v);
+        tensor_free(q_attn); tensor_free(k_attn); tensor_free(v_attn); tensor_free(attn_out);
+        free(normed); free(attn_flat); return;
+    }
     rmsnorm_batch(normed2, out->data, block->norm2_weight, seq_len, hs, eps);
 
     Tensor* normed2_tensor = tensor_create(2, (int[]){seq_len, hs});
+    if (!normed2_tensor) {
+        free(normed2);
+        tensor_free(qkv); tensor_free(q); tensor_free(k); tensor_free(v);
+        tensor_free(q_attn); tensor_free(k_attn); tensor_free(v_attn); tensor_free(attn_out);
+        free(normed); free(attn_flat); return;
+    }
     memcpy(normed2_tensor->data, normed2, total * sizeof(bf16));
     free(normed2);
 

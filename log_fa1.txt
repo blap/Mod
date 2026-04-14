@@ -1,2 +1,0 @@
-Existe:True
-Tamanho:0

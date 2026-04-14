@@ -64,11 +64,16 @@ void vision_model_forward(const VisionModel* model, const Tensor* pixel_values, 
     int batch = pixel_values->shape[0];
     int hs = model->hidden_size;
 
-    /* 1. Patch Embedding -> [batch * num_patches, hidden_size] */
-    /* Output do conv3d: [batch, hidden, T_out, H_out, W_out] */
-    int T_out = 2 / 2;  /* temporal_size / stride_t */
-    int H_out = model->image_size / model->patch_size;
-    int W_out = model->image_size / model->patch_size;
+    /* DRY: compute output dimensions from input tensor */
+    int T_in = pixel_values->shape[2];
+    int H_in = pixel_values->shape[3];
+    int W_in = pixel_values->shape[4];
+
+    /* Conv3D output: stride = kernel = [T, patch, patch] */
+    int T_out = T_in / 2;
+    int H_out = H_in / model->patch_size;
+    int W_out = W_in / model->patch_size;
+
     int conv_out_shape[] = {batch, hs, T_out, H_out, W_out};
     Tensor* conv_out = tensor_create(5, conv_out_shape);
     if (!conv_out) return;
@@ -76,7 +81,6 @@ void vision_model_forward(const VisionModel* model, const Tensor* pixel_values, 
     patch_embed_forward(model->patch_embed, pixel_values, conv_out);
 
     /* Reshape para [batch * num_patches, hidden_size] */
-    /* num_patches = T_out * H_out * W_out */
     int total_patches = batch * T_out * H_out * W_out;
     Tensor* x = tensor_create(2, (int[]){total_patches, hs});
     if (!x) { tensor_free(conv_out); return; }
@@ -97,20 +101,46 @@ void vision_model_forward(const VisionModel* model, const Tensor* pixel_values, 
     }
     tensor_free(conv_out);
 
-    /* 2. Vision Blocks */
+    /* Generate 2D position IDs for RoPE based on actual grid dimensions */
+    int merge = model->spatial_merge_size;
+    int out_grid_h = H_out / merge;
+    int out_grid_w = W_out / merge;
+    float* pos_ids = (float*)calloc((size_t)total_patches * 2, sizeof(float));
+    if (!pos_ids) { tensor_free(x); return; }
+
+    for (int b = 0; b < batch; b++) {
+        for (int gh = 0; gh < out_grid_h; gh++) {
+            for (int gw = 0; gw < out_grid_w; gw++) {
+                for (int mh = 0; mh < merge; mh++) {
+                    for (int mw = 0; mw < merge; mw++) {
+                        int patch_idx = b * (T_out * H_out * W_out) + 0 * (H_out * W_out)
+                                      + (gh * merge + mh) * W_out + (gw * merge + mw);
+                        if (patch_idx < total_patches) {
+                            pos_ids[patch_idx * 2 + 0] = (float)(gh * merge + mh);
+                            pos_ids[patch_idx * 2 + 1] = (float)(gw * merge + mw);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* 2. Vision Blocks with RoPE (DRY: single loop for all blocks) */
     for (int i = 0; i < model->depth; i++) {
         Tensor* next_x = tensor_create(2, (int[]){total_patches, hs});
-        if (!next_x) { tensor_free(x); return; }
-        vision_block_forward(model->blocks[i], x, NULL, total_patches, next_x);
+        if (!next_x) { free(pos_ids); tensor_free(x); return; }
+        vision_block_forward(model->blocks[i], x, pos_ids, total_patches, next_x);
         tensor_free(x);
         x = next_x;
     }
+
+    free(pos_ids);
 
     /* 3. Post-LayerNorm */
     rmsnorm_batch(x->data, x->data, model->post_layernorm_weight, total_patches, hs, model->rms_norm_eps);
 
     /* 4. Patch Merger -> [merged_patches, out_hidden_size] */
-    patch_merger_forward(model->patch_merger, x, out);
+    patch_merger_forward(model->patch_merger, x, out, H_out, W_out);
 
     tensor_free(x);
 }

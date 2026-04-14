@@ -18,6 +18,8 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#include <ole2.h>
+#include <wincodec.h>
 #endif
 
 static void get_exe_dir(char* buf, size_t size) {
@@ -156,25 +158,193 @@ int main(int argc, char* argv[]) {
         printf("Model initialized in %.0f ms\n", init_ms);
     }
     
-    /* Load image */
-    FILE* f = fopen(config.image_path, "rb");
-    if (!f) {
-        fprintf(stderr, "Error: Cannot open image: %s\n", config.image_path);
+    /* Load and decode image to raw RGB (336x336x3) */
+    int img_w = 336, img_h = 336;
+    uint8_t* img_data = NULL;
+
+#ifdef _WIN32
+    /* Check for raw RGB file first - supports any dimensions divisible by 3 */
+    {
+        FILE* f = fopen(config.image_path, "rb");
+        if (f) {
+            fseek(f, 0, SEEK_END);
+            long fsize = ftell(f);
+            fseek(f, 0, SEEK_SET);
+
+            /* Raw RGB: size must be divisible by 3 */
+            if (fsize > 0 && fsize % 3 == 0) {
+                int total_pixels = fsize / 3;
+                /* Try square root first */
+                int side = (int)sqrt((double)total_pixels);
+
+                /* Check if perfect square */
+                if (side * side == total_pixels) {
+                    img_w = side;
+                    img_h = side;
+                } else {
+                    /* Find dimensions - prefer dimensions divisible by 14 (patch size) */
+                    int best_w = 0, best_h = 0, best_score = 0;
+
+                    /* Search for factor pairs */
+                    for (int w = side; w >= 1; w--) {
+                        if (total_pixels % w == 0) {
+                            int h = total_pixels / w;
+                            if (h < 1 || h > 4096) continue;
+
+                            int score = 0;
+                            /* Prefer dimensions divisible by 14 */
+                            if (w % 14 == 0) score += 100;
+                            if (h % 14 == 0) score += 100;
+                            /* Prefer square-ish aspect ratio */
+                            int aspect_diff = abs(w - h);
+                            if (aspect_diff < 50) score += 50;
+                            else if (aspect_diff < 200) score += 25;
+
+                            if (score > best_score || (score == best_score && w > best_w)) {
+                                best_w = w;
+                                best_h = h;
+                                best_score = score;
+                            }
+                        }
+                    }
+
+                    if (best_w > 0 && best_h > 0) {
+                        img_w = best_w;
+                        img_h = best_h;
+                    }
+                }
+
+                if (img_w > 0 && img_h > 0 && img_w <= 4096 && img_h <= 4096) {
+                    img_data = (uint8_t*)malloc(fsize);
+                    if (img_data) {
+                        size_t read = fread(img_data, 1, fsize, f);
+                        if (read == (size_t)fsize) {
+                            if (config.verbose) printf("  [DEBUG] Loaded raw RGB: %ld bytes (%dx%d)\n", fsize, img_w, img_h);
+                        } else {
+                            free(img_data);
+                            img_data = NULL;
+                        }
+                    }
+                }
+            }
+            fclose(f);
+        }
+    }
+    
+    /* If raw RGB didn't load, try WIC */
+    if (!img_data) {
+        CoInitialize(NULL);
+        IWICImagingFactory* pFactory = NULL;
+        if (SUCCEEDED(CoCreateInstance(&CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
+                                        &IID_IWICImagingFactory, (void**)&pFactory))) {
+            IWICBitmapDecoder* pDecoder = NULL;
+            /* Convert path to wide string */
+            wchar_t wpath[1024];
+            mbstowcs(wpath, config.image_path, 1024);
+            
+            if (SUCCEEDED(pFactory->lpVtbl->CreateDecoderFromFilename(pFactory, wpath, NULL,
+                    GENERIC_READ, WICDecodeMetadataCacheOnDemand, &pDecoder))) {
+                IWICBitmapFrameDecode* pFrame = NULL;
+                if (SUCCEEDED(pDecoder->lpVtbl->GetFrame(pDecoder, 0, &pFrame))) {
+                    UINT width, height;
+                    pFrame->lpVtbl->GetSize(pFrame, &width, &height);
+                    img_w = (int)width;
+                    img_h = (int)height;
+                    if (config.verbose) printf("  [DEBUG] WIC decoded image: %dx%d\n", img_w, img_h);
+                    
+                    /* Scale to 336x336 using WIC bitmap scaler */
+                    IWICBitmapScaler* pScaler = NULL;
+                    IWICBitmapSource* pSource = (IWICBitmapSource*)pFrame;
+                    if (width != 336 || height != 336) {
+                        if (SUCCEEDED(pFactory->lpVtbl->CreateBitmapScaler(pFactory, &pScaler))) {
+                            pScaler->lpVtbl->Initialize(pScaler, pSource, 336, 336,
+                                WICBitmapInterpolationModeHighQualityCubic);
+                            pSource = (IWICBitmapSource*)pScaler;
+                            img_w = 336;
+                            img_h = 336;
+                        }
+                    }
+                    
+                    /* Convert to 32bpp BGRA (more reliable) */
+                    IWICFormatConverter* pConverter = NULL;
+                    if (SUCCEEDED(pFactory->lpVtbl->CreateFormatConverter(pFactory, &pConverter))) {
+                        HRESULT hr = pConverter->lpVtbl->Initialize(pConverter, pSource,
+                            &GUID_WICPixelFormat32bppBGRA, WICBitmapDitherTypeNone, NULL, 0,
+                            WICBitmapPaletteTypeMedianCut);
+                        
+                        if (config.verbose) printf("  [DEBUG] WIC format convert: hr=%x\n", hr);
+                        
+                        if (SUCCEEDED(hr)) {
+                            WICRect rect = {0, 0, (INT)img_w, (INT)img_h};
+                            UINT stride = img_w * 4;  /* 32bpp = 4 bytes per pixel */
+                            uint8_t* bgra_data = (uint8_t*)malloc(stride * img_h);
+                            if (bgra_data) {
+                                HRESULT hr2 = pConverter->lpVtbl->CopyPixels(pConverter, &rect, stride,
+                                                           stride * img_h, bgra_data);
+                                if (config.verbose) printf("  [DEBUG] WIC copy pixels: hr=%x\n", hr2);
+                                
+                                if (SUCCEEDED(hr2)) {
+                                    /* Convert BGRA to RGB (drop alpha) */
+                                    img_data = (uint8_t*)malloc(img_w * img_h * 3);
+                                    if (img_data) {
+                                        for (int i = 0; i < img_w * img_h; i++) {
+                                            img_data[i * 3 + 0] = bgra_data[i * 4 + 2];  /* R */
+                                            img_data[i * 3 + 1] = bgra_data[i * 4 + 1];  /* G */
+                                            img_data[i * 3 + 2] = bgra_data[i * 4 + 0];  /* B */
+                                        }
+                                        
+                                        /* Debug: check pixels */
+                                        if (config.verbose) {
+                                            printf("  [DEBUG] Image pixels: first 12 bytes: %d %d %d %d %d %d %d %d %d %d %d %d\n",
+                                                   img_data[0], img_data[1], img_data[2], img_data[3], img_data[4], img_data[5],
+                                                   img_data[6], img_data[7], img_data[8], img_data[9], img_data[10], img_data[11]);
+                                            /* Check for variety */
+                                            int unique_count = 0;
+                                            for (int i = 0; i < img_w * img_h * 3 && i < 1000; i += 30) {
+                                                if (img_data[i] < 200) unique_count++;
+                                            }
+                                            printf("  [DEBUG] Image non-white pixels in first 1000: %d/33\n", unique_count);
+                                        }
+                                    }
+                                }
+                                free(bgra_data);
+                            }
+                        }
+                        pConverter->lpVtbl->Release(pConverter);
+                    }
+                    if (pScaler) pScaler->lpVtbl->Release(pScaler);
+                    pFrame->lpVtbl->Release(pFrame);
+                }
+                pDecoder->lpVtbl->Release(pDecoder);
+            }
+            pFactory->lpVtbl->Release(pFactory);
+        }
+        CoUninitialize();
+    }
+#else
+    /* Fallback: read raw file */
+    {
+        FILE* f = fopen(config.image_path, "rb");
+        if (f) {
+            fseek(f, 0, SEEK_END);
+            long fsize = ftell(f);
+            fseek(f, 0, SEEK_SET);
+            img_data = (uint8_t*)malloc(fsize);
+            fread(img_data, 1, fsize, f);
+            fclose(f);
+        }
+    }
+#endif
+
+    if (!img_data) {
+        fprintf(stderr, "Error: Cannot decode image: %s\n", config.image_path);
         plugin->free(handle);
         for (int i = 0; i < plugin_count; i++) plugin_free(&plugins[i]);
         return 1;
     }
-    
-    fseek(f, 0, SEEK_END);
-    long img_size = ftell(f);
-    fseek(f, 0, SEEK_SET);
-    
-    uint8_t* img_data = (uint8_t*)malloc(img_size);
-    fread(img_data, 1, img_size, f);
-    fclose(f);
-    
+
     if (config.verbose) {
-        printf("Image loaded: %s (%ld bytes)\n", config.image_path, img_size);
+        printf("Image loaded: %s (%dx%d, %d bytes RGB)\n", config.image_path, img_w, img_h, img_w * img_h * 3);
     }
     
     /* Run inference */
@@ -182,7 +352,7 @@ int main(int argc, char* argv[]) {
     float confidence = 0.0f;
     
     double start_infer = get_time_ms();
-    int infer_result = plugin->infer(handle, img_data, (int)img_size,
+    int infer_result = plugin->infer(handle, img_data, img_w * img_h * 3,
                                       config.prompt, config.max_tokens,
                                       &output_text, &confidence);
     double infer_ms = get_time_ms() - start_infer;

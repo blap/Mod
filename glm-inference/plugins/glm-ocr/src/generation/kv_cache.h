@@ -41,9 +41,20 @@ void kv_cache_free(KVCache* cache);
 void kv_cache_reset(KVCache* cache);
 
 /**
- * Append K/V for a single token at current position.
+ * Append K/V for a single token at the given position.
+ *
+ * @param cache KV cache
+ * @param layer_idx Layer index
+ * @param k Key data [num_kv_heads, head_dim]
+ * @param v Value data [num_kv_heads, head_dim]
+ * @param position Position in sequence to write to
  */
-void kv_cache_append(KVCache* cache, int layer_idx, const bf16* k, const bf16* v);
+void kv_cache_append(KVCache* cache, int layer_idx, const bf16* k, const bf16* v, int position);
+
+/**
+ * Set current length (used after prefill to fix layer-counted length).
+ */
+void kv_cache_set_len(KVCache* cache, int len);
 
 /**
  * Get pointer to K cache for a layer (valid entries: 0..current_len-1).

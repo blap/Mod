@@ -87,7 +87,7 @@ int sampler_top_k(const float* logits, int vocab_size, int k, float temperature)
     float cum = 0.0f;
     float r = rand_float();
     int selected = entries[0].idx;
-    for (int i = 0; i < k; i++) {
+    for (int i = 0; i < k && i < vocab_size; i++) {
         cum += entries[i].val;
         if (r <= cum) {
             selected = entries[i].idx;

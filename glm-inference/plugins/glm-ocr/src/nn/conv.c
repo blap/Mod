@@ -210,39 +210,47 @@ void conv3d_forward(const Conv3dLayer* conv, const Tensor* input, Tensor* output
     int out_h = conv3d_output_size(in_h, conv->kernel_h, conv->stride_h, conv->padding_h);
     int out_w = conv3d_output_size(in_w, conv->kernel_w, conv->stride_w, conv->padding_w);
 
+    /* Debug: check input and weights for NaN */
+    {
+        int nan_input = 0, nan_weight = 0;
+        for (int i = 0; i < 100 && i < (int)input->size; i++) {
+            float v = bf16_to_fp32(input->data[i]);
+            if (v != v) { nan_input = 1; break; }
+        }
+        for (int i = 0; i < 100 && i < (int)conv->weight->size; i++) {
+            float v = bf16_to_fp32(conv->weight->data[i]);
+            if (v != v) { nan_weight = 1; break; }
+        }
+        if (nan_input || nan_weight) {
+            fprintf(stderr, "[conv3d] NaN detected: input_nan=%d, weight_nan=%d, shape=[%d,%d,%d,%d,%d] -> [%d,%d,%d,%d,%d]\n",
+                    nan_input, nan_weight, batch, in_c, in_t, in_h, in_w, batch, out_c, out_t, out_h, out_w);
+        }
+    }
+
     tensor_zero(output);
 
     // For each batch
     for (int n = 0; n < batch; n++) {
         // For each output channel
         for (int oc = 0; oc < out_c; oc++) {
-            // Add bias if present
-            if (conv->bias) {
-                bf16 bias_val = conv->bias->data[oc];
-                for (int ot = 0; ot < out_t; ot++) {
-                    for (int oh = 0; oh < out_h; oh++) {
-                        for (int ow = 0; ow < out_w; ow++) {
-                            int out_idx = (((n * out_c + oc) * out_t + ot) * out_h + oh) * out_w + ow;
-                            output->data[out_idx] = bias_val;
+            // For each output position
+            for (int ot = 0; ot < out_t; ot++) {
+                for (int oh = 0; oh < out_h; oh++) {
+                    for (int ow = 0; ow < out_w; ow++) {
+                        /* Accumulate in fp32 to avoid bf16 overflow */
+                        float acc = 0.0f;
+                        
+                        // Add bias if present
+                        if (conv->bias) {
+                            acc = bf16_to_fp32(conv->bias->data[oc]);
                         }
-                    }
-                }
-            }
-
-            // For each input channel
-            for (int ic = 0; ic < in_c; ic++) {
-                // For each kernel position
-                for (int kt = 0; kt < conv->kernel_t; kt++) {
-                    for (int kh = 0; kh < conv->kernel_h; kh++) {
-                        for (int kw = 0; kw < conv->kernel_w; kw++) {
-                            // Get weight value
-                            int w_idx = (((oc * in_c + ic) * conv->kernel_t + kt) * conv->kernel_h + kh) * conv->kernel_w + kw;
-                            bf16 w_val = conv->weight->data[w_idx];
-
-                            // Apply convolution
-                            for (int ot = 0; ot < out_t; ot++) {
-                                for (int oh = 0; oh < out_h; oh++) {
-                                    for (int ow = 0; ow < out_w; ow++) {
+                        
+                        // For each input channel
+                        for (int ic = 0; ic < in_c; ic++) {
+                            // For each kernel position
+                            for (int kt = 0; kt < conv->kernel_t; kt++) {
+                                for (int kh = 0; kh < conv->kernel_h; kh++) {
+                                    for (int kw = 0; kw < conv->kernel_w; kw++) {
                                         // Input position with stride and padding
                                         int it = ot * conv->stride_t - conv->padding_t + kt;
                                         int ih = oh * conv->stride_h - conv->padding_h + kh;
@@ -254,17 +262,22 @@ void conv3d_forward(const Conv3dLayer* conv, const Tensor* input, Tensor* output
                                         }
 
                                         int in_idx = (((n * in_c + ic) * in_t + it) * in_h + ih) * in_w + iw;
-                                        int out_idx = (((n * out_c + oc) * out_t + ot) * out_h + oh) * out_w + ow;
-
-                                        // Multiply and accumulate
+                                        
+                                        // Get weight value
+                                        int w_idx = (((oc * in_c + ic) * conv->kernel_t + kt) * conv->kernel_h + kh) * conv->kernel_w + kw;
+                                        
+                                        /* Accumulate in fp32 */
                                         float in_val = bf16_to_fp32(input->data[in_idx]);
-                                        float w_val_f = bf16_to_fp32(w_val);
-                                        float out_val = bf16_to_fp32(output->data[out_idx]);
-                                        output->data[out_idx] = bf16_from_fp32(out_val + in_val * w_val_f);
+                                        float w_val = bf16_to_fp32(conv->weight->data[w_idx]);
+                                        acc += in_val * w_val;
                                     }
                                 }
                             }
                         }
+                        
+                        /* Convert final result to bf16 */
+                        int out_idx = (((n * out_c + oc) * out_t + ot) * out_h + oh) * out_w + ow;
+                        output->data[out_idx] = bf16_from_fp32(acc);
                     }
                 }
             }

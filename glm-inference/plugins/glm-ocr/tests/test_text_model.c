@@ -76,7 +76,7 @@ static int test_lm_head_forward_shape(void) {
 /* ---- Decoder Layer Tests ---- */
 static int test_decoder_layer_create_free(void) {
     printf("  Test: decoder_layer_create_free... ");
-    TextDecoderLayer* layer = decoder_layer_create(128, 4, 2, 256, 1e-5f);
+    TextDecoderLayer* layer = decoder_layer_create(128, 4, 2, 128, 256, 1e-5f);
     ASSERT_TRUE(layer != NULL, "decoder_layer_create should return non-NULL");
     ASSERT_TRUE(layer->q_proj != NULL, "q_proj should exist");
     ASSERT_TRUE(layer->k_proj != NULL, "k_proj should exist");
@@ -87,8 +87,8 @@ static int test_decoder_layer_create_free(void) {
 
 static int test_decoder_layer_forward_shape(void) {
     printf("  Test: decoder_layer_forward_shape... ");
-    int hs = 64, heads = 4, kv = 2, isz = 128, seq = 4;
-    TextDecoderLayer* layer = decoder_layer_create(hs, heads, kv, isz, 1e-5f);
+    int hs = 64, heads = 4, kv = 2, head_dim = 16, isz = 128, seq = 4;
+    TextDecoderLayer* layer = decoder_layer_create(hs, heads, kv, head_dim, isz, 1e-5f);
     ASSERT_TRUE(layer != NULL, "should create layer");
 
     Tensor* input = tensor_create(2, (int[]){seq, hs});
@@ -99,7 +99,7 @@ static int test_decoder_layer_forward_shape(void) {
         input->data[i] = bf16_from_fp32(0.1f);
     }
 
-    decoder_layer_forward(layer, input, NULL, NULL, seq, output);
+    decoder_layer_forward(layer, input, NULL, NULL, seq, output, NULL, 0, 0);
 
     ASSERT_TRUE(output->ndim == 2, "output should be 2D");
     ASSERT_TRUE(output->shape[0] == seq, "seq dim");
@@ -153,7 +153,7 @@ static int test_text_model_forward_shape(void) {
     Tensor* logits = tensor_create(2, (int[]){seq, vocab});
     ASSERT_TRUE(logits != NULL, "should create logits");
 
-    text_model_forward(model, input_ids, seq, logits, NULL);
+    text_model_forward(model, input_ids, seq, logits, NULL, NULL, 0);
 
     ASSERT_TRUE(logits->ndim == 2, "logits should be 2D");
     ASSERT_TRUE(logits->shape[0] == seq, "seq dim");
@@ -182,8 +182,8 @@ static int test_text_model_deterministic(void) {
     Tensor* logits1 = tensor_create(2, (int[]){seq, vocab});
     Tensor* logits2 = tensor_create(2, (int[]){seq, vocab});
 
-    text_model_forward(model, input_ids, seq, logits1, NULL);
-    text_model_forward(model, input_ids, seq, logits2, NULL);
+    text_model_forward(model, input_ids, seq, logits1, NULL, NULL, 0);
+    text_model_forward(model, input_ids, seq, logits2, NULL, NULL, 0);
 
     int same = 1;
     for (size_t i = 0; i < logits1->size; i++) {

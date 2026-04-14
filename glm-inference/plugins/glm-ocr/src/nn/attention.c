@@ -18,11 +18,12 @@ void attention_forward(const Tensor* q, const Tensor* k, const Tensor* v,
 
     int batch = q->shape[0];
     int num_heads = q->shape[1];
-    int seq_len = q->shape[2];
+    int q_seq_len = q->shape[2];
     int head_dim = q->shape[3];
+    int k_seq_len = k->shape[2];  /* May differ from q_seq_len in incremental mode */
 
-    // Temporary buffers for attention scores [batch, heads, seq, seq]
-    size_t score_size = (size_t)batch * num_heads * seq_len * seq_len;
+    // Temporary buffers for attention scores [batch, heads, q_seq_len, k_seq_len]
+    size_t score_size = (size_t)batch * num_heads * q_seq_len * k_seq_len;
     bf16* scores = (bf16*)calloc(score_size, sizeof(bf16));
     float* scores_fp32 = (float*)malloc(score_size * sizeof(float));
 
@@ -35,12 +36,12 @@ void attention_forward(const Tensor* q, const Tensor* k, const Tensor* v,
     // Step 1: Q @ K^T for each batch and head
     for (int b = 0; b < batch; b++) {
         for (int h = 0; h < num_heads; h++) {
-            // Q: [seq, head_dim], K^T: [head_dim, seq] -> scores: [seq, seq]
-            const bf16* q_slice = &q->data[((b * num_heads + h) * seq_len) * head_dim];
-            const bf16* k_slice = &k->data[((b * num_heads + h) * seq_len) * head_dim];
-            bf16* score_slice = &scores[(b * num_heads + h) * seq_len * seq_len];
+            // Q: [q_seq_len, head_dim], K^T: [head_dim, k_seq_len] -> scores: [q_seq_len, k_seq_len]
+            const bf16* q_slice = &q->data[((b * num_heads + h) * q_seq_len) * head_dim];
+            const bf16* k_slice = &k->data[((b * num_heads + h) * k_seq_len) * head_dim];
+            bf16* score_slice = &scores[(b * num_heads + h) * q_seq_len * k_seq_len];
 
-            matmul_nt(score_slice, q_slice, k_slice, seq_len, seq_len, head_dim);
+            matmul_nt(score_slice, q_slice, k_slice, q_seq_len, k_seq_len, head_dim);
         }
     }
 
@@ -50,8 +51,8 @@ void attention_forward(const Tensor* q, const Tensor* k, const Tensor* v,
 
         // Convert linear index to (b, h, i, j)
         size_t tmp = i;
-        int j = tmp % seq_len; tmp /= seq_len;
-        int ii = tmp % seq_len; tmp /= seq_len;
+        int j = tmp % k_seq_len; tmp /= k_seq_len;
+        int ii = tmp % q_seq_len; tmp /= q_seq_len;
         (void)tmp;  // b and h not needed for mask logic
 
         // Causal mask: set future positions to -inf
@@ -62,41 +63,42 @@ void attention_forward(const Tensor* q, const Tensor* k, const Tensor* v,
         scores_fp32[i] = val;
     }
 
-    // Step 3: Softmax over last dimension (seq_len)
+    // Step 3: Softmax over last dimension (k_seq_len)
     for (int b = 0; b < batch; b++) {
         for (int h = 0; h < num_heads; h++) {
-            for (int i = 0; i < seq_len; i++) {
+            for (int i = 0; i < q_seq_len; i++) {
                 // Softmax for row i: scores[b, h, i, :]
-                bf16* row = &scores[(b * num_heads + h) * seq_len * seq_len + i * seq_len];
-                const float* row_fp32 = &scores_fp32[(b * num_heads + h) * seq_len * seq_len + i * seq_len];
+                bf16* row = &scores[(b * num_heads + h) * q_seq_len * k_seq_len + i * k_seq_len];
+                const float* row_fp32 = &scores_fp32[(b * num_heads + h) * q_seq_len * k_seq_len + i * k_seq_len];
 
                 // Convert to bf16 after softmax
                 float row_max = -FLT_MAX;
-                for (int j = 0; j < seq_len; j++) {
+                for (int j = 0; j < k_seq_len; j++) {
                     if (row_fp32[j] > row_max) row_max = row_fp32[j];
                 }
 
                 float sum = 0.0f;
-                for (int j = 0; j < seq_len; j++) {
+                for (int j = 0; j < k_seq_len; j++) {
                     sum += expf(row_fp32[j] - row_max);
                 }
 
-                for (int j = 0; j < seq_len; j++) {
+                for (int j = 0; j < k_seq_len; j++) {
                     row[j] = bf16_from_fp32(expf(row_fp32[j] - row_max) / sum);
                 }
             }
         }
     }
 
-    // Step 4: scores @ V
+    // Step 4: scores @ V [batch, heads, q_seq_len, k_seq_len] @ [batch, heads, k_seq_len, head_dim]
+    // -> [batch, heads, q_seq_len, head_dim]
     tensor_zero(output);
     for (int b = 0; b < batch; b++) {
         for (int h = 0; h < num_heads; h++) {
-            const bf16* score_slice = &scores[(b * num_heads + h) * seq_len * seq_len];
-            const bf16* v_slice = &v->data[((b * num_heads + h) * seq_len) * head_dim];
-            bf16* out_slice = &output->data[((b * num_heads + h) * seq_len) * head_dim];
+            const bf16* score_slice = &scores[(b * num_heads + h) * q_seq_len * k_seq_len];
+            const bf16* v_slice = &v->data[((b * num_heads + h) * k_seq_len) * head_dim];
+            bf16* out_slice = &output->data[((b * num_heads + h) * q_seq_len) * head_dim];
 
-            matmul_nn(out_slice, score_slice, v_slice, seq_len, head_dim, seq_len);
+            matmul_nn(out_slice, score_slice, v_slice, q_seq_len, head_dim, k_seq_len);
         }
     }
 
@@ -115,12 +117,13 @@ void gqa_forward(const Tensor* q, const Tensor* k, const Tensor* v,
     if (!q || !k || !v || !output) return;
 
     int batch = q->shape[0];
-    int seq_len = q->shape[2];
+    int q_seq_len = q->shape[2];
     int head_dim = q->shape[3];
+    int k_seq_len = k->shape[2];  /* May differ from q_seq_len in incremental mode */
     int repeat = num_q_heads / num_kv_heads;
 
-    // Expand KV: [batch, num_kv_heads, seq, head_dim] -> [batch, num_q_heads, seq, head_dim]
-    size_t kv_expanded_size = (size_t)batch * num_q_heads * seq_len * head_dim;
+    // Expand KV: [batch, num_kv_heads, k_seq_len, head_dim] -> [batch, num_q_heads, k_seq_len, head_dim]
+    size_t kv_expanded_size = (size_t)batch * num_q_heads * k_seq_len * head_dim;
     bf16* k_expanded = (bf16*)malloc(kv_expanded_size * sizeof(bf16));
     bf16* v_expanded = (bf16*)malloc(kv_expanded_size * sizeof(bf16));
 
@@ -133,20 +136,20 @@ void gqa_forward(const Tensor* q, const Tensor* k, const Tensor* v,
     // Repeat KV heads
     for (int b = 0; b < batch; b++) {
         for (int h_q = 0; h_q < num_q_heads; h_q++) {
-            int h_kv = h_q / repeat;  // Map Q head to KV head
+            int h_kv = h_q / repeat;  /* Map Q head to KV head */
 
-            const bf16* k_src = &k->data[((b * num_kv_heads + h_kv) * seq_len) * head_dim];
-            const bf16* v_src = &v->data[((b * num_kv_heads + h_kv) * seq_len) * head_dim];
-            bf16* k_dst = &k_expanded[(b * num_q_heads + h_q) * seq_len * head_dim];
-            bf16* v_dst = &v_expanded[(b * num_q_heads + h_q) * seq_len * head_dim];
+            const bf16* k_src = &k->data[((b * num_kv_heads + h_kv) * k_seq_len) * head_dim];
+            const bf16* v_src = &v->data[((b * num_kv_heads + h_kv) * k_seq_len) * head_dim];
+            bf16* k_dst = &k_expanded[(b * num_q_heads + h_q) * k_seq_len * head_dim];
+            bf16* v_dst = &v_expanded[(b * num_q_heads + h_q) * k_seq_len * head_dim];
 
-            memcpy(k_dst, k_src, (size_t)seq_len * head_dim * sizeof(bf16));
-            memcpy(v_dst, v_src, (size_t)seq_len * head_dim * sizeof(bf16));
+            memcpy(k_dst, k_src, (size_t)k_seq_len * head_dim * sizeof(bf16));
+            memcpy(v_dst, v_src, (size_t)k_seq_len * head_dim * sizeof(bf16));
         }
     }
 
     // Create temporary tensors for expanded KV
-    int kv_shape[4] = {batch, num_q_heads, seq_len, head_dim};
+    int kv_shape[4] = {batch, num_q_heads, k_seq_len, head_dim};
     Tensor k_tensor, v_tensor;
     k_tensor.data = k_expanded;
     k_tensor.shape = kv_shape;

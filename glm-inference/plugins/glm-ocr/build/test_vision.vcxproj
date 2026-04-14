@@ -348,6 +348,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\conv.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\attention.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\rope.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\matmul.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\softmax.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\layernorm.c" />

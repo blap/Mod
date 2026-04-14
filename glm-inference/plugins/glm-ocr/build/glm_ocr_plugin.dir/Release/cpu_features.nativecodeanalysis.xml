@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+      <FILENAME>cpu_features.c</FILENAME>
+      <LINE>88</LINE>
+      <COLUMN>21</COLUMN>
+    </SFA>
+    <DEFECTCODE>6386</DEFECTCODE>
+    <DESCRIPTION>Saturação do buffer durante a escrita de "buf":  o tamanho gravável é de "256" bytes, porém "-2" bytes podem ter sido escritos.</DESCRIPTION>
+    <FUNCTION>cpu_features_string</FUNCTION>
+    <DECORATED>cpu_features_string</DECORATED>
+    <FUNCLINE>74</FUNCLINE>
+    <PROBABILITY>1</PROBABILITY>
+    <RANK>4</RANK>
+    <CATEGORY>
+      <RULECATEGORY>mspft</RULECATEGORY>
+    </CATEGORY>
+    <PATH>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>75</LINE>
+        <COLUMN>4</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>77</LINE>
+        <COLUMN>16</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>78</LINE>
+        <COLUMN>8</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>80</LINE>
+        <COLUMN>8</COLUMN>
+        <KEYEVENT>
+          <ID>1</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Ignorar esta ramificação, (supor que "g_has_avx2" é falso)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>81</LINE>
+        <COLUMN>8</COLUMN>
+        <KEYEVENT>
+          <ID>2</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Ignorar esta ramificação, (supor que "g_has_avx512f" é falso)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>82</LINE>
+        <COLUMN>8</COLUMN>
+        <KEYEVENT>
+          <ID>3</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Ignorar esta ramificação, (supor que "g_has_avx512_bf16" é falso)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>83</LINE>
+        <COLUMN>8</COLUMN>
+        <KEYEVENT>
+          <ID>4</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Entrar nesta ramificação, (supor "g_has_fma")</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>83</LINE>
+        <COLUMN>23</COLUMN>
+        <KEYEVENT>
+          <ID>5</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>"buf" é uma Entrada de "snprintf" (declarado em c:\program files (x86)\windows kits\10\include\10.0.20348.0\ucrt\stdio.h:1919)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>85</LINE>
+        <COLUMN>12</COLUMN>
+        <KEYEVENT>
+          <ID>6</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Ignorar esta ramificação, (supor que "pos==0" é falso)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\</FILEPATH>
+        <FILENAME>cpu_features.c</FILENAME>
+        <LINE>88</LINE>
+        <COLUMN>21</COLUMN>
+        <KEYEVENT>
+          <ID>7</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>Escrita inválida em "buf[-2]" (intervalo gravável é de 0 a 255)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+    </PATH>
+  </DEFECT>
+</DEFECTS>

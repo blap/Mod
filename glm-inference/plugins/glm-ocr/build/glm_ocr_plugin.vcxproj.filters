@@ -16,6 +16,24 @@
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_model.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\text_model.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\decoder_layer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\lm_head.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\kv_cache.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\sampler.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\loader\safetensors.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\tokenizer\bpe_tokenizer.c">
       <Filter>Source Files</Filter>
     </ClCompile>

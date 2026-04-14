@@ -2,8 +2,31 @@
 #include "../core/bfloat16.h"
 #include "../math/elementwise.h"
 #include "../math/layernorm.h"
+#include "../nn/linear.h"
 #include <stdlib.h>
 #include <string.h>
+
+/* DRY: Helper to wrap raw buffers as tensors for linear_forward */
+typedef struct {
+    Tensor t;
+    int shape_storage[2];
+} TensorWrapper;
+
+static TensorWrapper make_wrapper(bf16* data, int rows, int cols) {
+    TensorWrapper w;
+    memset(&w, 0, sizeof(w));
+    w.shape_storage[0] = rows;
+    w.shape_storage[1] = cols;
+    w.t.data = data;
+    w.t.shape = w.shape_storage;
+    w.t.ndim = 2;
+    w.t.size = (size_t)rows * cols;
+    w.t.owns_data = 0;
+    w.t.strides = NULL;
+    return w;
+}
+
+#define WRAP(buf, r, c) make_wrapper(buf, r, c)
 
 PatchMerger* patch_merger_create(int input_size, int output_size, int spatial_merge) {
     PatchMerger* merger = (PatchMerger*)calloc(1, sizeof(PatchMerger));
@@ -13,14 +36,16 @@ PatchMerger* patch_merger_create(int input_size, int output_size, int spatial_me
     merger->output_size = output_size;
     merger->spatial_merge = spatial_merge;
 
-    /* Linear projection: input_size -> output_size */
-    merger->proj_linear = linear_create(input_size, output_size, 1);
-    /* SwiGLU MLP */
-    merger->gate_linear = linear_create(output_size, output_size * 3, 1);
-    merger->up_linear = linear_create(output_size, output_size * 3, 1);
-    merger->down_linear = linear_create(output_size * 3, output_size, 1);
+    int merged_input = input_size * spatial_merge * spatial_merge;  /* 1024 * 4 = 4096 */
 
-    /* LayerNorm weight */
+    /* Downsample: replaces Conv2d(kernel=merge,stride=merge) with Linear(merge²*in → out) */
+    merger->downsample = linear_create(merged_input, output_size, 1);
+
+    /* Merger MLP: SwiGLU with gate/up projections */
+    merger->gate_proj = linear_create(output_size, output_size * 3, 1);
+    merger->up_proj = linear_create(output_size, output_size * 3, 1);
+    merger->down_proj = linear_create(output_size * 3, output_size, 1);
+
     merger->layernorm_weight = (bf16*)calloc(output_size, sizeof(bf16));
     if (!merger->layernorm_weight) {
         patch_merger_free(merger);
@@ -30,8 +55,8 @@ PatchMerger* patch_merger_create(int input_size, int output_size, int spatial_me
         merger->layernorm_weight[i] = bf16_from_fp32(1.0f);
     }
 
-    if (!merger->proj_linear || !merger->gate_linear ||
-        !merger->up_linear || !merger->down_linear) {
+    if (!merger->downsample || !merger->gate_proj ||
+        !merger->up_proj || !merger->down_proj) {
         patch_merger_free(merger);
         return NULL;
     }
@@ -39,79 +64,61 @@ PatchMerger* patch_merger_create(int input_size, int output_size, int spatial_me
     return merger;
 }
 
-void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* out) {
+void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* out, int grid_h, int grid_w) {
     if (!merger || !x || !out) return;
 
+    /* DRY: centralize merge parameters */
     int in_size = merger->input_size;
     int out_size = merger->output_size;
     int merge = merger->spatial_merge;
     int merge_sq = merge * merge;
 
-    int total_patches = x->shape[0];
-    int out_patches = total_patches / merge_sq;
+    int total_in = x->shape[0];
+    int out_patches = total_in / merge_sq;
+    int merged_input = in_size * merge_sq;
 
-    /* 1. Spatial merge: average pooling over 2x2 patches
-     * Input:  [total_patches, in_size]
-     * Output: [out_patches, in_size]
-     */
-    bf16* merged = (bf16*)calloc((size_t)out_patches * in_size, sizeof(bf16));
+    /* Validate grid dimensions are merge-divisible (DRY: single validation point) */
+    if (grid_h % merge != 0 || grid_w % merge != 0) {
+        return;  /* Invalid grid, skip processing */
+    }
+
+    int out_grid_h = grid_h / merge;
+    int out_grid_w = grid_w / merge;
+
+    /* Allocate merged buffer: [out_patches, merged_input] */
+    bf16* merged = (bf16*)calloc((size_t)out_patches * merged_input, sizeof(bf16));
     if (!merged) return;
 
-    for (int i = 0; i < out_patches; i++) {
-        for (int d = 0; d < in_size; d++) {
-            float sum = 0.0f;
-            for (int j = 0; j < merge_sq; j++) {
-                int src_idx = (i * merge_sq + j) * in_size + d;
-                if (src_idx < (int)x->size) {
-                    sum += bf16_to_fp32(x->data[src_idx]);
+    /* Flatten 2x2 blocks using actual grid dimensions (DRY: single loop structure) */
+    for (int gh = 0; gh < out_grid_h; gh++) {
+        for (int gw = 0; gw < out_grid_w; gw++) {
+            int out_idx = gh * out_grid_w + gw;
+            int dst_offset = out_idx * merged_input;
+
+            /* Collect 4 patches in the 2x2 block */
+            for (int mh = 0; mh < merge; mh++) {
+                for (int mw = 0; mw < merge; mw++) {
+                    int patch_h = gh * merge + mh;
+                    int patch_w = gw * merge + mw;
+                    int patch_idx = patch_h * grid_w + patch_w;
+                    int src_offset = patch_idx * in_size;
+                    int dst_block_offset = (mh * merge + mw) * in_size;
+
+                    memcpy(&merged[dst_offset + dst_block_offset],
+                           &x->data[src_offset],
+                           in_size * sizeof(bf16));
                 }
             }
-            merged[i * in_size + d] = bf16_from_fp32(sum / (float)merge_sq);
         }
     }
 
-    /* 2. Project: [out_patches, in_size] -> [out_patches, out_size] */
-    Tensor merged_tensor;
-    merged_tensor.data = merged;
-    merged_tensor.shape = (int[]){out_patches, in_size};
-    merged_tensor.ndim = 2;
-    merged_tensor.size = (size_t)out_patches * in_size;
-    merged_tensor.owns_data = 0;
-    merged_tensor.strides = NULL;
-
+    /* 2. Downsample via Linear: [N, merged_input] → [N, out_size] */
     bf16* projected = (bf16*)calloc((size_t)out_patches * out_size, sizeof(bf16));
     if (!projected) { free(merged); return; }
 
-    Tensor proj_tensor;
-    proj_tensor.data = projected;
-    proj_tensor.shape = (int[]){out_patches, out_size};
-    proj_tensor.ndim = 2;
-    proj_tensor.size = (size_t)out_patches * out_size;
-    proj_tensor.owns_data = 0;
-    proj_tensor.strides = NULL;
-
-    /* Linear projection manually: out = merged @ W^T + bias */
-    /* Using linear_forward requires tensor ownership, so do it manually */
-    {
-        int M = out_patches;
-        int K = in_size;
-        int N = out_size;
-        const Tensor* W = merger->proj_linear->weight;
-        const Tensor* B = merger->proj_linear->bias;
-
-        for (int m = 0; m < M; m++) {
-            for (int n = 0; n < N; n++) {
-                float acc = B ? bf16_to_fp32(B->data[n]) : 0.0f;
-                for (int k = 0; k < K; k++) {
-                    /* W is [out_features, in_features] = [N, K] */
-                    float w = bf16_to_fp32(W->data[n * K + k]);
-                    float x_val = bf16_to_fp32(merged[m * K + k]);
-                    acc += w * x_val;
-                }
-                projected[m * N + n] = bf16_from_fp32(acc);
-            }
-        }
-    }
+    TensorWrapper merged_w = WRAP(merged, out_patches, merged_input);
+    TensorWrapper proj_w = WRAP(projected, out_patches, out_size);
+    linear_forward(merger->downsample, &merged_w.t, &proj_w.t);
 
     /* 3. GELU activation */
     bf16_gelu_batch(projected, projected, (size_t)out_patches * out_size);
@@ -121,7 +128,7 @@ void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* ou
     if (!normed) { free(merged); free(projected); return; }
     rmsnorm_batch(normed, projected, merger->layernorm_weight, out_patches, out_size, 1e-5f);
 
-    /* 5. SwiGLU MLP: gate, up, down */
+    /* 5. SwiGLU MLP using linear_forward (DRY: 3 linear calls instead of manual loops) */
     bf16* gate = (bf16*)calloc((size_t)out_patches * out_size * 3, sizeof(bf16));
     bf16* up = (bf16*)calloc((size_t)out_patches * out_size * 3, sizeof(bf16));
     if (!gate || !up) {
@@ -129,73 +136,23 @@ void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* ou
         free(gate); free(up); return;
     }
 
-    /* gate = normed @ W_gate^T + b_gate */
-    {
-        int M = out_patches;
-        int K = out_size;
-        int N = out_size * 3;
-        const Tensor* W = merger->gate_linear->weight;
-        const Tensor* B = merger->gate_linear->bias;
+    TensorWrapper normed_w = WRAP(normed, out_patches, out_size);
+    TensorWrapper gate_w = WRAP(gate, out_patches, out_size * 3);
+    TensorWrapper up_w = WRAP(up, out_patches, out_size * 3);
 
-        for (int m = 0; m < M; m++) {
-            for (int n = 0; n < N; n++) {
-                float acc = B ? bf16_to_fp32(B->data[n]) : 0.0f;
-                for (int k = 0; k < K; k++) {
-                    float w = bf16_to_fp32(W->data[n * K + k]);
-                    float x_val = bf16_to_fp32(normed[m * K + k]);
-                    acc += w * x_val;
-                }
-                gate[m * N + n] = bf16_from_fp32(acc);
-            }
-        }
-    }
-
-    /* up = normed @ W_up^T + b_up */
-    {
-        int M = out_patches;
-        int K = out_size;
-        int N = out_size * 3;
-        const Tensor* W = merger->up_linear->weight;
-        const Tensor* B = merger->up_linear->bias;
-
-        for (int m = 0; m < M; m++) {
-            for (int n = 0; n < N; n++) {
-                float acc = B ? bf16_to_fp32(B->data[n]) : 0.0f;
-                for (int k = 0; k < K; k++) {
-                    float w = bf16_to_fp32(W->data[n * K + k]);
-                    float x_val = bf16_to_fp32(normed[m * K + k]);
-                    acc += w * x_val;
-                }
-                up[m * N + n] = bf16_from_fp32(acc);
-            }
-        }
-    }
+    linear_forward(merger->gate_proj, &normed_w.t, &gate_w.t);
+    linear_forward(merger->up_proj, &normed_w.t, &up_w.t);
 
     /* SiLU(gate) * up */
     bf16_silu_batch(gate, gate, (size_t)out_patches * out_size * 3);
     bf16_mul_binary(up, gate, up, (size_t)out_patches * out_size * 3);
 
-    /* down: up @ W_down^T + b_down */
-    {
-        int M = out_patches;
-        int K = out_size * 3;
-        int N = out_size;
-        const Tensor* W = merger->down_linear->weight;
-        const Tensor* B = merger->down_linear->bias;
+    /* 6. Down projection using linear_forward (DRY) */
+    TensorWrapper out_w = WRAP(out->data, out_patches, out_size);
+    TensorWrapper up_swiglu_w = WRAP(up, out_patches, out_size * 3);
+    linear_forward(merger->down_proj, &up_swiglu_w.t, &out_w.t);
 
-        for (int m = 0; m < M; m++) {
-            for (int n = 0; n < N; n++) {
-                float acc = B ? bf16_to_fp32(B->data[n]) : 0.0f;
-                for (int k = 0; k < K; k++) {
-                    float w = bf16_to_fp32(W->data[n * K + k]);
-                    float x_val = bf16_to_fp32(up[m * K + k]);
-                    acc += w * x_val;
-                }
-                out->data[m * N + n] = bf16_from_fp32(acc);
-            }
-        }
-    }
-
+    /* Cleanup */
     free(merged);
     free(projected);
     free(normed);
@@ -205,10 +162,10 @@ void patch_merger_forward(const PatchMerger* merger, const Tensor* x, Tensor* ou
 
 void patch_merger_free(PatchMerger* merger) {
     if (!merger) return;
-    linear_free(merger->proj_linear);
-    linear_free(merger->gate_linear);
-    linear_free(merger->up_linear);
-    linear_free(merger->down_linear);
+    linear_free(merger->downsample);
+    linear_free(merger->gate_proj);
+    linear_free(merger->up_proj);
+    linear_free(merger->down_proj);
     free(merger->layernorm_weight);
     free(merger);
 }

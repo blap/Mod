@@ -10,6 +10,7 @@ C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vis
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\conv.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\conv.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\linear.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\attention.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\attention.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\rope.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\rope.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\matmul.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\matmul.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\softmax.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\softmax.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\layernorm.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_vision.dir\Release\layernorm.obj

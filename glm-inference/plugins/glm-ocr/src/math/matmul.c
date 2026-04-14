@@ -230,18 +230,89 @@ void matmul_nt_avx2(bf16* C, const bf16* A, const bf16* B, int M, int N, int K) 
 }
 
 /* ============================================================================
- * Dispatch: C = A @ B^T
+ * AVX-512: C = A @ B^T (16-wide FMA)
  * ============================================================================ */
 
-void matmul_nt(bf16* C, const bf16* A, const bf16* B, int M, int N, int K) {
+void matmul_nt_avx512(bf16* C, const bf16* A, const bf16* B, int M, int N, int K) {
     memset(C, 0, (size_t)M * N * sizeof(bf16));
-    for (int i = 0; i < M; i++)
-        for (int j = 0; j < N; j++) {
+
+    const int BM = 128, BN = 128, BK = 128;
+
+    for (int ii = 0; ii < M; ii += BM) {
+        int ie = (ii + BM < M) ? ii + BM : M;
+        int bm = ie - ii;
+        for (int jj = 0; jj < N; jj += BN) {
+            int je = (jj + BN < N) ? jj + BN : N;
+            int bn = je - jj;
+            float* Cb = (float*)calloc((size_t)bm * bn, sizeof(float));
+
+            for (int kk = 0; kk < K; kk += BK) {
+                int ke = (kk + BK < K) ? kk + BK : K;
+                int bk = ke - kk;
+                for (int i = 0; i < bm; i++) {
+                    for (int j = 0; j < bn; j += 16) {
+                        int j16 = (j + 16 < bn) ? j + 16 : bn;
+                        int vl = j16 - j;
+                        __m512 acc = _mm512_loadu_ps(&Cb[i*bn + j]);
+                        for (int k = 0; k < bk; k++) {
+                            float af = bf16_to_fp32(A[(ii+i)*K + (kk+k)]);
+                            __m512 av = _mm512_set1_ps(af);
+                            float bv[16] = {0};
+                            for (int v = 0; v < vl; v++) bv[v] = bf16_to_fp32(B[(jj+j+v)*K + (kk+k)]);
+                            acc = _mm512_fmadd_ps(av, _mm512_loadu_ps(bv), acc);
+                        }
+                        _mm512_storeu_ps(&Cb[i*bn + j], acc);
+                    }
+                }
+            }
+            for (int i = 0; i < bm; i++)
+                for (int j = 0; j < bn; j++)
+                    C[(ii+i)*N + (jj+j)] = bf16_from_fp32(Cb[i*bn + j]);
+            free(Cb);
+        }
+    }
+}
+
+/* ============================================================================
+ * OpenMP fallback: C = A @ B^T
+ * ============================================================================ */
+
+void matmul_nt_omp(bf16* C, const bf16* A, const bf16* B, int M, int N, int K) {
+    int i, j, k;
+#ifdef _OPENMP
+    #pragma omp parallel for private(i, j, k) schedule(dynamic, 8)
+#endif
+    for (i = 0; i < M; i++)
+        for (j = 0; j < N; j++) {
             float sum = 0.0f;
-            for (int k = 0; k < K; k++)
+            for (k = 0; k < K; k++)
                 sum += bf16_to_fp32(A[i*K+k]) * bf16_to_fp32(B[j*K+k]);
             C[i*N+j] = bf16_from_fp32(sum);
         }
+}
+
+/* ============================================================================
+ * Dispatch: C = A @ B^T (DRY: same pattern as matmul_nn dispatcher)
+ * ============================================================================ */
+
+void matmul_nt(bf16* C, const bf16* A, const bf16* B, int M, int N, int K) {
+    /* For small matrices, naive is faster due to lower overhead */
+    if (M*N*K < 64*64*64) {
+        memset(C, 0, (size_t)M * N * sizeof(bf16));
+        for (int i = 0; i < M; i++)
+            for (int j = 0; j < N; j++) {
+                float sum = 0.0f;
+                for (int k = 0; k < K; k++)
+                    sum += bf16_to_fp32(A[i*K+k]) * bf16_to_fp32(B[j*K+k]);
+                C[i*N+j] = bf16_from_fp32(sum);
+            }
+        return;
+    }
+
+    /* Dispatch based on CPU capabilities (DRY: same pattern as matmul_nn) */
+    if (cpu_has_avx512f() && cpu_has_fma()) { matmul_nt_avx512(C, A, B, M, N, K); return; }
+    if (cpu_has_avx2() && cpu_has_fma()) { matmul_nt_avx2(C, A, B, M, N, K); return; }
+    matmul_nt_omp(C, A, B, M, N, K);
 }
 
 /* ============================================================================

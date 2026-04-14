@@ -69,7 +69,7 @@ static int test_append_get(void) {
     }
 
     /* Append token 0 to layer 0 */
-    kv_cache_append(cache, 0, k_data, v_data);
+    kv_cache_append(cache, 0, k_data, v_data, 0);
     ASSERT_TRUE(cache->current_len == 1, "current_len should be 1 after first append");
 
     /* Append token 1 to layer 0 */
@@ -77,7 +77,7 @@ static int test_append_get(void) {
         k_data[i] = bf16_from_fp32(0.3f);
         v_data[i] = bf16_from_fp32(0.4f);
     }
-    kv_cache_append(cache, 0, k_data, v_data);
+    kv_cache_append(cache, 0, k_data, v_data, 1);
     ASSERT_TRUE(cache->current_len == 2, "current_len should be 2 after second append");
 
     /* Verify stored values */
@@ -112,8 +112,8 @@ static int test_reset(void) {
     bf16* k_data = (bf16*)calloc(kv_size, sizeof(bf16));
     bf16* v_data = (bf16*)calloc(kv_size, sizeof(bf16));
 
-    kv_cache_append(cache, 0, k_data, v_data);
-    kv_cache_append(cache, 0, k_data, v_data);
+    kv_cache_append(cache, 0, k_data, v_data, 0);
+    kv_cache_append(cache, 0, k_data, v_data, 1);
     ASSERT_TRUE(cache->current_len == 2, "should have 2 tokens");
 
     kv_cache_reset(cache);
@@ -137,7 +137,7 @@ static int test_max_capacity(void) {
     bf16* v_data = (bf16*)calloc(kv_size, sizeof(bf16));
 
     for (int i = 0; i < max_seq + 2; i++) {
-        kv_cache_append(cache, 0, k_data, v_data);
+        kv_cache_append(cache, 0, k_data, v_data, i);
     }
     ASSERT_TRUE(cache->current_len == max_seq, "should not exceed max_seq_len");
 

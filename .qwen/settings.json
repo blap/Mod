@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(H:\\GLM-OCR/**)",
+      "Read(H:\\GLM-OCR\\tokenizer.json/**)"
+    ]
+  },
+  "$version": 3
+}

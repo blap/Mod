@@ -3,6 +3,12 @@ C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\pat
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_block.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\vision_block.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\patch_merger.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\patch_merger.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_model.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\vision_model.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\text_model.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\text_model.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\decoder_layer.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\decoder_layer.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\lm_head.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\lm_head.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\kv_cache.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\kv_cache.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\sampler.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\sampler.obj
+C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\loader\safetensors.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\safetensors.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\tokenizer\bpe_tokenizer.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\bpe_tokenizer.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\conv.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\conv.obj
 C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\glm_ocr_plugin.dir\Release\linear.obj

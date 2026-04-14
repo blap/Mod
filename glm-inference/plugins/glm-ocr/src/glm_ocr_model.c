@@ -276,33 +276,32 @@ int glm_ocr_model_load_weights(GlmOcrModel* model, const char* safetensors_path)
     /* --- Patch Merger --- */
     PatchMerger* merger = vis->patch_merger;
     if (merger) {
-        /* model.visual.downsample.weight: [1536, 1024, 2, 2] */
+        int merged_input = merger->input_size * merger->spatial_merge * merger->spatial_merge;
+
+        /* model.visual.downsample.weight: [out_size, in_size*4] = [1536, 4096] */
         {
-            int shape[] = {merger->output_size, merger->input_size, 2, 2};
-            LOAD_TENSOR(merger->proj_linear->weight, sm,
-                        "model.visual.downsample.weight", 4, shape);
+            int shape[] = {merger->output_size, merged_input};
+            LOAD_TENSOR(merger->downsample->weight, sm,
+                        "model.visual.downsample.weight", 2, shape);
         }
         /* model.visual.downsample.bias: [1536] */
         {
             int shape[] = {merger->output_size};
-            LOAD_TENSOR(merger->proj_linear->bias, sm,
+            LOAD_TENSOR(merger->downsample->bias, sm,
                         "model.visual.downsample.bias", 1, shape);
         }
 
-        /* model.visual.merger.proj.weight: [1536, 1536] */
-        /* Note: This might be the same as downsample — check naming */
-        /* Based on the tensor names provided, merger has separate tensors */
         /* model.visual.merger.gate_proj.weight: [4608, 1536] */
         {
             int shape[] = {merger->output_size * 3, merger->output_size};
-            LOAD_TENSOR(merger->gate_linear->weight, sm,
+            LOAD_TENSOR(merger->gate_proj->weight, sm,
                         "model.visual.merger.gate_proj.weight", 2, shape);
         }
 
         /* model.visual.merger.up_proj.weight: [4608, 1536] */
         {
             int shape[] = {merger->output_size * 3, merger->output_size};
-            LOAD_TENSOR(merger->up_linear->weight, sm,
+            LOAD_TENSOR(merger->up_proj->weight, sm,
                         "model.visual.merger.up_proj.weight", 2, shape);
         }
 
@@ -313,7 +312,7 @@ int glm_ocr_model_load_weights(GlmOcrModel* model, const char* safetensors_path)
         /* model.visual.merger.down_proj.weight: [1536, 4608] */
         {
             int shape[] = {merger->output_size, merger->output_size * 3};
-            LOAD_TENSOR(merger->down_linear->weight, sm,
+            LOAD_TENSOR(merger->down_proj->weight, sm,
                         "model.visual.merger.down_proj.weight", 2, shape);
         }
     }
@@ -459,12 +458,19 @@ int glm_ocr_generate(const GlmOcrModel* model, const Tensor* pixel_values,
 
     int text_hidden = model->text_hidden;
     int vis_out = model->vision_out_hidden;
+    int vocab_size = model->vocab_size;
+    int num_patches = 144;  /* 336/14=24, 24*24=576, /4(merge)=144 */
+
+    /* Special token IDs (from GLM-OCR config) */
+    const int IMAGE_TOKEN = 59280;
+    const int IMAGE_START = 59256;
+    const int IMAGE_END = 59257;
+    const int EOS_1 = 59246;
+    const int EOS_2 = 59253;
 
     /* 1. Run vision encoder */
-    int num_patches = 144;  /* 336/14=24, 24*24=576, /4(merge)=144 */
     Tensor* vision_out = tensor_create(2, (int[]){num_patches, vis_out});
     if (!vision_out) return -1;
-
     vision_model_forward(model->vision_model, pixel_values, vision_out);
 
     /* 2. Project vision output to text hidden size */
@@ -474,25 +480,147 @@ int glm_ocr_generate(const GlmOcrModel* model, const Tensor* pixel_values,
                    num_patches, text_hidden, vis_out);
     tensor_free(vision_out);
 
-    /* 3. Initialize kv_cache */
-    kv_cache_reset((KVCache*)model->kv_cache);
+    /* 3. Build full input sequence: [IMAGE_START] + [IMAGE_TOKEN x num_patches] + [IMAGE_END] + [prompt] */
+    int num_image_tokens = num_patches + 2;  /* start + patches + end */
+    int total_seq = num_image_tokens + prompt_len;
+    if (total_seq > model->max_seq_len) total_seq = model->max_seq_len;
 
-    /* 4. Process prompt (if any) */
-    (void)prompt_ids;
-    (void)prompt_len;
-
-    /* 5. Autoregressive generation */
-    int generated = 0;
-    int bos_token = 1;  /* Placeholder BOS token */
-
-    for (int step = 0; step < max_tokens; step++) {
-        /* Generate next token (placeholder) */
-        output_ids[generated++] = bos_token + step;
-
-        /* Stop at EOS (placeholder: token 2) */
-        if (output_ids[generated - 1] == 2 && generated > 1) break;
+    int* full_seq = (int*)calloc(total_seq, sizeof(int));
+    bf16* seq_hidden = (bf16*)calloc((size_t)total_seq * text_hidden, sizeof(bf16));
+    if (!full_seq || !seq_hidden) {
+        free(vision_proj); free(full_seq); free(seq_hidden);
+        return -1;
     }
 
+    /* Fill sequence: IMAGE_START + vision tokens + IMAGE_END + prompt */
+    int idx = 0;
+    full_seq[idx] = IMAGE_START;
+    memcpy(&seq_hidden[idx * text_hidden], vision_proj, text_hidden * sizeof(bf16));
+    idx++;
+
+    for (int i = 0; i < num_patches && idx < total_seq; i++, idx++) {
+        full_seq[idx] = IMAGE_TOKEN;
+        memcpy(&seq_hidden[idx * text_hidden], &vision_proj[i * text_hidden], text_hidden * sizeof(bf16));
+    }
+
+    if (idx < total_seq) {
+        full_seq[idx] = IMAGE_END;
+        /* IMAGE_END embedding: zeros for now (should be from embed_tokens) */
+        idx++;
+    }
+
+    /* Append prompt token embeddings */
+    for (int i = 0; i < prompt_len && idx < total_seq; i++, idx++) {
+        full_seq[idx] = prompt_ids[i];
+        /* Look up token embedding from text model */
+        if (prompt_ids[i] >= 0 && prompt_ids[i] < vocab_size) {
+            memcpy(&seq_hidden[idx * text_hidden],
+                   &model->text_model->embed_tokens->data[prompt_ids[i] * text_hidden],
+                   text_hidden * sizeof(bf16));
+        }
+    }
+
+    int current_seq = idx;
+
+    /* 4. Autoregressive generation with KV Cache */
+    int generated = 0;
+    float* logits_fp32 = (float*)calloc(vocab_size, sizeof(float));
+    if (!logits_fp32) {
+        free(vision_proj); free(full_seq); free(seq_hidden); free(logits_fp32);
+        return -1;
+    }
+
+    Tensor* logits_tensor = tensor_create(2, (int[]){1, vocab_size});
+
+    /* Reset KV Cache */
+    kv_cache_reset(model->kv_cache);
+
+    /* Inject vision embeddings into embed_tokens table */
+    if (IMAGE_START < vocab_size) {
+        memcpy(&model->text_model->embed_tokens->data[IMAGE_START * text_hidden],
+               vision_proj, text_hidden * sizeof(bf16));
+    }
+    if (IMAGE_TOKEN < vocab_size) {
+        bf16* img_emb = &model->text_model->embed_tokens->data[IMAGE_TOKEN * text_hidden];
+        for (int j = 0; j < text_hidden; j++) {
+            float sum = 0.0f;
+            for (int i = 0; i < num_patches; i++) {
+                sum += bf16_to_fp32(vision_proj[i * text_hidden + j]);
+            }
+            img_emb[j] = bf16_from_fp32(sum / num_patches);
+        }
+    }
+    if (IMAGE_END < vocab_size && num_patches > 0) {
+        memcpy(&model->text_model->embed_tokens->data[IMAGE_END * text_hidden],
+               &vision_proj[(num_patches - 1) * text_hidden], text_hidden * sizeof(bf16));
+    }
+
+    /* Step 1: Prefill — run full sequence through model (no cache) */
+    text_model_forward(model->text_model, full_seq, current_seq,
+                       logits_tensor, NULL, NULL, 0);
+
+    /* Extract logits for last position */
+    for (int v = 0; v < vocab_size; v++) {
+        logits_fp32[v] = bf16_to_fp32(logits_tensor->data[(current_seq - 1) * vocab_size + v]);
+    }
+
+    /* Sample first token */
+    int next_token;
+    if (temperature <= 0.01f) {
+        next_token = sampler_greedy(logits_fp32, vocab_size);
+    } else {
+        next_token = sampler_top_k(logits_fp32, vocab_size, 50, temperature);
+    }
+
+    /* Append to sequence */
+    if (current_seq < model->max_seq_len) {
+        full_seq[current_seq] = next_token;
+        current_seq++;
+    }
+    output_ids[generated++] = next_token;
+
+    /* Check EOS */
+    int is_eos = (next_token == EOS_1 || next_token == EOS_2);
+
+    /* Step 2: Incremental generation — one token at a time with KV Cache */
+    for (int step = 1; step < max_tokens && !is_eos; step++) {
+        /* Run incremental forward with KV cache */
+        text_model_forward(model->text_model, &next_token, 1,
+                           logits_tensor, NULL, model->kv_cache, 1);
+
+        /* Extract logits */
+        for (int v = 0; v < vocab_size; v++) {
+            logits_fp32[v] = bf16_to_fp32(logits_tensor->data[v]);
+        }
+
+        /* Sample next token */
+        if (temperature <= 0.01f) {
+            next_token = sampler_greedy(logits_fp32, vocab_size);
+        } else {
+            next_token = sampler_top_k(logits_fp32, vocab_size, 50, temperature);
+        }
+
+        /* Append to sequence */
+        if (current_seq < model->max_seq_len) {
+            full_seq[current_seq] = next_token;
+            current_seq++;
+        }
+
+        output_ids[generated++] = next_token;
+
+        /* Check EOS */
+        if (next_token == EOS_1 || next_token == EOS_2) {
+            is_eos = 1;
+            break;
+        }
+    }
+
+    /* Cleanup */
     free(vision_proj);
+    free(full_seq);
+    free(seq_hidden);
+    free(logits_fp32);
+    tensor_free(logits_tensor);
+
     return generated;
 }

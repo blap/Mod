@@ -3,6 +3,7 @@
 
 #include "../core/tensor.h"
 #include "../nn/linear.h"
+#include "../generation/kv_cache.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,7 +53,7 @@ typedef struct {
  * Create a Text Decoder Layer.
  */
 TextDecoderLayer* decoder_layer_create(int hidden_size, int num_heads, int num_kv_heads,
-                                        int intermediate_size, float rms_norm_eps);
+                                        int head_dim, int intermediate_size, float rms_norm_eps);
 
 /**
  * Forward pass through a single decoder layer.
@@ -63,10 +64,13 @@ TextDecoderLayer* decoder_layer_create(int hidden_size, int num_heads, int num_k
  * @param position_ids Optional position IDs for RoPE
  * @param seq_len Sequence length
  * @param out Output [seq_len, hidden_size] (pre-allocated)
+ * @param kv_cache Optional KV cache (NULL = prefill mode, non-NULL = incremental)
+ * @param layer_idx Layer index for KV cache lookup
+ * @param is_incremental If 1, use KV cache for incremental generation; if 0, prefill mode
  */
 void decoder_layer_forward(const TextDecoderLayer* layer, const Tensor* hidden_states,
                            const Tensor* attention_mask, const int* position_ids,
-                           int seq_len, Tensor* out);
+                           int seq_len, Tensor* out, KVCache* kv_cache, int layer_idx, int is_incremental);
 
 /**
  * Free decoder layer.

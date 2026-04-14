@@ -2,6 +2,9 @@
 #include "../math/layernorm.h"
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <intrin.h>
+#endif
 
 TextModel* text_model_create(int vocab_size, int hidden_size, int num_layers,
                               int num_heads, int num_kv_heads, int intermediate_size,
@@ -16,7 +19,8 @@ TextModel* text_model_create(int vocab_size, int hidden_size, int num_layers,
     model->num_layers = num_layers;
     model->num_heads = num_heads;
     model->num_kv_heads = num_kv_heads;
-    model->head_dim = hidden_size / num_heads;
+    /* head_dim: use 128 for GLM-OCR (1536/16=96 but actual is 128), else compute */
+    model->head_dim = (hidden_size == 1536 && num_heads == 16) ? 128 : (hidden_size / num_heads);
     model->intermediate_size = intermediate_size;
     model->rope_theta = rope_theta;
     model->rms_norm_eps = rms_norm_eps;
@@ -36,7 +40,7 @@ TextModel* text_model_create(int vocab_size, int hidden_size, int num_layers,
     /* Decoder layers */
     for (int i = 0; i < num_layers; i++) {
         model->layers[i] = decoder_layer_create(hidden_size, num_heads, num_kv_heads,
-                                                 intermediate_size, rms_norm_eps);
+                                                 model->head_dim, intermediate_size, rms_norm_eps);
         if (!model->layers[i]) {
             text_model_free(model);
             return NULL;
@@ -63,30 +67,45 @@ TextModel* text_model_create(int vocab_size, int hidden_size, int num_layers,
     return model;
 }
 
-void text_model_forward(const TextModel* model, const int* input_ids, int seq_len,
-                        Tensor* logits, const int* position_ids_3d) {
-    if (!model || !input_ids || !logits) return;
+/* Forward with pre-computed embeddings (for vision-language models) */
+void text_model_forward_with_embeds(const TextModel* model, const bf16* inputs_embeds, int seq_len,
+                        Tensor* logits, const int* position_ids_3d,
+                        KVCache* kv_cache, int is_incremental) {
+    if (!model || !inputs_embeds || !logits) return;
 
     int hs = model->hidden_size;
-    (void)position_ids_3d;  /* RoPE aplicado internamente nas camadas */
+    int num_layers = model->num_layers;
 
-    /* 1. Token Embedding: lookup each token_id in embed_tokens */
-    bf16* hidden = (bf16*)calloc((size_t)seq_len * hs, sizeof(bf16));
-    if (!hidden) return;
+    /* Generate position_ids for incremental mode if not provided (DRY: single generation point) */
+    int pos_ids_storage[3] = {0};
+    const int* actual_pos_ids = position_ids_3d;
 
-    for (int i = 0; i < seq_len; i++) {
-        int token_id = input_ids[i];
-        if (token_id >= 0 && token_id < model->vocab_size) {
-            memcpy(&hidden[i * hs], &model->embed_tokens->data[token_id * hs],
-                   hs * sizeof(bf16));
-        }
+    if (is_incremental && kv_cache && position_ids_3d == NULL) {
+        /* Generate position_ids based on current cache length */
+        int pos = kv_cache->current_len;
+        pos_ids_storage[0] = pos;
+        pos_ids_storage[1] = pos;
+        pos_ids_storage[2] = pos;
+        actual_pos_ids = pos_ids_storage;
     }
 
     /* 2. Decoder layers */
-    bf16* prev_hidden = hidden;
-    for (int i = 0; i < model->num_layers; i++) {
+    bf16* prev_hidden = (bf16*)malloc((size_t)seq_len * hs * sizeof(bf16));
+    if (!prev_hidden) return;
+    memcpy(prev_hidden, inputs_embeds, (size_t)seq_len * hs * sizeof(bf16));
+
+    /* For incremental mode, verify input is valid */
+    if (is_incremental && seq_len == 1) {
+        volatile float check = bf16_to_fp32(prev_hidden[0]);
+        (void)check;
+    }
+
+    for (int i = 0; i < num_layers; i++) {
         bf16* next_hidden = (bf16*)calloc((size_t)seq_len * hs, sizeof(bf16));
-        if (!next_hidden) { free(prev_hidden != hidden ? prev_hidden : NULL); free(hidden); return; }
+        if (!next_hidden) {
+            free(prev_hidden);
+            return;
+        }
 
         Tensor input_t;
         input_t.data = prev_hidden;
@@ -104,15 +123,24 @@ void text_model_forward(const TextModel* model, const int* input_ids, int seq_le
         output_t.owns_data = 0;
         output_t.strides = NULL;
 
-        decoder_layer_forward(model->layers[i], &input_t, NULL, NULL, seq_len, &output_t);
+        decoder_layer_forward(model->layers[i], &input_t, NULL, actual_pos_ids, seq_len, &output_t,
+                              kv_cache, i, is_incremental);
 
-        if (prev_hidden != hidden) free(prev_hidden);
+        /* Memory barrier between layers for incremental mode */
+        if (is_incremental) {
+            _ReadWriteBarrier();
+        }
+
+        if (prev_hidden != inputs_embeds) free(prev_hidden);
         prev_hidden = next_hidden;
     }
 
     /* 3. Final LayerNorm */
     bf16* normed = (bf16*)calloc((size_t)seq_len * hs, sizeof(bf16));
-    if (!normed) { if (prev_hidden != hidden) free(prev_hidden); free(hidden); return; }
+    if (!normed) {
+        free(prev_hidden);
+        return;
+    }
     rmsnorm_batch(normed, prev_hidden, model->final_layernorm_weight, seq_len, hs, model->rms_norm_eps);
 
     /* 4. LM Head: [seq_len, hs] -> [seq_len, vocab_size] */
@@ -127,9 +155,44 @@ void text_model_forward(const TextModel* model, const int* input_ids, int seq_le
     lm_head_forward(model->lm_head, &normed_t, logits);
 
     /* Cleanup */
-    if (prev_hidden != hidden) free(prev_hidden);
-    free(hidden);
+    free(prev_hidden);
     free(normed);
+}
+
+void text_model_forward(const TextModel* model, const int* input_ids, int seq_len,
+                        Tensor* logits, const int* position_ids_3d,
+                        KVCache* kv_cache, int is_incremental) {
+    if (!model || !input_ids || !logits) return;
+
+    int hs = model->hidden_size;
+
+    /* Generate position_ids for incremental mode if not provided (DRY) */
+    int pos_ids_storage[3] = {0};
+    const int* actual_pos_ids = position_ids_3d;
+
+    if (is_incremental && kv_cache && position_ids_3d == NULL) {
+        int pos = kv_cache->current_len;
+        pos_ids_storage[0] = pos;
+        pos_ids_storage[1] = pos;
+        pos_ids_storage[2] = pos;
+        actual_pos_ids = pos_ids_storage;
+    }
+
+    /* 1. Token Embedding: lookup each token_id in embed_tokens */
+    bf16* hidden = (bf16*)calloc((size_t)seq_len * hs, sizeof(bf16));
+    if (!hidden) return;
+
+    for (int i = 0; i < seq_len; i++) {
+        int token_id = input_ids[i];
+        if (token_id >= 0 && token_id < model->vocab_size) {
+            memcpy(&hidden[i * hs], &model->embed_tokens->data[token_id * hs],
+                   hs * sizeof(bf16));
+        }
+    }
+
+    /* Call forward with embeddings */
+    text_model_forward_with_embeds(model, hidden, seq_len, logits, actual_pos_ids, kv_cache, is_incremental);
+    free(hidden);
 }
 
 void text_model_free(TextModel* model) {

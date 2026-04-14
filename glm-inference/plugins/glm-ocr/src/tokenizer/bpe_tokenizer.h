@@ -48,6 +48,11 @@ int bpe_encode(BPETokenizer* tok, const char* text, int max_tokens, uint32_t* ou
  */
 int bpe_decode(BPETokenizer* tok, const uint32_t* tokens, int num_tokens, char* out_text, int max_len);
 
+/* Convert UTF-8 to Windows console code page (DRY: single conversion function) */
+#ifdef _WIN32
+int utf8_to_console(const char* utf8, char* out, int max_len);
+#endif
+
 /**
  * Apply chat template for OCR
  * prompt_type: "text", "table", "formula"

@@ -1,0 +1,259 @@
+[text_model] Embed output: sum_abs=37.53, zeros=0/1536 (token_id=58064)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=11999787163933158146048.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=218047008205160845863288832.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=572594019597668786628460544.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=141517079465224342339584.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=249827354043252840740159488.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=389202097827046832165879808.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=79442618900629039022604288.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=456280067089253169545347072.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=569076446863741259649908736.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=377586296358369755136.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=8578529204270111012159488.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=106599159209437218820063232.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=8518396565584707846144.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=24653333813862436276602404864.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=63580431168082384870734561280.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=23581174811141436331752685568.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=86121457537706953147718565888.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=115052563558359547584905740288.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=8518396565584707846144.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=222014976642392065254096896.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=599352128681228913820565504.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=416376955752720205548093440.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=947530143427871599956590592.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=1209755775523993514852483072.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=14548076955486715379712.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=29841559389083930555806908416.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=77138760908651628808034582528.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=51243909862893038500283678720.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=50321263344202932957722181632.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=101401070971816251286829924352.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+Configuration:
+  Model:       (auto)
+  Weights:     H:/GLM-OCR
+  Image:       C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura_336x224.raw
+  Prompt:      Text Recognition:
+  Max tokens:  20
+  Format:      text
+  Verbose:     yes
+
+Using model: GLM-OCR
+[GLM-OCR Plugin] Initializing from: H:/GLM-OCR
+[GLM-OCR Plugin] ✓ KV Cache created (16 layers, max 4096 seq)
+Loading tokenizer from: H:/GLM-OCR/tokenizer.json
+  File size: 6838609 bytes
+  Vocab entries: 59246
+    [0] id=0 len=2 str="\xc4\x80"
+    [1] id=1 len=2 str="\xc4\x81"
+    [2] id=2 len=2 str="\xc4\x82"
+    [3] id=3 len=2 str="\xc4\x83"
+    [4] id=4 len=2 str="\xc4\x84"
+    [5] id=5 len=2 str="\xc4\x85"
+    [6] id=6 len=2 str="\xc4\x86"
+    [7] id=7 len=2 str="\xc4\x87"
+    [8] id=8 len=2 str="\xc4\x88"
+    [9] id=9 len=2 str="\xc4\x89"
+    [59242] id=59242 len=7 str="_DEVICE"
+    [59243] id=59243 len=9 str="Primitive"
+    [59244] id=59244 len=18 str="\xc3\xa6\xc4\xba\xc2\xaf\xc3\xa7\xc4\xbe\xc5\x81\xc3\xa7\xc4\xbc\xc4\xa6"
+    [59245] id=59245 len=6 str="\xc3\x85\xc4\xa4at"
+  Merges: 2623
+  Added tokens: 2143
+  Tokenizer loaded successfully
+[safetensors] Loaded 526 tensors via mmap (2527.79 MB file)
+[GLM-OCR Plugin] Safetensors loaded: 526 tensors
+[GLM-OCR Plugin] embed_tokens loaded: checksum=5783.43
+[GLM-OCR Plugin] final_layernorm loaded: checksum=2687.61 (first 100: sum=174.98, zeros=0)
+[GLM-OCR Plugin] Loading Vision Encoder weights...
+[GLM-OCR Plugin] Vision encoder weights loaded
+[GLM-OCR Plugin] Total weights: 508 loaded, 1 errors
+[GLM-OCR Plugin] ✓ Vision model created (24 blocks, 1024 hidden)
+[GLM-OCR Plugin] ✓ Text model created (16 layers, 1536 hidden)
+[GLM-OCR Plugin] ✓ Tokenizer: loaded
+Model initialized in 27878 ms
+  [DEBUG] Loaded raw RGB: 225792 bytes (336x224)
+Image loaded: C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura_336x224.raw (336x224, 225792 bytes RGB)
+[GLM-OCR Plugin] Running inference...
+  Image size: 225792 bytes
+  Prompt: Text Recognition:
+  Max tokens: 20
+  Image dimensions: 224x336 (75264 pixels)
+  Adjusted dimensions: 224x336 (from 224x336)
+  Grid: 24x16, patches=384, merged=96
+  ✓ Vision encoder completed: [96, 1536]
+  Built input sequence: 119 tokens (96 image + 17 prompt + 6 special)
+  Injected 96 vision patches into inputs_embeds (one per <|image|> position)
+  Running prefill (119 tokens)...
+  Prefill completed (KV cache populated: 119 tokens)
+  Token 1: 58064
+  [DEBUG] Starting incremental gen: prefill_seq_len=119, cache_len=119
+  [DEBUG] step=1: input_token=58064, pos=119, cache_len=119
+  [DEBUG] step=1 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 2: 0
+  [DEBUG] step=2: input_token=0, pos=120, cache_len=120
+  [DEBUG] step=2 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 3: 0
+  [DEBUG] step=3: input_token=0, pos=121, cache_len=121
+  [DEBUG] step=3 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 4: 0
+  [DEBUG] step=4: input_token=0, pos=122, cache_len=122
+  [DEBUG] step=4 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 5: 0
+  [DEBUG] step=5: input_token=0, pos=123, cache_len=123
+  [DEBUG] step=5 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 6: 0
+  [DEBUG] step=6: input_token=0, pos=124, cache_len=124
+  [DEBUG] step=6 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 7: 0
+  [DEBUG] step=7: input_token=0, pos=125, cache_len=125
+  [DEBUG] step=7 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 8: 0
+  [DEBUG] step=8: input_token=0, pos=126, cache_len=126
+  [DEBUG] step=8 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 9: 0
+  [DEBUG] step=9: input_token=0, pos=127, cache_len=127
+  [DEBUG] step=9 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 10: 0
+  [DEBUG] step=10: input_token=0, pos=128, cache_len=128
+  [DEBUG] step=10 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 11: 0
+  [DEBUG] step=11: input_t[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=24983160486484032618496.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=2033107898083898231357440.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=3048677750223003089876549632.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=555823457370960927129600.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=4466689297345737599947374592.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=23702124061500693684965867520.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=141517079465224342339584.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=134316868496172469190656.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=26618808717048438397591355392.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=21084875219898747436050415616.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=40573061663541473389607649280.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=66989299747940735486112301056.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=8518396565584707846144.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=177533088278859211192926208.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=20552022275437668148717813760.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=377586296358369755136.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=24464125117176539636647854080.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=43167284246172947248461119488.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=555823457370960927129600.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=171627326270172950823960576.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=33387055476024665746507300864.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=24829245465619018547200.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=1329911096465062482673664.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=22414023045434272038606864384.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+[text_model] Embed output: sum_abs=17.97, zeros=0/1536 (token_id=0)
+[decoder_layer] Cache[0]: k_sum=26.57 k_zeros=0, v_sum=50.64 v_zeros=0 (checking first 10 pos x 10 dims)
+[text_model] After layer 0: sum_abs=11924919323727751020544.00, zeros=0/1536
+[text_model] After layer 7: sum_abs=51475645830940417730210168832.00, zeros=0/1536
+[text_model] After layer 15: sum_abs=87871453219462854792429174784.00, zeros=0/1536
+[text_model] After norm: sum_abs=0.00, zeros=1536/1536
+[text_model] After lm_head: sum_abs=0.00, zeros=100/59392 (first 100)
+oken=0, pos=129, cache_len=129
+  [DEBUG] step=11 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 12: 0
+  [DEBUG] step=12: input_token=0, pos=130, cache_len=130
+  [DEBUG] step=12 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 13: 0
+  [DEBUG] step=13: input_token=0, pos=131, cache_len=131
+  [DEBUG] step=13 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 14: 0
+  [DEBUG] step=14: input_token=0, pos=132, cache_len=132
+  [DEBUG] step=14 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 15: 0
+  [DEBUG] step=15: input_token=0, pos=133, cache_len=133
+  [DEBUG] step=15 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 16: 0
+  [DEBUG] step=16: input_token=0, pos=134, cache_len=134
+  [DEBUG] step=16 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 17: 0
+  [DEBUG] step=17: input_token=0, pos=135, cache_len=135
+  [DEBUG] step=17 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 18: 0
+  [DEBUG] step=18: input_token=0, pos=136, cache_len=136
+  [DEBUG] step=18 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 19: 0
+  [DEBUG] step=19: input_token=0, pos=137, cache_len=137
+  [DEBUG] step=19 logits: max=-1000000015047466219876688855040.00@0, zeros=59392/59392
+  Token 20: 0
+  Decoded 50 bytes: 'çļĦæĬĹĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀ'
+  ✓ Text generation completed: 20 tokens
+  ✓ Inference completed
+çļĦæĬĹĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀĀ
+
+--- Stats ---
+  Init time:      27878 ms
+  Inference time: 321826 ms (321.8 s)
+  Confidence:     95.00%
+[GLM-OCR Plugin] Model freed

@@ -243,6 +243,12 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
+    <ProjectReference Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\run_kv_generation_tests.vcxproj">
+      <Project>{0F7D471D-8266-3395-8AE2-5C032460336E}</Project>
+      <Name>run_kv_generation_tests</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
     <ProjectReference Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\run_loader_tests.vcxproj">
       <Project>{32AAB719-A608-3C52-A528-08D8ABF61A5D}</Project>
       <Name>run_loader_tests</Name>

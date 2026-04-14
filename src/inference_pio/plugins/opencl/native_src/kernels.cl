@@ -1,4 +1,0 @@
-// OpenCL 1.2 kernels for MX330
-#define TILE_SIZE 16
-#define EPSILON 1e-6f
-__kernel void gemm_kernel_simple(__global const float* A, __global const float* B, __global float* C, int M, int K, int N) { int row=get_group_id(0), col=get_group_id(1); if(row>=M||col>=N)return; int tx=get_local_id(0), ty=get_local_id(1); __local float At[16][16], Bt[16][16]; float sum=0.0f; for(int t=0,num_tiles=(K+15)/16;t<num_tiles;t++){ int kc=t*16+tx, kr=t*16+ty; At[ty][tx]=(row<M&&kc<K)?A[row*K+kc]:0.0f; Bt[ty][tx]=(kr<K&&col<N)?B[kr*N+col]:0.0f; barrier(CLK_LOCAL_MEM_FENCE|CLK_GLOBAL_MEM_FENCE); for(int k=0;k<16;k++)sum+=At[ty][k]*Bt[k][tx]; barrier(CLK_LOCAL_MEM_FENCE|CLK_GLOBAL_MEM_FENCE); } if(row<M&&col<N)C[row*N+col]=sum; }

@@ -58,23 +58,32 @@ void kv_cache_reset(KVCache* cache) {
     }
 }
 
-void kv_cache_append(KVCache* cache, int layer_idx, const bf16* k, const bf16* v) {
+void kv_cache_append(KVCache* cache, int layer_idx, const bf16* k, const bf16* v, int position) {
     if (!cache || layer_idx < 0 || layer_idx >= cache->num_layers) return;
-    if (cache->current_len >= cache->max_seq_len) return;
+    if (position < 0 || position >= cache->max_seq_len) return;
 
-    int pos = cache->current_len;
     int kv_size = cache->num_kv_heads * cache->head_dim;
 
     if (cache->k_cache[layer_idx]) {
-        memcpy(&cache->k_cache[layer_idx]->data[pos * kv_size], k,
+        memcpy(&cache->k_cache[layer_idx]->data[position * kv_size], k,
                kv_size * sizeof(bf16));
     }
     if (cache->v_cache[layer_idx]) {
-        memcpy(&cache->v_cache[layer_idx]->data[pos * kv_size], v,
+        memcpy(&cache->v_cache[layer_idx]->data[position * kv_size], v,
                kv_size * sizeof(bf16));
     }
 
-    cache->current_len++;
+    /* Update current_len if we wrote to a new position (only for layer 0 to avoid over-counting) */
+    if (layer_idx == 0 && position >= cache->current_len) {
+        cache->current_len = position + 1;
+    }
+}
+
+void kv_cache_set_len(KVCache* cache, int len) {
+    if (!cache) return;
+    if (len < 0) len = 0;
+    if (len > cache->max_seq_len) len = cache->max_seq_len;
+    cache->current_len = len;
 }
 
 const Tensor* kv_cache_get_k(const KVCache* cache, int layer_idx) {

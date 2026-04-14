@@ -86,7 +86,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -108,10 +108,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -134,7 +134,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <ExceptionHandling>
@@ -157,10 +157,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -183,7 +183,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <ExceptionHandling>
@@ -206,10 +206,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -232,7 +232,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -254,10 +254,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\core;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -342,8 +342,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\lm_head.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\decoder_layer.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\text_model.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\kv_cache.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\attention.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\rope.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\matmul.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\softmax.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\math\layernorm.c" />

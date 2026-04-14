@@ -28,7 +28,7 @@ target_include_directories(inferencepio PRIVATE
 )
 
 if(MSVC)
-    target_link_libraries(inferencepio PRIVATE)
+    target_link_libraries(inferencepio PRIVATE windowscodecs.lib)
 else()
     target_link_libraries(inferencepio PRIVATE m)
 endif()

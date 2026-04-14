@@ -1,0 +1,71 @@
+Configuration:
+  Model:       (auto)
+  Weights:     H:/GLM-OCR
+  Image:       C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura.raw
+  Prompt:      Text Recognition:
+  Max tokens:  5
+  Format:      text
+  Verbose:     yes
+
+Using model: GLM-OCR
+[GLM-OCR Plugin] Initializing from: H:/GLM-OCR
+[GLM-OCR Plugin] ✓ KV Cache created (16 layers, max 4096 seq)
+Loading tokenizer from: H:/GLM-OCR/tokenizer.json
+  File size: 6838609 bytes
+  Vocab entries: 59246
+    [0] id=0 len=2 str="\xc4\x80"
+    [1] id=1 len=2 str="\xc4\x81"
+    [2] id=2 len=2 str="\xc4\x82"
+    [3] id=3 len=2 str="\xc4\x83"
+    [4] id=4 len=2 str="\xc4\x84"
+    [5] id=5 len=2 str="\xc4\x85"
+    [6] id=6 len=2 str="\xc4\x86"
+    [7] id=7 len=2 str="\xc4\x87"
+    [8] id=8 len=2 str="\xc4\x88"
+    [9] id=9 len=2 str="\xc4\x89"
+    [59242] id=59242 len=7 str="_DEVICE"
+    [59243] id=59243 len=9 str="Primitive"
+    [59244] id=59244 len=18 str="\xc3\xa6\xc4\xba\xc2\xaf\xc3\xa7\xc4\xbe\xc5\x81\xc3\xa7\xc4\xbc\xc4\xa6"
+    [59245] id=59245 len=6 str="\xc3\x85\xc4\xa4at"
+  Merges: 2623
+  Added tokens: 2143
+  Tokenizer loaded successfully
+[safetensors] Loaded 526 tensors via mmap (2527.79 MB file)
+[GLM-OCR Plugin] Safetensors loaded: 526 tensors
+[GLM-OCR Plugin] embed_tokens loaded: checksum=5783.43
+[GLM-OCR Plugin] Loading Vision Encoder weights...
+[GLM-OCR Plugin] Vision encoder weights loaded
+[GLM-OCR Plugin] Total weights: 508 loaded, 1 errors
+[GLM-OCR Plugin] ✓ Vision model created (24 blocks, 1024 hidden)
+[GLM-OCR Plugin] ✓ Text model created (16 layers, 1536 hidden)
+[GLM-OCR Plugin] ✓ Tokenizer: loaded
+Model initialized in 9644 ms
+  [DEBUG] Loaded raw RGB: 338688 bytes (336x336)
+Image loaded: C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura.raw (336x336, 338688 bytes RGB)
+[GLM-OCR Plugin] Running inference...
+  Image size: 338688 bytes
+  Prompt: Text Recognition:
+  Max tokens: 5
+  Image dimensions: 336x336 (112896 pixels)
+  Adjusted dimensions: 336x336 (from 336x336)
+  Grid: 24x24, patches=576, merged=144
+  ✓ Vision encoder completed: [144, 1536]
+  Built input sequence: 167 tokens (144 image + 17 prompt + 6 special)
+  Injected 144 vision patches into inputs_embeds (one per <|image|> position)
+  Running prefill (167 tokens)...
+  Prefill completed (KV cache populated: 167 tokens)
+  Token 1: 3499
+  Token 2: 0
+  Token 3: 0
+  Token 4: 0
+  Token 5: 0
+  Decoded 14 bytes: '�l�AAAA'
+  ✓ Text generation completed: 5 tokens
+  ✓ Inference completed
+éĺ¶ĀĀĀĀ
+
+--- Stats ---
+  Init time:      9644 ms
+  Inference time: 448897 ms (448.9 s)
+  Confidence:     95.00%
+[GLM-OCR Plugin] Model freed

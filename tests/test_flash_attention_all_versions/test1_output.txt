@@ -1,4 +1,0 @@
-usage: python.exe -m unittest [-h] [-v] [-q] [--locals] [--durations N] [-f]
-                              [-c] [-b] [-k TESTNAMEPATTERNS]
-                              [tests ...]
-python.exe -m unittest: error: unrecognized arguments: ; echo EXIT CODE: 0

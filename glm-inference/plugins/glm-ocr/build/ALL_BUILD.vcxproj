@@ -194,6 +194,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <Project>{CE2C040D-E4C8-3913-8786-07C02B427EA3}</Project>
       <Name>test_generation</Name>
     </ProjectReference>
+    <ProjectReference Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_kv_generation.vcxproj">
+      <Project>{E4364F6A-1614-3D55-8C96-D794DBED4141}</Project>
+      <Name>test_kv_generation</Name>
+    </ProjectReference>
     <ProjectReference Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\build\test_loader.vcxproj">
       <Project>{4046D53B-A2FA-3881-99B0-B9A48FD5AA3A}</Project>
       <Name>test_loader</Name>

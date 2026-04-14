@@ -88,6 +88,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /analyze:WX-</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -148,6 +149,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /analyze:WX-</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <ExceptionHandling>
@@ -209,6 +211,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
       <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /analyze:WX-</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <ExceptionHandling>
@@ -270,6 +273,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
       <AdditionalIncludeDirectories>C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src;C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\..;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /analyze:WX-</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -390,6 +394,12 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_block.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\patch_merger.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\vision\vision_model.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\text_model.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\decoder_layer.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\text\lm_head.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\kv_cache.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\generation\sampler.c" />
+    <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\loader\safetensors.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\tokenizer\bpe_tokenizer.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\conv.c" />
     <ClCompile Include="C:\Users\Admin\Documents\GitHub\Mod\glm-inference\plugins\glm-ocr\src\nn\linear.c" />

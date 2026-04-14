@@ -51,9 +51,17 @@ TextModel* text_model_create(int vocab_size, int hidden_size, int num_layers,
  * @param seq_len Sequence length
  * @param logits Output logits [seq_len, vocab_size] (pre-allocated)
  * @param position_ids_3d Optional 3D position IDs for M-RoPE
+ * @param kv_cache Optional KV cache (NULL = prefill mode, non-NULL = incremental)
+ * @param is_incremental If 1, use KV cache for incremental generation; if 0, prefill mode
  */
 void text_model_forward(const TextModel* model, const int* input_ids, int seq_len,
-                        Tensor* logits, const int* position_ids_3d);
+                        Tensor* logits, const int* position_ids_3d,
+                        KVCache* kv_cache, int is_incremental);
+
+/* Forward with pre-computed embeddings (for vision-language models) */
+void text_model_forward_with_embeds(const TextModel* model, const bf16* inputs_embeds, int seq_len,
+                        Tensor* logits, const int* position_ids_3d,
+                        KVCache* kv_cache, int is_incremental);
 
 /**
  * Free TextModel.

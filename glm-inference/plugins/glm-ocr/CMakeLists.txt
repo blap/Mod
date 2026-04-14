@@ -122,6 +122,7 @@ add_executable(test_vision
     src/nn/conv.c
     src/nn/linear.c
     src/nn/attention.c
+    src/nn/rope.c
     src/math/matmul.c
     src/math/softmax.c
     src/math/layernorm.c
@@ -156,8 +157,10 @@ add_executable(test_text
     src/text/lm_head.c
     src/text/decoder_layer.c
     src/text/text_model.c
+    src/generation/kv_cache.c
     src/nn/linear.c
     src/nn/attention.c
+    src/nn/rope.c
     src/math/matmul.c
     src/math/softmax.c
     src/math/layernorm.c
@@ -170,6 +173,7 @@ target_include_directories(test_text PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/math
     ${CMAKE_CURRENT_SOURCE_DIR}/src/nn
     ${CMAKE_CURRENT_SOURCE_DIR}/src/text
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/generation
 )
 
 if(MSVC)
@@ -204,6 +208,52 @@ else()
 endif()
 
 # ============================================================================
+# KV Cache + Generation Integration Tests (Phase 2)
+# ============================================================================
+add_executable(test_kv_generation
+    tests/test_kv_generation_runner.c
+    tests/test_kv_generation.c
+    src/text/decoder_layer.c
+    src/text/text_model.c
+    src/text/lm_head.c
+    src/generation/kv_cache.c
+    src/generation/sampler.c
+    src/nn/linear.c
+    src/nn/attention.c
+    src/nn/rope.c
+    src/math/matmul.c
+    src/math/softmax.c
+    src/math/layernorm.c
+    src/math/elementwise.h
+    src/math/cpu_features.c
+    src/tokenizer/bpe_tokenizer.c
+)
+
+target_include_directories(test_kv_generation PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/math
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/nn
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/text
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/generation
+)
+
+if(MSVC)
+    target_link_libraries(test_kv_generation PRIVATE)
+else()
+    target_link_libraries(test_kv_generation PRIVATE m)
+endif()
+
+if(OpenMP_C_FOUND)
+    target_link_libraries(test_kv_generation PRIVATE OpenMP::OpenMP_C)
+endif()
+
+add_custom_target(run_kv_generation_tests
+    COMMAND test_kv_generation
+    DEPENDS test_kv_generation
+    COMMENT "Running KV Cache integration tests..."
+)
+
+# ============================================================================
 # Loader & Model Tests (Phase 1.7)
 # ============================================================================
 add_executable(test_loader
@@ -225,6 +275,7 @@ add_executable(test_loader
     src/nn/conv.c
     src/nn/linear.c
     src/nn/attention.c
+    src/nn/rope.c
     src/math/matmul.c
     src/math/softmax.c
     src/math/layernorm.c
@@ -300,7 +351,7 @@ add_custom_target(run_loader_tests
 
 # Default: run all tests
 add_custom_target(run_all_tests
-    DEPENDS run_core_tests run_math_tests run_nn_tests run_vision_tests run_text_tests run_generation_tests run_loader_tests run_batch_tests
+    DEPENDS run_core_tests run_math_tests run_nn_tests run_vision_tests run_text_tests run_generation_tests run_kv_generation_tests run_loader_tests run_batch_tests
     COMMENT "Running all unit tests..."
 )
 
@@ -447,6 +498,7 @@ add_executable(test_batch
     src/nn/conv.c
     src/nn/linear.c
     src/nn/attention.c
+    src/nn/rope.c
     src/math/matmul.c
     src/math/softmax.c
     src/math/layernorm.c
@@ -490,6 +542,12 @@ add_library(glm_ocr_plugin SHARED
     src/vision/vision_block.c
     src/vision/patch_merger.c
     src/vision/vision_model.c
+    src/text/text_model.c
+    src/text/decoder_layer.c
+    src/text/lm_head.c
+    src/generation/kv_cache.c
+    src/generation/sampler.c
+    src/loader/safetensors.c
     src/tokenizer/bpe_tokenizer.c
     src/nn/conv.c
     src/nn/linear.c
@@ -510,7 +568,7 @@ target_include_directories(glm_ocr_plugin PRIVATE
 target_compile_definitions(glm_ocr_plugin PRIVATE GLM_OCR_EXPORTS)
 
 if(MSVC)
-    target_compile_options(glm_ocr_plugin PRIVATE /O2)
+    target_compile_options(glm_ocr_plugin PRIVATE /O2 /analyze:WX-)
 else()
     target_compile_options(glm_ocr_plugin PRIVATE -O3)
 endif()

@@ -1,0 +1,228 @@
+[text_model_forward] INCREMENTAL: seq_len=1, token_id=55878, kv_cache=00000145908F8400
+[text_model_forward] Embedding: min=-0.0708, max=0.0659 (first100 of 1536)
+[text_model_forward_with_embeds] INCREMENTAL: seq_len=1, embed min=-0.0708, max=0.0659
+[decoder_layer] INCREMENTAL layer 0: seq_len=1, cache_len=167, use_cache=1
+[decoder_layer] Input hidden: min=-0.0708, max=0.0659
+[text_model_forward] INCREMENTAL: seq_len=1, token_id=5323, kv_cache=00000145908F8400
+[text_model_forward] Embedding: min=-0.0583, max=0.1011 (first100 of 1536)
+[text_model_forward_with_embeds] INCREMENTAL: seq_len=1, embed min=-0.0583, max=0.1011
+[decoder_layer] INCREMENTAL layer 0: seq_len=1, cache_len=183, use_cache=1
+[decoder_layer] Input hidden: min=-0.0583, max=0.1011
+[text_model_forward] INCREMENTAL: seq_len=1, token_id=5699, kv_cache=00000145908F8400
+[text_model_forward] Embedding: min=-0.0532, max=0.0688 (first100 of 1536)
+[text_model_forward_with_embeds] INCREMENTAL: seq_len=1, embed min=-0.0532, max=0.0688
+[decoder_layer] INCREMENTAL layer 0: seq_len=1, cache_len=199, use_cache=1
+[decoder_layer] Input hidden: min=-0.0532, max=0.0688
+[text_model_forward] Embedding: min=-0.0674, max=0.0747 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0796, max=0.0693 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0732, max=0.0732 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0908, max=0.0752 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0513, max=0.0703 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0688, max=0.0737 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.1182, max=0.1079 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0879, max=0.0820 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0654, max=0.1177 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.1021, max=0.0752 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0806, max=0.0537 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0564, max=0.0623 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0972, max=0.0728 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0688, max=0.0737 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0476, max=0.0581 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0781, max=0.0718 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0850, max=0.0942 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0742, max=0.0679 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0552, max=0.0525 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0688, max=0.0618 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0850, max=0.0977 (first100 of 1536)
+Configuration:
+  Model:       (auto)
+  Weights:     H:/GLM-OCR
+  Image:       C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura.raw
+  Prompt:      Text Recognition:
+  Max tokens:  50
+  Format:      text
+  Verbose:     yes
+
+Using model: GLM-OCR
+[GLM-OCR Plugin] Initializing from: H:/GLM-OCR
+[GLM-OCR Plugin] ✓ KV Cache created (16 layers, max 4096 seq)
+Loading tokenizer from: H:/GLM-OCR/tokenizer.json
+  File size: 6838609 bytes
+  Vocab entries: 59246
+    [0] id=0 len=2 str="\xc4\x80"
+    [1] id=1 len=2 str="\xc4\x81"
+    [2] id=2 len=2 str="\xc4\x82"
+    [3] id=3 len=2 str="\xc4\x83"
+    [4] id=4 len=2 str="\xc4\x84"
+    [5] id=5 len=2 str="\xc4\x85"
+    [6] id=6 len=2 str="\xc4\x86"
+    [7] id=7 len=2 str="\xc4\x87"
+    [8] id=8 len=2 str="\xc4\x88"
+    [9] id=9 len=2 str="\xc4\x89"
+    [59242] id=59242 len=7 str="_DEVICE"
+    [59243] id=59243 len=9 str="Primitive"
+    [59244] id=59244 len=18 str="\xc3\xa6\xc4\xba\xc2\xaf\xc3\xa7\xc4\xbe\xc5\x81\xc3\xa7\xc4\xbc\xc4\xa6"
+    [59245] id=59245 len=6 str="\xc3\x85\xc4\xa4at"
+  Merges: 2623
+  Added tokens: 2143
+  Tokenizer loaded successfully
+[safetensors] Loaded 526 tensors via mmap (2527.79 MB file)
+[GLM-OCR Plugin] Safetensors loaded: 526 tensors
+[GLM-OCR Plugin] embed_tokens loaded: checksum=5783.43
+[GLM-OCR Plugin] Loading Vision Encoder weights...
+[GLM-OCR Plugin] Vision encoder weights loaded
+[GLM-OCR Plugin] Total weights: 506 loaded, 0 errors
+[GLM-OCR Plugin] ✓ Vision model created (24 blocks, 1024 hidden)
+[GLM-OCR Plugin] ✓ Text model created (16 layers, 1536 hidden)
+[GLM-OCR Plugin] ✓ Tokenizer: loaded
+Model initialized in 934 ms
+  [DEBUG] Loaded raw RGB: 338688 bytes
+Image loaded: C:/Users/Admin/Documents/GitHub/Mod/glm-inference/validation/fatura.raw (336x336, 338688 bytes RGB)
+[GLM-OCR Plugin] Running inference...
+  Image size: 338688 bytes
+  Prompt: Text Recognition:
+  Max tokens: 50
+  Running vision encoder...
+  [DEBUG] Input has 0/333 non-white pixels (header=0)
+  ✓ Vision encoder completed: [144, 1536]
+  Built input sequence: 167 tokens (144 image + 17 prompt + 6 special)
+  Injected 144 vision patches into inputs_embeds (one per <|image|> position)
+  Running prefill (167 tokens)...
+  Prefill completed (KV cache populated: 167 tokens)
+  Token 1: 55878
+  [DEBUG] Step 1: token=55878, pos=167, cache_len=167
+  [DEBUG] Logits: zeros=0/59392, min=-9.19, max=10.12
+  Token 2: 5323
+  [DEBUG] Step 2: token=5323, pos=168, cache_len=183
+  [DEBUG] Logits: zeros=0/59392, min=-10.81, max=7.16
+  Token 3: 5699
+  [DEBUG] Step 3: token=5699, pos=169, cache_len=199
+  [DEBUG] Logits: zeros=0/59392, min=-10.44, max=9.62
+  Token 4: 33154
+  [DEBUG] Logits: zeros=0/59392, min=-8.75, max=10.38
+  Token 5: 33242
+  [DEBUG] Logits: zeros=0/59392, min=-8.75, max=9.69
+  Token 6: 15194
+  [DEBUG] Logits: zeros=0/59392, min=-8.81, max=13.19
+  Token 7: 47736
+  [DEBUG] Logits: zeros=0/59392, min=-10.00, max=10.38
+  Token 8: 2068
+  [DEBUG] Logits: zeros=0/59392, min=-10.12, max=9.44
+  Token 9: 15055
+  [DEBUG] Logits: zeros=0/59392, min=-7.75, max=13.50
+  Token 10: 17258
+  [DEBUG] Logits: zeros=0/59392, min=-8.81, max=10.50
+  Token 11: 15037
+  [DEBUG] Logits: zeros=0/59392, min=-8.69, max=10.06
+  Token 12: 48547
+  [DEBUG] Logits: zeros=0/59392, min=-9.94, max=10.12
+  Token 13: 20034
+  [DEBUG] Logits: zeros=0/59392, min=-16.25, max=8.81
+  Token 14: 25866
+  [DEBUG] Logits: zeros=0/59392, min=-10.69, max=10.25
+  Token 15: 16820
+  [DEBUG] Logits: zeros=0/59392, min=-8.12, max=9.88
+  Token 16: 51039
+  [DEBUG] Logits: zeros=0/59392, min=-10.69, max=10.81
+  Token 17: 15055
+  [DEBUG] Logits: zeros=0/59392, min=-11.06, max=9.12
+  Token 18: 327
+  [DEBUG] Logits: zeros=0/59392, min=-8.12, max=10.81
+  Token 19: 29704
+  [DEBUG] Logits: zeros=0/59392, min=-10.19, max=9.69
+  Token 20: 11672
+  [DEBUG] Logits: zeros=0/59392, min=-8.94, max=11.25
+  Token 21: 361
+  [DEBUG] Logits: zeros=0/59392, min=-10.62, max=9.25
+  Token 22: 191
+  [DEBUG] Logits: zeros=0/59392, min=-11.44, max=10.94
+  Token 23: 38133
+  [DEBUG] Logits: zeros=0/59392, min=-8.69, max=10.62
+  Token 24: 38621
+  [DEBUG] Logit[text_model_forward] Embedding: min=-0.0840, max=0.0923 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0549, max=0.0586 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0718, max=0.0762 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0879, max=0.0820 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0762, max=0.0664 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0771, max=0.0767 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0630, max=0.0703 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0889, max=0.0723 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0732, max=0.0684 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0811, max=0.0835 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0933, max=0.0996 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0630, max=0.0786 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0571, max=0.0674 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0752, max=0.0757 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0598, max=0.0737 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0583, max=0.0564 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0615, max=0.0723 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0562, max=0.0742 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0564, max=0.0623 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0613, max=0.0713 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0791, max=0.0801 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0649, max=0.0649 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0571, max=0.0674 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0588, max=0.0713 (first100 of 1536)
+[text_model_forward] Embedding: min=-0.0747, max=0.0669 (first100 of 1536)
+s: zeros=0/59392, min=-9.88, max=10.56
+  Token 25: 33252
+  [DEBUG] Logits: zeros=0/59392, min=-8.69, max=11.25
+  Token 26: 20992
+  [DEBUG] Logits: zeros=0/59392, min=-9.75, max=9.62
+  Token 27: 37941
+  [DEBUG] Logits: zeros=0/59392, min=-8.69, max=8.94
+  Token 28: 15037
+  [DEBUG] Logits: zeros=0/59392, min=-11.19, max=9.06
+  Token 29: 8914
+  [DEBUG] Logits: zeros=0/59392, min=-8.81, max=9.12
+  Token 30: 12704
+  [DEBUG] Logits: zeros=0/59392, min=-7.44, max=11.25
+  Token 31: 37344
+  [DEBUG] Logits: zeros=0/59392, min=-8.56, max=12.12
+  Token 32: 38535
+  [DEBUG] Logits: zeros=0/59392, min=-10.31, max=9.56
+  Token 33: 23690
+  [DEBUG] Logits: zeros=0/59392, min=-9.81, max=9.56
+  Token 34: 39245
+  [DEBUG] Logits: zeros=0/59392, min=-9.81, max=9.31
+  Token 35: 58617
+  [DEBUG] Logits: zeros=0/59392, min=-9.62, max=10.44
+  Token 36: 39522
+  [DEBUG] Logits: zeros=0/59392, min=-9.31, max=11.31
+  Token 37: 1379
+  [DEBUG] Logits: zeros=0/59392, min=-10.38, max=9.31
+  Token 38: 35486
+  [DEBUG] Logits: zeros=0/59392, min=-9.94, max=9.06
+  Token 39: 7757
+  [DEBUG] Logits: zeros=0/59392, min=-8.25, max=10.69
+  Token 40: 15916
+  [DEBUG] Logits: zeros=0/59392, min=-9.94, max=9.62
+  Token 41: 4244
+  [DEBUG] Logits: zeros=0/59392, min=-10.69, max=8.00
+  Token 42: 4508
+  [DEBUG] Logits: zeros=0/59392, min=-10.81, max=10.31
+  Token 43: 16820
+  [DEBUG] Logits: zeros=0/59392, min=-8.12, max=10.44
+  Token 44: 56934
+  [DEBUG] Logits: zeros=0/59392, min=-10.31, max=12.75
+  Token 45: 42523
+  [DEBUG] Logits: zeros=0/59392, min=-9.31, max=10.19
+  Token 46: 28057
+  [DEBUG] Logits: zeros=0/59392, min=-9.50, max=11.19
+  Token 47: 1379
+  [DEBUG] Logits: zeros=0/59392, min=-9.38, max=11.12
+  Token 48: 3009
+  [DEBUG] Logits: zeros=0/59392, min=-10.19, max=10.00
+  Token 49: 57484
+  [DEBUG] Logits: zeros=0/59392, min=-7.16, max=11.44
+  Token 50: 1552
+  Decoded 233 bytes: 'ĠreflectingitÃ©isticikanèŀºæĹĭFR/opgohuè¿ĳå¹³burmateincludridge-VpireshuĠhéºŁ#!æĪ¿oceä¹Łéĥ½riumĠbietLRburillingfitollochrçĭ®Wie};ĊĊ/ogrå¤ĦlrclickitÃ©surationql-VinekĠ[:!âĢĿå¤Ħleteittersix'
+  ✓ Text generation completed: 50 tokens
+  ✓ Inference completed
+ĠreflectingitÃ©isticikanèŀºæĹĭFR/opgohuè¿ĳå¹³burmateincludridge-VpireshuĠhéºŁ#!æĪ¿oceä¹Łéĥ½riumĠbietLRburillingfitollochrçĭ®Wie};ĊĊ/ogrå¤ĦlrclickitÃ©surationql-VinekĠ[:!âĢĿå¤Ħleteittersix
+
+--- Stats ---
+  Init time:      934 ms
+  Inference time: 438891 ms (438.9 s)
+  Confidence:     95.00%
+[GLM-OCR Plugin] Model freed

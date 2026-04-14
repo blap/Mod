@@ -4,6 +4,8 @@ C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFil
 C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/test_vision.dir
 C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/test_text.dir
 C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/test_generation.dir
+C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/test_kv_generation.dir
+C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/run_kv_generation_tests.dir
 C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/test_loader.dir
 C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/run_core_tests.dir
 C:/Users/Admin/Documents/GitHub/Mod/glm-inference/plugins/glm-ocr/build/CMakeFiles/run_math_tests.dir
